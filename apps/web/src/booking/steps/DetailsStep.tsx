@@ -208,14 +208,21 @@ function ConfirmEmail({ email, onSignedIn }: { email: string; onSignedIn: (s: Cu
   // The email changed after the code was sent: start again.
   if (phase === "code" && sentTo !== email.trim()) setPhase("offer");
 
+  const offer = phase === "offer" || sentTo !== email.trim();
+
   return (
     <div className="mt-2 text-xs text-muted">
-      {phase === "offer" ? (
+      {offer ? (
         <p>
           Been with us before?{" "}
-          <button type="button" className={linkClass} disabled={busy} onClick={() => void send()}>
-            {busy ? "Sending a code…" : "Confirm this email"}
-          </button>{" "}
+          {valid ? (
+            <button type="button" className={linkClass} disabled={busy} onClick={() => void send()}>
+              {busy ? "Sending a code…" : "Confirm this email"}
+            </button>
+          ) : (
+            // Nothing to confirm until they've typed an email: the same words, not yet a link.
+            "Enter and confirm your email"
+          )}{" "}
           to fill in your details and use any prepaid visits.
         </p>
       ) : (
