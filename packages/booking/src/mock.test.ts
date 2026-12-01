@@ -34,21 +34,21 @@ describe("mock booking provider", () => {
 
   it("returns no slots for a stylist who does not offer the service", async () => {
     const p = make();
-    expect(await p.getTimeSlots({ date: TODAY, stylistId: "tom", serviceIds: ["balayage"] })).toEqual([]);
+    expect(await p.getTimeSlots({ date: TODAY, stylistId: "alex", serviceIds: ["balayage"] })).toEqual([]);
   });
 
   it("returns no slots on a stylist's day off", async () => {
     const p = make();
-    const sunday = nextWeekday(TODAY, 0); // Elena does not work Sundays
-    expect(await p.getTimeSlots({ date: sunday, stylistId: "elena", serviceIds: ["womens-cut"] })).toEqual([]);
+    const sunday = nextWeekday(TODAY, 0); // Viktoria does not work Sundays
+    expect(await p.getTimeSlots({ date: sunday, stylistId: "viktoria", serviceIds: ["womens-cut"] })).toEqual([]);
   });
 
   it("only offers slots that finish by closing time and avoid busy periods", async () => {
     const p = make();
     const date = addDays(TODAY, 1);
-    const slots = await p.getTimeSlots({ date, stylistId: "elena", serviceIds: ["balayage"] });
+    const slots = await p.getTimeSlots({ date, stylistId: "anca", serviceIds: ["balayage"] });
     const close = catalog.openingHours[dayOfWeek(date)]!.close;
-    const busy = p.busyIntervals("elena", date);
+    const busy = p.busyIntervals("anca", date);
     const duration = catalog.services.find((s) => s.id === "balayage")!.durationMin;
     for (const s of slots) {
       const start = timeToMinutes(s.time);
@@ -87,19 +87,19 @@ describe("mock booking provider", () => {
 
   it("marks a stylist's days off as closed rather than fully booked", async () => {
     const p = make();
-    const days = await p.getAvailableDates({ from: TODAY, to: addDays(TODAY, 13), stylistId: "elena", serviceIds: ["womens-cut"] });
+    const days = await p.getAvailableDates({ from: TODAY, to: addDays(TODAY, 13), stylistId: "viktoria", serviceIds: ["womens-cut"] });
     for (const d of days.filter((d) => dayOfWeek(d.date) === 0)) expect(d.status).toBe("closed");
   });
 
   it("books a slot, removes it from availability and rejects double booking", async () => {
     const p = make();
-    const date = addDays(TODAY, 1);
-    const query = { date, stylistId: "elena", serviceIds: ["womens-cut"] };
+    const date = addDays(TODAY, 2);
+    const query = { date, stylistId: "viktoria", serviceIds: ["womens-cut"] };
     const [first] = await p.getTimeSlots(query);
     expect(first).toBeDefined();
 
     const conf = await p.createBooking({ ...query, time: first!.time, customer: { name: "A", email: "a@b.co", phone: "07000000000" } });
-    expect(conf.stylistId).toBe("elena");
+    expect(conf.stylistId).toBe("viktoria");
     expect(conf.durationMin).toBe(60);
     expect(conf.total).toBe(70);
     // Every online booking takes a 50% deposit; the slot is held meanwhile.
@@ -116,10 +116,10 @@ describe("mock booking provider", () => {
   it("refuses services that don't make one visit, and books add-ons after the main", async () => {
     const p = make();
     const date = nextWeekday(addDays(TODAY, 1), 1);
-    await expect(p.getTimeSlots({ date, stylistId: "aisha", serviceIds: ["mens-cut", "womens-cut"] })).rejects.toBeInstanceOf(IncompatibleServicesError);
+    await expect(p.getTimeSlots({ date, stylistId: "ines", serviceIds: ["mens-cut", "womens-cut"] })).rejects.toBeInstanceOf(IncompatibleServicesError);
     await expect(p.getAvailableDates({ from: date, to: date, stylistId: null, serviceIds: ["skin-fade", "mens-graded"] })).rejects.toBeInstanceOf(IncompatibleServicesError);
 
-    let query = { date, stylistId: "elena", serviceIds: ["womens-cut", "full-colour"] };
+    let query = { date, stylistId: "anca", serviceIds: ["womens-cut", "full-colour"] };
     let [slot] = await p.getTimeSlots(query);
     for (let n = 1; !slot && n < 14; n++) [slot] = await p.getTimeSlots((query = { ...query, date: addDays(date, n) }));
     const conf = await p.createBooking({ ...query, time: slot!.time, customer: { name: "V", email: "v@v.co", phone: "07000000000" } });
@@ -138,7 +138,7 @@ describe("mock booking provider", () => {
   it("holds a colour booking until its 50% deposit is paid", async () => {
     const p = make();
     const date = addDays(TODAY, 1);
-    const query = { date, stylistId: "marco", serviceIds: ["balayage"] };
+    const query = { date, stylistId: "anca", serviceIds: ["balayage"] };
     const [slot] = await p.getTimeSlots(query);
     const pending = await p.createBooking({ ...query, time: slot!.time, customer: { name: "D", email: "d@d.co", phone: "07000000000" } });
     expect(pending).toMatchObject({ status: "pending_payment", total: 180, deposit: { now: 90, atSalon: 90, paid: false } });
@@ -154,7 +154,7 @@ describe("mock booking provider", () => {
     let clock = NOW.getTime();
     const p = createMockProvider({ latencyMs: [0, 0], now: () => new Date(clock), holdMin: 10 });
     const date = addDays(TODAY, 1);
-    const query = { date, stylistId: "marco", serviceIds: ["root-colour"] };
+    const query = { date, stylistId: "anca", serviceIds: ["root-colour"] };
     const [slot] = await p.getTimeSlots(query);
     const pending = await p.createBooking({ ...query, time: slot!.time, customer: { name: "E", email: "e@e.co", phone: "07000000000" } });
 

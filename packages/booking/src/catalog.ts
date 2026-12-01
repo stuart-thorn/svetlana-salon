@@ -40,6 +40,12 @@ const designDescription =
  * Durations are the client's chair times; ranges are booked at their upper end. The buzz cut, beard trim,
  * T-section and half/full head highlights are off the menu until the salon's updated price list.
  */
+const MENS_CUTS = ["mens-two-number", "mens-graded", "mens-cut", "mens-long", "mens-hair-design"];
+const UNISEX = [...MENS_CUTS, "womens-cut", "blow-dry", "womens-hair-design", "deep-treatment"];
+const ROOTS = ["colour-consultation", "root-colour"];
+const COLOURIST = [...ROOTS, "full-colour", "balayage", "nanoplasty"];
+const KIDS = ["boys-cut", "girls-cut"];
+
 export const catalog: Catalog = {
   salonName: "N&G Canary Wharf",
   categories: [
@@ -102,44 +108,21 @@ export const catalog: Catalog = {
     { id: "full-colour", categoryId: "colour", name: "Full head colour", durationMin: 75, price: 95, priceFrom: true, ...colour },
     { id: "balayage", categoryId: "colour", name: "Balayage", durationMin: 150, price: 180, priceFrom: true, ...colour, description: "Hand-painted, natural-looking lightening. Includes toner. About 2.5 hours or more." },
   ].map((s): Service => ({ deposit: DEPOSIT, ...s })),
-  // Placeholder team until the client confirms its stylists.
+  // N&G's team (client, 30 Nov 2026), as in bookable-agent's N&G fixture. Working days are placeholders until she
+  // confirms them; the services are read from her descriptions (see docs/client-decisions.md).
   stylists: [
     {
       // The owner; the only stylist for toddlers (from 18 months; client, 24 Nov 2026).
       id: "svetlana",
       name: "Svetlana",
-      role: "Owner & Stylist",
-      serviceIds: ["womens-cut", "blow-dry", "womens-hair-design", "deep-treatment", "boys-cut", "girls-cut", "toddler-cut"],
+      role: "Owner · Unisex Stylist & Colourist",
+      serviceIds: [...UNISEX, ...COLOURIST, ...KIDS, "toddler-cut"],
       workingDays: [1, 2, 3, 4, 5],
     },
-    {
-      id: "elena",
-      name: "Elena",
-      role: "Senior Stylist",
-      serviceIds: ["womens-cut", "blow-dry", "womens-hair-design", "nanoplasty", "deep-treatment", "boys-cut", "girls-cut", "colour-consultation", "root-colour", "full-colour", "balayage"],
-      workingDays: [1, 2, 3, 4, 6],
-    },
-    {
-      id: "marco",
-      name: "Marco",
-      role: "Colour Specialist",
-      serviceIds: ["colour-consultation", "root-colour", "full-colour", "balayage", "blow-dry", "nanoplasty", "deep-treatment"],
-      workingDays: [0, 3, 4, 5, 6],
-    },
-    {
-      id: "aisha",
-      name: "Aisha",
-      role: "Stylist",
-      serviceIds: ["womens-cut", "blow-dry", "boys-cut", "girls-cut", "mens-two-number", "mens-graded", "mens-cut", "deep-treatment"],
-      workingDays: [0, 1, 2, 5, 6],
-    },
-    {
-      id: "tom",
-      name: "Tom",
-      role: "Barber",
-      serviceIds: ["mens-two-number", "mens-graded", "mens-cut", "skin-fade", "mens-long", "mens-hair-design", "boys-cut", "girls-cut", "deep-treatment"],
-      workingDays: [1, 2, 3, 4, 6],
-    },
+    { id: "ines", name: "Ines", role: "Unisex Stylist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS], workingDays: [0, 1, 2, 5, 6] },
+    { id: "viktoria", name: "Viktoria", role: "Unisex Stylist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS], workingDays: [1, 2, 3, 4, 6] },
+    { id: "alex", name: "Alex", role: "Barber", serviceIds: [...MENS_CUTS, "skin-fade", "deep-treatment", "boys-cut"], workingDays: [1, 2, 3, 4, 6] },
+    { id: "anca", name: "Anca", role: "Unisex Stylist & Colourist", serviceIds: [...UNISEX, ...COLOURIST, ...KIDS], workingDays: [0, 3, 4, 5, 6] },
   ],
   // As the booking system has them: Family Visit applies by itself to 3 or more people booked together.
   offers: [

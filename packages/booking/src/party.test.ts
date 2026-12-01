@@ -79,7 +79,7 @@ describe("group booking confirmation", () => {
         id: "bk_1",
         reference: "NGC-1",
         status: "pending_payment",
-        providerId: "tom",
+        providerId: "alex",
         items: [
           { offeringId: "mens-cut", attendee: { ref: "p1" } },
           { offeringId: "toddler-cut", attendee: { ref: "p2" } },
@@ -99,12 +99,12 @@ describe("group booking confirmation", () => {
           { ref: "p2", audienceId: "children", age: 3, name: "Mia", serviceIds: ["toddler-cut"], stylistId: "svetlana" },
         ],
         date: "2026-12-02",
-        slot: { time: "10:00", assignments: [{ ref: "p1", stylistId: "tom", time: "10:00", endTime: "10:30" }, { ref: "p2", stylistId: "svetlana", time: "10:00", endTime: "10:30" }] },
+        slot: { time: "10:00", assignments: [{ ref: "p1", stylistId: "alex", time: "10:00", endTime: "10:30" }, { ref: "p2", stylistId: "svetlana", time: "10:00", endTime: "10:30" }] },
         customer: { name: "Pat", email: "pat@example.com", phone: "07700900000" },
       },
     );
     expect(confirmation.people).toEqual([
-      { ref: "p1", audienceId: "men", serviceIds: ["mens-cut"], stylistId: "tom", time: "10:00", endTime: "10:30" },
+      { ref: "p1", audienceId: "men", serviceIds: ["mens-cut"], stylistId: "alex", time: "10:00", endTime: "10:30" },
       { ref: "p2", audienceId: "children", age: 3, name: "Mia", serviceIds: ["toddler-cut"], stylistId: "svetlana", time: "10:00", endTime: "10:30" },
     ]);
   });

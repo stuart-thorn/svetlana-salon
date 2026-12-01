@@ -2,6 +2,20 @@
 
 Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
 
+## 2026-11-30: the team, logins to try the system
+
+- **Team.** Five stylists, replacing the placeholder team (in bookable-agent's N&G fixture and the mock catalogue):
+  Svetlana (Owner, unisex stylist, colourist, toddlers and kids), Ines and Viktoria (unisex stylists, root tint /
+  root colour, kids), Alex (barber, kids), Anca (unisex stylist, colourist, kids).
+- **Read from her descriptions (to confirm):** "unisex" = men's cuts (not skin fade), women's cut, blow-dry, both
+  Personalised Hair Design & Cut and deep treatment; "Root Tint / Root Colour" = Roots colour and the consultation
+  only; colourists (Svetlana, Anca) also do full colour, balayage and Nanoplasty; skin fades with Alex only; Alex's
+  kids are boys' haircuts only; toddlers with Svetlana only (as before).
+- **Working days** not given: placeholders (each covers a demo stylist's days, so the week is covered).
+- **Logins.** She tries the system on production (test-mode bookings, simulated payments): an Owner login for her,
+  and she invites her stylists herself from Stylists → Login. Staging stays ours, with no logins for the team.
+- **Photos.** She emails them (JPEG/PNG under 5 MB, or a Drive link); we upload them on each stylist's page.
+
 ## 2026-11-26: toddler and children's haircuts, patch test, terms, email
 
 - **Toddler haircut.** 18 months to 4, only with Svetlana, 15–20 minutes (booked as 20). £10 deposit to book;
