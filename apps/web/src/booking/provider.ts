@@ -26,3 +26,6 @@ export const provider: BookingProvider = apiUrl
 
 /** Shows a "demo mode" banner while availability is simulated. */
 export const isDemo = !apiUrl;
+
+/** A test key: real availability, but bookings are test bookings and payments are simulated. Shows a banner. */
+export const isTestMode = !!apiUrl && apiKey.startsWith("pk_test_");
