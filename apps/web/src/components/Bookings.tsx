@@ -23,6 +23,7 @@ export default function Bookings() {
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
           {/* Price list */}
           <div className="space-y-8">
+            <p className="text-sm font-medium text-ink">All cuts include a complimentary wash/rinse.</p>
             {catalog.categories.map((category) => (
               <div key={category.id}>
                 <h3 className="font-serif text-xl">{category.name}</h3>

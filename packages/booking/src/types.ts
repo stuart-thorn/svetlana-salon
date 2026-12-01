@@ -103,6 +103,15 @@ export interface Catalog {
   cancellation?: { windowHours: number };
   /** Offers shown online: reductions on some services, days and times, some claimed by the customer. */
   offers?: Offer[];
+  /** Free choices when booking, e.g. "Silent appointment": no time, no price. */
+  bookingPreferences?: BookingPreference[];
+}
+
+/** A free choice when booking, e.g. "Silent appointment". */
+export interface BookingPreference {
+  id: string;
+  label: string;
+  description?: string;
 }
 
 /**
@@ -200,6 +209,10 @@ export interface BookingRequest extends AvailabilityQuery {
   customer: Customer;
   /** Offers the customer claims (`Offer.claim`). */
   offerIds?: string[];
+  /** Booking preferences chosen (`Catalog.bookingPreferences`). */
+  preferenceIds?: string[];
+  /** Keep them as the signed-in customer's own, ticked for them next time. */
+  rememberPreferences?: boolean;
 }
 
 /** One person in a booking for several people. */
@@ -322,6 +335,8 @@ export interface CustomerProfile {
     lastName?: string;
     phone?: string;
     lastVisit?: { date: ISODate; stylistId?: string; stylistName?: string; services: string[]; serviceIds: string[] };
+    /** Booking preferences they keep, ticked for them when they book. */
+    preferenceIds?: string[];
   };
   /** Their memberships in force or still to come. */
   memberships?: MembershipSummary[];
@@ -379,8 +394,8 @@ export interface BookingProvider {
   getBookingStatus?(confirmation: BookingConfirmation): Promise<BookingConfirmation>;
   /** The signed-in customer (needs a customer token); absent where customer sign-in isn't offered. */
   getCustomerProfile?(): Promise<CustomerProfile>;
-  /** The signed-in customer changes their own name or phone. */
-  updateCustomerProfile?(change: { firstName?: string; lastName?: string; phone?: string }): Promise<CustomerProfile>;
+  /** The signed-in customer changes their own name or phone, or the booking preferences they keep. */
+  updateCustomerProfile?(change: { firstName?: string; lastName?: string; phone?: string; preferenceIds?: string[] }): Promise<CustomerProfile>;
   /** The signed-in customer buys products (pending until paid). Absent where buying online isn't offered. */
   buyProducts?(request: { lines: { productId: string; quantity: number }[]; customer: { name: string; email: string; phone?: string } }): Promise<Purchase>;
   /** A purchase as it stands now (after paying, until the payment has gone through). */

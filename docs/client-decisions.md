@@ -2,6 +2,23 @@
 
 Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
 
+## 2026-12-01: clipper cuts, beard trim, Silent appointment, texts
+
+From her check of the booking site and menu. Full mapping in bookable-agent's `docs/clients/ng-canary-wharf.md`.
+
+- **Clipper cuts.** The £25 two-number cut becomes two 15-minute services: **Back & sides (grades 0–1.5)**, £25,
+  one grade with no blending; and **Clipper cut (grades 2+, blended)**, £30, two or more grades from 2. The same
+  IDs as before (`mens-two-number`, `mens-graded`), so the clubs keep counting; their "back & sides" visits are
+  on the £30 Clipper cut, to confirm with her.
+- **Wash/rinse.** Every cut includes a complimentary wash/rinse: in each cut's description, and once on the
+  home page's price list.
+- **Beard trim & styling.** From £20, 15 minutes, on its own or added to a men's service (Alex, until she says
+  who else). The 50% deposit on the £20 gives her £10 (£30 with a £40 cut).
+- **Silent appointment.** A booking preference (no time, no price) ticked on the details step; signed-in
+  clients can keep it on their account. Shown on the booking in the Diary.
+- **Texts.** Confirmations, the day-before reminder and changes are texted to clients' mobiles (from
+  "NGCanaryWh"), which covers clients she books by phone with no email.
+
 ## 2026-11-30: the team, logins to try the system
 
 - **Team.** Five stylists, replacing the placeholder team (in bookable-agent's N&G fixture and the mock catalogue):

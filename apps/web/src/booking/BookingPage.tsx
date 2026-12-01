@@ -64,6 +64,16 @@ export default function BookingPage() {
   const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
   const [claimed, setClaimed] = useState<string[]>([]);
   const [bookedOffers, setBookedOffers] = useState<Offer[]>([]);
+  // Booking preferences ("Silent appointment"): a signed-in customer's own are ticked for them.
+  const [preferenceIds, setPreferenceIds] = useState<string[]>([]);
+  const [rememberPreferences, setRememberPreferences] = useState(false);
+  const [bookedPreferences, setBookedPreferences] = useState<string[]>([]);
+  const savedPreferences = profile?.customer?.preferenceIds;
+  useEffect(() => {
+    if (savedPreferences?.length) setPreferenceIds(savedPreferences);
+  }, [savedPreferences]);
+  const offered = catalog?.bookingPreferences ?? [];
+  const preferencesNow = preferenceIds.filter((id) => offered.some((p) => p.id === id));
   // A confirmed booking may have used membership visits: show the visits left when they book another.
   useEffect(() => {
     if (confirmation) refreshCustomer();
@@ -108,9 +118,13 @@ export default function BookingPage() {
         time: draft.time,
         customer,
         ...(claimedNow.length && { offerIds: claimedNow }),
+        ...(preferencesNow.length && { preferenceIds: preferencesNow }),
+        ...(rememberPreferences && signedInEmail && { rememberPreferences: true }),
       });
       setBookedOffers(savings.map((s) => s.offer));
+      setBookedPreferences(offered.filter((p) => preferencesNow.includes(p.id)).map((p) => p.label));
       setClaimed([]);
+      if (rememberPreferences) refreshCustomer();
       if (result.status === "pending_payment") {
         setPending(result);
       } else {
@@ -269,6 +283,7 @@ export default function BookingPage() {
             catalog={catalog}
             email={customer.email}
             offers={bookedOffers}
+            preferences={bookedPreferences}
             onBookAnother={() => {
               setConfirmation(null);
               setCustomerErrors({});
@@ -401,6 +416,10 @@ export default function BookingPage() {
                 onChangeTime={() => goTo("date")}
                 claimed={claimedNow}
                 onClaim={(id, on) => setClaimed((c) => (on ? [...c, id] : c.filter((x) => x !== id)))}
+                preferences={offered}
+                chosenPreferences={preferencesNow}
+                onPreference={(id, on) => setPreferenceIds((ids) => (on ? [...ids, id] : ids.filter((x) => x !== id)))}
+                {...(signedInEmail && { rememberPreferences, onRememberPreferences: setRememberPreferences })}
                 {...(profile?.customer?.name && { accountName: profile.customer.name })}
                 {...(customerState.status === "signed_out" && { onSignedIn: signedIn })}
               />

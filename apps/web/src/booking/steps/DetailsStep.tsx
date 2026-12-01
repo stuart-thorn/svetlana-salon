@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { CodeError, formatPrice, type Customer, type CustomerSession, type Offer } from "@salon/booking";
+import { CodeError, formatPrice, type BookingPreference, type Customer, type CustomerSession, type Offer } from "@salon/booking";
 import { customerAuth } from "../provider";
 import { Link } from "../../router";
 import { Spinner } from "../ui";
@@ -39,6 +39,13 @@ interface Props {
   onChangeTime?: () => void;
   claimed?: string[];
   onClaim?: (offerId: string, on: boolean) => void;
+  /** Free choices ("Silent appointment") and which are ticked. */
+  preferences?: BookingPreference[];
+  chosenPreferences?: string[];
+  onPreference?: (id: string, on: boolean) => void;
+  /** Signed in: keep the ticked ones for next time. */
+  rememberPreferences?: boolean;
+  onRememberPreferences?: (on: boolean) => void;
 }
 
 const inputClass =
@@ -50,7 +57,27 @@ const FIELDS = [
   { key: "phone", label: "Mobile number", type: "tel", autoComplete: "tel" },
 ] as const;
 
-export default function DetailsStep({ value, errors, onChange, onSubmit, deposit, signedInEmail, accountName, onSignedIn, cancellationHours, offers = [], otherTimeOffers = [], onChangeTime, claimed = [], onClaim }: Props) {
+export default function DetailsStep({
+  value,
+  errors,
+  onChange,
+  onSubmit,
+  deposit,
+  signedInEmail,
+  accountName,
+  onSignedIn,
+  cancellationHours,
+  offers = [],
+  otherTimeOffers = [],
+  onChangeTime,
+  claimed = [],
+  onClaim,
+  preferences = [],
+  chosenPreferences = [],
+  onPreference,
+  rememberPreferences,
+  onRememberPreferences,
+}: Props) {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     onSubmit();
@@ -105,6 +132,33 @@ export default function DetailsStep({ value, errors, onChange, onSubmit, deposit
           className={inputClass}
         />
       </div>
+      {preferences.length > 0 && onPreference && (
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-medium">
+            Your preferences <span className="font-normal text-muted">(optional)</span>
+          </legend>
+          {preferences.map((p) => (
+            <label key={p.id} className="flex items-start gap-3 rounded-xl border border-line px-4 py-3 text-sm">
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 accent-[var(--color-accent)]"
+                checked={chosenPreferences.includes(p.id)}
+                onChange={(e) => onPreference(p.id, e.target.checked)}
+              />
+              <span>
+                <span className="font-medium">{p.label}</span>
+                {p.description && <span className="block text-xs text-muted">{p.description}</span>}
+              </span>
+            </label>
+          ))}
+          {onRememberPreferences && (
+            <label className="flex items-center gap-2 text-xs text-muted">
+              <input type="checkbox" className="h-3.5 w-3.5 accent-[var(--color-accent)]" checked={!!rememberPreferences} onChange={(e) => onRememberPreferences(e.target.checked)} />
+              Remember my preferences for future bookings
+            </label>
+          )}
+        </fieldset>
+      )}
       {offers.length > 0 && onClaim && (
         <div className="space-y-2">
           {offers.map((o) => (

@@ -33,7 +33,9 @@ describe("resolveVisit (N&G menu)", () => {
 describe("canAdd / prune", () => {
   it("offers add-ons that fit the current visit", () => {
     const fits = (ids: string[]) => catalog.services.filter((s) => canAdd(catalog, ids, s.id)).map((s) => s.id);
-    expect(fits(["mens-cut"])).toEqual(["deep-treatment", "root-colour", "full-colour", "balayage"]);
+    // The beard trim joins a men's service (client, 1 Dec 2026).
+    expect(fits(["mens-cut"])).toEqual(["beard-trim", "deep-treatment", "root-colour", "full-colour", "balayage"]);
+    expect(fits(["beard-trim"])).toContain("mens-two-number");
     expect(fits(["womens-cut"])).toEqual(["deep-treatment", "root-colour", "full-colour", "balayage"]);
     expect(fits(["blow-dry"])).toEqual(["deep-treatment", "root-colour", "full-colour", "balayage"]);
     expect(fits(["full-colour"])).toContain("blow-dry");

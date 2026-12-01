@@ -55,6 +55,8 @@ interface ApiCatalog {
   tenant: { name: string; policies: { payment: ApiPayment; cancellationWindowHours?: number }; audiencesPrompt?: string; sellsMemberships?: boolean };
   /** What some offerings need first (a patch test, a waiver). */
   requirements?: { id: string; name: string; metByOfferingIds?: string[] }[];
+  /** Free choices when booking, e.g. "Silent appointment". */
+  bookingPreferences?: { id: string; label: string; description?: string }[];
   locations: { id: string; kind: string; openingHours?: ({ open: string; close: string } | null)[] }[];
   categories: ({ id: string; name: string } & ApiPolicyOverrides & ApiPrerequisites)[];
   /** Absent from catalogues published before audiences existed. */
@@ -150,6 +152,7 @@ interface ApiCustomerProfile {
     lastName?: string;
     phone?: string;
     lastVisit?: { date: string; providerId?: string; providerName?: string; services: string[]; offeringIds?: string[] };
+    preferenceIds?: string[];
   };
   records?: { requirementId: string; at: string; validUntil?: string }[];
 }
@@ -251,6 +254,7 @@ function toProfile(p: ApiCustomerProfile): CustomerProfile {
         ...(c.firstName && { firstName: c.firstName }),
         ...(c.lastName && { lastName: c.lastName }),
         ...(c.phone && { phone: c.phone }),
+        ...(c.preferenceIds?.length && { preferenceIds: c.preferenceIds }),
         ...(v && {
           lastVisit: {
             date: v.date,
@@ -366,6 +370,9 @@ export function toCatalog(api: ApiCatalog, locationId: string): Catalog {
             ...(p.conditions.minAttendees && { minPeople: p.conditions.minAttendees }),
           }),
         ),
+    }),
+    ...(api.bookingPreferences?.length && {
+      bookingPreferences: api.bookingPreferences.map((p) => ({ id: p.id, label: p.label, ...(p.description && { description: p.description }) })),
     }),
     ...(api.products?.length && {
       products: api.products.map(
@@ -528,6 +535,8 @@ export function createRestProvider(options: RestProviderOptions): BookingProvide
         time: request.time,
         customer: request.customer,
         ...(request.offerIds?.length && { promotionIds: request.offerIds }),
+        ...(request.preferenceIds?.length && { preferenceIds: request.preferenceIds }),
+        ...(request.rememberPreferences && { rememberPreferences: true }),
       });
       return toConfirmation(
         await call<ApiBooking>("/bookings", { method: "POST", headers: { "Idempotency-Key": idempotencyKeyFor(body), ...signedIn() }, body }),

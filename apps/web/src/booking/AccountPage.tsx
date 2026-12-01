@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import type { AccountVisit, CustomerProfile } from "@salon/booking";
+import type { AccountVisit, BookingPreference, CustomerProfile } from "@salon/booking";
 import { Link } from "../router";
 import { salon } from "../data/content";
 import { useCustomer } from "./customer";
@@ -7,6 +7,7 @@ import { CustomerSignIn } from "./CustomerSignIn";
 import { visitsText } from "./memberships";
 import { provider } from "./provider";
 import { Notice, Spinner, formatLongDate } from "./ui";
+import { useAsync } from "./useAsync";
 
 const input = "mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none transition-colors focus:border-accent sm:text-sm";
 const button = "inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white cta-hover disabled:opacity-60";
@@ -14,10 +15,12 @@ const heading = "text-xs font-medium tracking-[0.2em] text-muted uppercase";
 
 /**
  * /account: the signed-in customer's own page. Their details (name and phone; the email is how they sign in),
- * memberships with visits left, bookings to come and recent visits.
+ * the booking preferences they keep ("Silent appointment", ticked for them when they book), memberships with
+ * visits left, bookings to come and recent visits.
  */
 export default function AccountPage() {
   const { state, signedIn, signOut } = useCustomer();
+  const { data: catalog } = useAsync(() => provider.getCatalog(), []);
   const [profile, setProfile] = useState<CustomerProfile | undefined>(undefined);
   useEffect(() => {
     if (state.status === "signed_in") setProfile(state.profile);
@@ -54,6 +57,9 @@ export default function AccountPage() {
         ) : (
           <div className="mt-8 space-y-10">
             <Details profile={profile} onSaved={setProfile} onSignOut={signOut} />
+            {(catalog?.bookingPreferences?.length ?? 0) > 0 && provider.updateCustomerProfile && (
+              <Preferences key={(profile.customer?.preferenceIds ?? []).join()} profile={profile} offered={catalog!.bookingPreferences!} onSaved={setProfile} />
+            )}
             <Memberships profile={profile} />
             <Visits title="Coming up" visits={profile.upcoming} empty="Nothing booked." manage />
             <Visits title="Recent visits" visits={profile.recent} />
@@ -124,6 +130,64 @@ function Details({ profile, onSaved, onSignOut }: { profile: CustomerProfile; on
             {busy && <Spinner />} Save
           </button>
           {saved && !changed && <span className="text-sm text-muted">Saved.</span>}
+        </div>
+      </form>
+    </section>
+  );
+}
+
+/** The booking preferences they keep: ticked for them each time they book (they can still change them then). */
+function Preferences({ profile, offered, onSaved }: { profile: CustomerProfile; offered: BookingPreference[]; onSaved: (p: CustomerProfile) => void }) {
+  const saved = (profile.customer?.preferenceIds ?? []).filter((id) => offered.some((p) => p.id === id));
+  const [ids, setIds] = useState<string[]>(saved);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const changed = ids.length !== saved.length || ids.some((id) => !saved.includes(id));
+
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!provider.updateCustomerProfile) return;
+    setBusy(true);
+    setError(null);
+    try {
+      onSaved(await provider.updateCustomerProfile({ preferenceIds: ids }));
+      setDone(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Your preferences weren't saved. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section>
+      <h2 className={heading}>Booking preferences</h2>
+      <p className="mt-2 text-sm text-muted">Ticked for you each time you book.</p>
+      <form onSubmit={save} className="mt-3 space-y-3">
+        {offered.map((p) => (
+          <label key={p.id} className="flex items-start gap-3 rounded-xl border border-line px-4 py-3 text-sm">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-4 w-4 accent-[var(--color-accent)]"
+              checked={ids.includes(p.id)}
+              onChange={(e) => {
+                setDone(false);
+                setIds((xs) => (e.target.checked ? [...xs, p.id] : xs.filter((x) => x !== p.id)));
+              }}
+            />
+            <span>
+              <span className="font-medium">{p.label}</span>
+              {p.description && <span className="block text-xs text-muted">{p.description}</span>}
+            </span>
+          </label>
+        ))}
+        {error && <Notice tone="error">{error}</Notice>}
+        <div className="flex items-center gap-3">
+          <button type="submit" className={button} disabled={busy || !changed}>
+            {busy && <Spinner />} Save
+          </button>
+          {done && !changed && <span className="text-sm text-muted">Saved.</span>}
         </div>
       </form>
     </section>

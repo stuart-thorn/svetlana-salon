@@ -10,6 +10,7 @@ export default function Confirmation({
   catalog,
   email,
   offers = [],
+  preferences = [],
   onBookAnother,
 }: {
   confirmation: BookingConfirmation;
@@ -17,6 +18,8 @@ export default function Confirmation({
   email: string;
   /** Offers the booking was made with, to remind them what to bring. */
   offers?: Offer[];
+  /** Booking preferences chosen, by name. */
+  preferences?: string[];
   onBookAnother: () => void;
 }) {
   const index = catalog.stylists.findIndex((s) => s.id === c.stylistId);
@@ -73,6 +76,7 @@ export default function Confirmation({
             </li>
           ))}
         </ul>
+        {preferences.length > 0 && <p className="mt-3 border-t border-line pt-3 text-sm">Your preferences: {preferences.join(", ")}</p>}
         {offers.length > 0 && listTotal > c.total && (
           <div className="mt-2 flex justify-between text-sm text-accent-dark">
             <span>{offers.map((o) => o.name).join(", ")}</span>
