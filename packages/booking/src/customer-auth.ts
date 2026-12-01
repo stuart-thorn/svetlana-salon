@@ -13,6 +13,11 @@
 export interface CustomerAuthOptions {
   /** The booking-sites app client of the customer pool. */
   clientId: string;
+  /**
+   * The business this site belongs to, passed to the sign-in service so the code emails it can carry the
+   * business's look (sign-up and resent codes; the service doesn't pass it on for sign-in codes).
+   */
+  tenantId?: string;
   region?: string;
   fetch?: typeof fetch;
   storage?: Pick<Storage, "getItem" | "setItem" | "removeItem">;
@@ -41,7 +46,8 @@ interface CognitoError {
 }
 
 export function createCustomerAuth(options: CustomerAuthOptions) {
-  const { clientId, region = "eu-west-2" } = options;
+  const { clientId, region = "eu-west-2", tenantId } = options;
+  const clientMetadata = tenantId ? { ClientMetadata: { tenantId } } : {};
   const doFetch = options.fetch ?? ((input, init) => fetch(input, init));
   const storage = options.storage ?? (typeof sessionStorage === "undefined" ? undefined : sessionStorage);
   let pending: Pending | undefined;
@@ -89,6 +95,7 @@ export function createCustomerAuth(options: CustomerAuthOptions) {
     const challenge = await cognito<{ ChallengeName?: string; Session?: string }>("InitiateAuth", {
       AuthFlow: "USER_AUTH",
       AuthParameters: { USERNAME: email, PREFERRED_CHALLENGE: "EMAIL_OTP" },
+      ...clientMetadata,
     });
     if (challenge.ChallengeName !== "EMAIL_OTP" || !challenge.Session) throw new Error("Sign-in by email code isn't available.");
     pending = { kind: "sign_in", email, session: challenge.Session };
@@ -104,7 +111,7 @@ export function createCustomerAuth(options: CustomerAuthOptions) {
     async sendCode(rawEmail: string): Promise<void> {
       const email = rawEmail.trim().toLowerCase();
       try {
-        const res = await cognito<{ Session?: string }>("SignUp", { Username: email, UserAttributes: [{ Name: "email", Value: email }] });
+        const res = await cognito<{ Session?: string }>("SignUp", { Username: email, UserAttributes: [{ Name: "email", Value: email }], ...clientMetadata });
         pending = { kind: "sign_up", email, ...(res.Session && { session: res.Session }) };
         return;
       } catch (err) {
@@ -115,7 +122,7 @@ export function createCustomerAuth(options: CustomerAuthOptions) {
       } catch (err) {
         // Signed up before but never typed the code: send the confirmation code again.
         if (errorType(err) !== "UserNotConfirmedException") throw err;
-        await cognito("ResendConfirmationCode", { Username: email });
+        await cognito("ResendConfirmationCode", { Username: email, ...clientMetadata });
         pending = { kind: "confirm", email };
       }
     },

@@ -10,13 +10,15 @@ const apiKey = (import.meta.env.VITE_BOOKING_API_KEY as string | undefined) ?? "
 const locationId = (import.meta.env.VITE_BOOKING_LOCATION_ID as string | undefined) ?? "";
 
 const customerPoolClientId = import.meta.env.VITE_CUSTOMER_POOL_CLIENT_ID as string | undefined;
+/** The business in the booking system, so sign-in code emails can carry its look. */
+const tenantId = import.meta.env.VITE_BOOKING_TENANT_ID as string | undefined;
 
 /**
  * Customer sign-in (email code), when the booking API is real and a customer pool is configured. Off in demo
  * mode: there's no one to look up.
  */
 export const customerAuth: CustomerAuth | undefined =
-  apiUrl && customerPoolClientId ? createCustomerAuth({ clientId: customerPoolClientId }) : undefined;
+  apiUrl && customerPoolClientId ? createCustomerAuth({ clientId: customerPoolClientId, ...(tenantId && { tenantId }) }) : undefined;
 
 export const provider: BookingProvider = apiUrl
   ? createRestProvider({ baseUrl: apiUrl, apiKey, locationId, customerToken: () => customerAuth?.session()?.idToken })
