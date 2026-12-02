@@ -17,6 +17,37 @@ Her answers to the 1 December points.
   confirm the number.
 - **Start date.** No confirmed opening date; realistically early January 2027. She will confirm.
 
+### Reply (draft, 2 Dec)
+
+> **Subject:** Re: Club visits, beard trim and your other answers
+>
+> Hi Svetlana,
+>
+> Thank you for getting back to me on all of these. Everything is now updated on the booking site and in your admin:
+>
+> 1. **Club visits.** These stay on the £30 Clipper cut (grades 2+, blended), as you said.
+> 2. **Beard trim & styling.** You, Alex, Ines and Viktoria can now be booked for it, on its own or with a men's
+>    service. Anca isn't offered it.
+> 3. **Clipper cut length.** Both the £25 Back & sides and the £30 Clipper cut stay at 15 minutes.
+> 4. **Text message number.** No problem, we'll wait for you. Texts are switched off on your live system for now.
+>    We'll only switch them on once you've confirmed the salon's number.
+> 5. **Start date.** Thank you, we've noted early January. Until then the system stays in test mode, so you and the
+>    team can keep trying it: bookings made there are test bookings and no real payments are taken. When the date
+>    is set, we'll take you through switching to live payments.
+>
+> **Hot towel and head massage.** Every haircut description now says it includes a complimentary wash/rinse, a hot
+> towel on the face and a 5-minute head massage. The price list on the home page says the same.
+>
+> One quick question: we've added this to the children's haircuts too, as you said every haircut. Would you like
+> the hot towel and head massage for the boys' and girls' cuts as well, or only for adults? The toddler haircut
+> doesn't include it.
+>
+> You can see the changes at https://d3pgslnze1o1uf.cloudfront.net. You can also see them in your admin at
+> https://www.bookableagent.com. The site will move to www.ngcanarywharf.co.uk nearer the opening.
+>
+> Best wishes,
+> Stuart
+
 ## 2026-12-01: clipper cuts, beard trim, Silent appointment, texts
 
 From her check of the booking site and menu. Full mapping in bookable-agent's `docs/clients/ng-canary-wharf.md`.
