@@ -2,6 +2,21 @@
 
 Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
 
+## 2026-12-02: clubs, beard trim team, hot towel and head massage, phone, start date
+
+Her answers to the 1 December points.
+
+- **Club visits.** Confirmed: the clubs' "back & sides" visits are the £30 **Clipper cut (grades 2+, blended)**,
+  as set (skin-fade clients' cuts are blended with razor detailing, not a single-grade pass).
+- **Beard trim & styling.** Everyone except Anca: Svetlana, Ines, Viktoria and Alex.
+- **Clipper cut length.** 15 minutes is right for both the £25 Back & sides and the £30 Clipper cut.
+- **Hot towel and head massage.** Every haircut also includes a complimentary hot towel on the face and a
+  5-minute head massage, alongside the wash/rinse: in each cut's description and on the home page's price list.
+- **Text number.** Don't confirm 020 7512 9890 for the texts' "Questions? Call" line yet: the liquidators'
+  appointment takes effect 2 Dec and the transfer of the salon's assets and number is being finalised. She will
+  confirm the number.
+- **Start date.** No confirmed opening date; realistically early January 2027. She will confirm.
+
 ## 2026-12-01: clipper cuts, beard trim, Silent appointment, texts
 
 From her check of the booking site and menu. Full mapping in bookable-agent's `docs/clients/ng-canary-wharf.md`.

@@ -31,8 +31,8 @@ const colour = { ...adults, exclusiveGroup: "colour", needsFirst: PATCH_TEST };
 const children = { audienceIds: ["children"], exclusiveGroup: "haircut" };
 const UP_TO_12 = "Up to age 12; from 13, adult prices apply.";
 const SIT_ALONE = "From about 4–5, once they can sit comfortably on their own; younger children: book the toddler haircut.";
-/** Every cut includes a wash/rinse (client, 1 Dec 2026). */
-const WASH = "Includes a complimentary wash/rinse.";
+/** Every cut includes a wash/rinse (client, 1 Dec 2026), a hot towel and a head massage (client, 2 Dec 2026). */
+const WASH = "Includes a complimentary wash/rinse, a hot towel on the face and a 5-minute head massage.";
 const designDescription =
   "A tailored consultation and a bespoke cut designed around your face shape, head shape, hair texture, density, natural growth and lifestyle. The final price is agreed in advance.";
 
@@ -41,7 +41,7 @@ const designDescription =
  * Mirrored in bookable-agent's salon template (packages/templates/src/salon.ts): keep them in step.
  * Durations are the client's chair times; ranges are booked at their upper end. The buzz cut, T-section and
  * half/full head highlights are off the menu until the salon's updated price list. Clipper cuts and the beard trim:
- * client, 1 Dec 2026.
+ * client, 1–2 Dec 2026.
  */
 const MENS_CUTS = ["mens-two-number", "mens-graded", "mens-cut", "mens-long", "mens-hair-design"];
 const UNISEX = [...MENS_CUTS, "womens-cut", "blow-dry", "womens-hair-design", "deep-treatment"];
@@ -130,11 +130,11 @@ export const catalog: Catalog = {
       id: "svetlana",
       name: "Svetlana",
       role: "Owner · Unisex Stylist & Colourist",
-      serviceIds: [...UNISEX, ...COLOURIST, ...KIDS, "toddler-cut"],
+      serviceIds: [...UNISEX, ...COLOURIST, ...KIDS, "toddler-cut", "beard-trim"],
       workingDays: [1, 2, 3, 4, 5],
     },
-    { id: "ines", name: "Ines", role: "Unisex Stylist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS], workingDays: [0, 1, 2, 5, 6] },
-    { id: "viktoria", name: "Viktoria", role: "Unisex Stylist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS], workingDays: [1, 2, 3, 4, 6] },
+    { id: "ines", name: "Ines", role: "Unisex Stylist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS, "beard-trim"], workingDays: [0, 1, 2, 5, 6] },
+    { id: "viktoria", name: "Viktoria", role: "Unisex Stylist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS, "beard-trim"], workingDays: [1, 2, 3, 4, 6] },
     { id: "alex", name: "Alex", role: "Barber", serviceIds: [...MENS_CUTS, "skin-fade", "beard-trim", "deep-treatment", "boys-cut"], workingDays: [1, 2, 3, 4, 6] },
     { id: "anca", name: "Anca", role: "Unisex Stylist & Colourist", serviceIds: [...UNISEX, ...COLOURIST, ...KIDS], workingDays: [0, 3, 4, 5, 6] },
   ],
