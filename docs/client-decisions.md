@@ -283,12 +283,13 @@ Svetlana's answers to the open questions. Full mapping in bookable-agent's `docs
 - **Memberships** become four **clubs** (Junior, Executive and Founder are dropped). One upfront payment, a
   fixed term, no renewal or Direct Debit, visits tracked with the last (free) visit shown clearly:
   - Skin Fade Club, 3 months: 2 skin fades + 2 back & sides + a 5th back & sides free, £150 (worth £180)
-  - Classic Club, 3 months: 5 men's haircuts (5th free), £170 (worth £200)
-  - Exclusive Club, 6 months: 6 men's haircuts (6th free), £190 (worth £240)
-  - Premium Club, 12 months: 13 men's haircuts (13th free), £420 (worth £520)
+  - Classic Club, 3 months: 5 men's haircuts, £170 (worth £200)
+  - Exclusive Club, 6 months: 6 men's haircuts, £190 (worth £240)
+  - Premium Club, 12 months: 13 men's haircuts, £420 (worth £520)
 
-  Sold in the salon first; online buying later. (Which visit is "free" in Classic, Exclusive and Premium is
-  our presentation: she asked for the final/bonus visit to be shown clearly.)
+  Sold in the salon first; online buying later. Only the Skin Fade Club has a free visit; Classic,
+  Exclusive and Premium are a saving for paying upfront (their prices don't fit a free last cut), so the site
+  shows the saving, not a "free" visit (3 Dec).
 - **Deposit.** 50% on **every** online booking (not only colour). Not on bookings made in the salon or by
   phone, nor on membership/package visits.
 - **Menu.** The old site prices are replaced by her updated price list (her business plan is coming). Colour

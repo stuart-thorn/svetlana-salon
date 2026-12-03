@@ -187,9 +187,9 @@ export default function Terms() {
           <tbody>
             {[
               ["Skin Fade Club", "2 skin fades + 2 back & sides, then a 5th back & sides free", "3 months", "£150"],
-              ["Classic Club", "5 men's haircuts (the 5th free)", "3 months", "£170"],
-              ["Exclusive Club", "6 men's haircuts (the 6th free)", "6 months", "£190"],
-              ["Premium Club", "13 men's haircuts (the 13th free)", "12 months", "£420"],
+              ["Classic Club", "5 men's haircuts", "3 months", "£170"],
+              ["Exclusive Club", "6 men's haircuts", "6 months", "£190"],
+              ["Premium Club", "13 men's haircuts", "12 months", "£420"],
               ["Blow-dry package", "4 blow-dries (save £20 on 4 at £50)", "1 month", "£180"],
             ].map(([name, includes, term, price]) => (
               <tr key={name}>

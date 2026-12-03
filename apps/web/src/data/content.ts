@@ -88,18 +88,19 @@ export interface MembershipTier {
 
 /**
  * Men's haircut clubs (client, 24 Nov 2026). Standard men's haircut £40, skin fade £45, back & sides (graded
- * cut) £30. Each club's last visit is free. Sold in the salon first.
+ * cut) £30. Only the Skin Fade Club has a free visit (its 5th); the others are a saving for paying upfront.
+ * Sold in the salon first.
  */
 export const memberships = {
   /** Shown with the terms only while no club can be bought online. */
   notOnlineNote: "Join in the salon. Buying online is coming soon.",
   title: "Men's haircut clubs",
-  summary: "Keep your cut sharp with regular visits, paid once upfront. The last visit is on us.",
+  summary: "Keep your cut sharp with regular visits, paid once upfront, for less than paying each time.",
   tiers: [
     { name: "Skin Fade Club", term: "3 months", visits: "2 skin fades + 2 back & sides, then a 5th back & sides free", standard: 180, price: 150 },
-    { name: "Classic Club", term: "3 months", visits: "5 men's haircuts: the 5th free", standard: 200, price: 170 },
-    { name: "Exclusive Club", term: "6 months", visits: "6 men's haircuts: the 6th free", standard: 240, price: 190 },
-    { name: "Premium Club", term: "12 months", visits: "13 men's haircuts: the 13th free", standard: 520, price: 420 },
+    { name: "Classic Club", term: "3 months", visits: "5 men's haircuts", standard: 200, price: 170 },
+    { name: "Exclusive Club", term: "6 months", visits: "6 men's haircuts", standard: 240, price: 190 },
+    { name: "Premium Club", term: "12 months", visits: "13 men's haircuts", standard: 520, price: 420 },
   ] satisfies MembershipTier[],
   terms: [
     "Men's haircuts only (the Skin Fade Club: skin fades and back & sides clean-ups).",
