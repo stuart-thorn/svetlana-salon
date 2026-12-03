@@ -27,7 +27,7 @@ export default function Privacy() {
 
       <h2 className={h2}>What we keep</h2>
       <ul className="list-disc space-y-1 pl-5">
-        <li>Your name, email address and phone number.</li>
+        <li>Your name, email address and phone number, and your birthday (day and month) if you choose to tell us.</li>
         <li>Your appointments: the date and time, the services, who looked after you, and what you paid.</li>
         <li>Anything you tell us in the notes, and notes our team adds to help look after you, such as allergies or patch-test dates.</li>
       </ul>

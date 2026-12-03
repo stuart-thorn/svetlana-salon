@@ -79,10 +79,14 @@ function Details({ profile, onSaved, onSignOut }: { profile: CustomerProfile; on
   const [firstName, setFirstName] = useState(c?.firstName ?? c?.name.split(" ")[0] ?? "");
   const [lastName, setLastName] = useState(c?.lastName ?? c?.name.split(" ").slice(1).join(" ") ?? "");
   const [phone, setPhone] = useState(c?.phone ?? "");
+  // Asked only where the salon asks about marketing: it's for a birthday message.
+  const askBirthday = !!profile.marketing;
+  const [birthday, setBirthday] = useState(c?.birthday ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
-  const changed = firstName !== (c?.firstName ?? "") || lastName !== (c?.lastName ?? "") || phone !== (c?.phone ?? "");
+  const changed =
+    firstName !== (c?.firstName ?? "") || lastName !== (c?.lastName ?? "") || phone !== (c?.phone ?? "") || (askBirthday && birthday !== (c?.birthday ?? ""));
 
   const save = async (e: FormEvent) => {
     e.preventDefault();
@@ -92,7 +96,14 @@ function Details({ profile, onSaved, onSignOut }: { profile: CustomerProfile; on
     setError(null);
     setSaved(false);
     try {
-      onSaved(await provider.updateCustomerProfile({ firstName: firstName.trim(), lastName: lastName.trim(), phone: phone.trim() }));
+      onSaved(
+        await provider.updateCustomerProfile({
+          firstName: firstName.trim(),
+          lastName: lastName.trim(),
+          phone: phone.trim(),
+          ...(askBirthday && { birthday }),
+        }),
+      );
       setSaved(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Your details weren't saved. Please try again.");
@@ -119,6 +130,7 @@ function Details({ profile, onSaved, onSignOut }: { profile: CustomerProfile; on
           Mobile number
           <input className={input} value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" inputMode="tel" />
         </label>
+        {askBirthday && <Birthday value={birthday} onChange={setBirthday} />}
         <div className="text-sm">
           Email
           <p className="mt-1.5 text-muted">
@@ -313,5 +325,39 @@ function Visits({ title, visits = [], empty, manage = false }: { title: string; 
         </ul>
       )}
     </section>
+  );
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** Day and month of birth (no year), optional: for a birthday message if they've said yes to hearing from the salon. */
+function Birthday({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const [month, day] = value ? value.split("-") : ["", ""];
+  const set = (m: string, d: string) => onChange(m || d ? `${m || "01"}-${d || "01"}` : "");
+  return (
+    <fieldset className="text-sm">
+      <legend>
+        Birthday <span className="text-muted">(optional)</span>
+      </legend>
+      <div className="mt-1.5 flex gap-3">
+        <select aria-label="Day" className={input} value={day} onChange={(e) => set(month!, e.target.value)}>
+          <option value="">Day</option>
+          {Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, "0")).map((d) => (
+            <option key={d} value={d}>
+              {Number(d)}
+            </option>
+          ))}
+        </select>
+        <select aria-label="Month" className={input} value={month} onChange={(e) => set(e.target.value, day!)}>
+          <option value="">Month</option>
+          {MONTHS.map((m, i) => (
+            <option key={m} value={String(i + 1).padStart(2, "0")}>
+              {m}
+            </option>
+          ))}
+        </select>
+      </div>
+      <p className="mt-1 text-xs text-muted">Just the day: we'd like to wish you a happy birthday, if you've said yes to hearing from us.</p>
+    </fieldset>
   );
 }

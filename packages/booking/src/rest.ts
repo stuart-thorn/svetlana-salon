@@ -157,6 +157,7 @@ interface ApiCustomerProfile {
     phone?: string;
     lastVisit?: { date: string; providerId?: string; providerName?: string; services: string[]; offeringIds?: string[] };
     preferenceIds?: string[];
+    birthday?: string;
   };
   records?: { requirementId: string; at: string; validUntil?: string }[];
   marketing?: { prompt: MarketingPrompt; channels: { channel: MarketingChannel; checked: boolean }[] };
@@ -260,6 +261,7 @@ function toProfile(p: ApiCustomerProfile): CustomerProfile {
         ...(c.lastName && { lastName: c.lastName }),
         ...(c.phone && { phone: c.phone }),
         ...(c.preferenceIds?.length && { preferenceIds: c.preferenceIds }),
+        ...(c.birthday && { birthday: c.birthday }),
         ...(v && {
           lastVisit: {
             date: v.date,

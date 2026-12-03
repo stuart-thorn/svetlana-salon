@@ -364,6 +364,8 @@ export interface CustomerProfile {
     lastVisit?: { date: ISODate; stylistId?: string; stylistName?: string; services: string[]; serviceIds: string[] };
     /** Booking preferences they keep, ticked for them when they book. */
     preferenceIds?: string[];
+    /** Day and month of birth, "MM-DD", for a birthday message (when they've said yes to marketing). */
+    birthday?: string;
   };
   /** Their marketing choices and the question to show on their account; absent when the salon doesn't ask. */
   marketing?: { prompt: MarketingPrompt; channels: { channel: MarketingChannel; checked: boolean }[] };
@@ -424,7 +426,15 @@ export interface BookingProvider {
   /** The signed-in customer (needs a customer token); absent where customer sign-in isn't offered. */
   getCustomerProfile?(): Promise<CustomerProfile>;
   /** The signed-in customer changes their own name or phone, or the booking preferences they keep. */
-  updateCustomerProfile?(change: { firstName?: string; lastName?: string; phone?: string; preferenceIds?: string[]; marketing?: MarketingChoice[] }): Promise<CustomerProfile>;
+  updateCustomerProfile?(change: {
+    firstName?: string;
+    lastName?: string;
+    phone?: string;
+    preferenceIds?: string[];
+    marketing?: MarketingChoice[];
+    /** "MM-DD"; "" clears it. */
+    birthday?: string;
+  }): Promise<CustomerProfile>;
   /** The signed-in customer buys products (pending until paid). Absent where buying online isn't offered. */
   buyProducts?(request: { lines: { productId: string; quantity: number }[]; customer: { name: string; email: string; phone?: string } }): Promise<Purchase>;
   /** A purchase as it stands now (after paying, until the payment has gone through). */
