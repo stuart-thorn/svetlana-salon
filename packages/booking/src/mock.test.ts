@@ -127,6 +127,32 @@ describe("mock booking provider", () => {
     expect(conf.durationMin).toBe(135);
   });
 
+  it("keeps the stylist free for rinsing and drying after a standalone men's colour, not in the customer's time", async () => {
+    const p = make();
+    const date = addDays(TODAY, 2);
+    const semi = { date, stylistId: "svetlana", serviceIds: ["mens-semi-colour"] };
+    const slots = await p.getTimeSlots(semi);
+    // Blocks 45 minutes: 30 in the chair, then 15 to rinse and dry.
+    const last = slots.at(-1)!;
+    expect(timeToMinutes(last.time) + 45).toBeLessThanOrEqual(19 * 60);
+    const conf = await p.createBooking({ ...semi, time: slots[0]!.time, customer: { name: "M", email: "m@m.co", phone: "07000000000" } });
+    expect(conf.durationMin).toBe(30);
+    expect(timeToMinutes(conf.endTime) - timeToMinutes(conf.time)).toBe(30);
+    const busy = p.busyIntervals("svetlana", date).find((b) => b.start === timeToMinutes(conf.time))!;
+    expect(busy.end - busy.start).toBe(45);
+
+    // With a cut after it, the buffer sits between them: 45 + 15 + 30.
+    const both = await p.createBooking({
+      date: addDays(TODAY, 3),
+      stylistId: "anca",
+      serviceIds: ["mens-cut", "mens-permanent-colour"],
+      time: (await p.getTimeSlots({ date: addDays(TODAY, 3), stylistId: "anca", serviceIds: ["mens-cut", "mens-permanent-colour"] }))[0]!.time,
+      customer: { name: "N", email: "n@n.co", phone: "07000000000" },
+    });
+    expect(both.serviceIds).toEqual(["mens-permanent-colour", "mens-cut"]);
+    expect(both.durationMin).toBe(90);
+  });
+
   it("assigns a free stylist when booking with 'any professional'", async () => {
     const p = make();
     const date = addDays(TODAY, 3);

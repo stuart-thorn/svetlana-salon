@@ -71,6 +71,7 @@ interface ApiCatalog {
     name: string;
     description?: string;
     durationMin: number;
+    bufferAfterMin?: number;
     basePrice: ApiMoney;
     priceFrom?: boolean;
     priceAgreed?: boolean;
@@ -338,6 +339,7 @@ export function toCatalog(api: ApiCatalog, locationId: string): Catalog {
         name: o.name,
         ...(o.description && { description: o.description }),
         durationMin: o.durationMin,
+        ...(o.bufferAfterMin && { bufferAfterMin: o.bufferAfterMin }),
         price: pounds(o.basePrice),
         ...(o.priceFrom && { priceFrom: true }),
         ...(o.priceAgreed && { priceAgreed: true }),

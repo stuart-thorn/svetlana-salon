@@ -23,7 +23,7 @@ export default function Bookings() {
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
           {/* Price list */}
           <div className="space-y-8">
-            <p className="text-sm font-medium text-ink">All cuts include a complimentary wash/rinse, a hot towel on the face and a 5-minute head massage.</p>
+            <p className="text-sm font-medium text-ink">All adult cuts include a complimentary wash/rinse, a hot towel on the face and a 5-minute head massage; children's cuts include a wash/rinse.</p>
             {catalog.categories.map((category) => (
               <div key={category.id}>
                 <h3 className="font-serif text-xl">{category.name}</h3>
@@ -94,8 +94,8 @@ export default function Bookings() {
                 </Link>
               )}
               <p className="mt-3 text-center text-xs text-muted">
-                Colour, highlights and Nanoplasty need a deposit online: 50% of the starting price. Any extra work or
-                toner is agreed with you and paid in the salon, as is everything else.
+                Colour, highlights and Nanoplasty need a deposit online: 50% of the starting price. Any extra work is
+                agreed with you and paid in the salon, as is everything else.
               </p>
             </div>
           </div>

@@ -23,6 +23,7 @@ export const salon = {
 export const navLinks = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
+  { id: "team", label: "Team" },
   { id: "bookings", label: "Prices" },
   { id: "offers", label: "Offers" },
   { id: "contact", label: "Contact" },

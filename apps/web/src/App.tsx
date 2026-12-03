@@ -4,6 +4,7 @@ import { navigate, useLocation } from "./router";
 import Header from "./components/Header";
 import Home from "./components/Home";
 import About from "./components/About";
+import Team from "./components/Team";
 import Bookings from "./components/Bookings";
 import Contact from "./components/Contact";
 import Offers from "./components/Offers";
@@ -92,6 +93,7 @@ export default function App() {
       <main>
         <Home />
         <About />
+        <Team />
         <Bookings />
         <Offers />
         <Contact />

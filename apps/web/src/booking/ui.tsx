@@ -4,8 +4,8 @@ import { parseISODate } from "@salon/booking";
 
 const AVATAR_TONES = ["bg-amber-100 text-amber-900", "bg-stone-200 text-stone-800", "bg-rose-100 text-rose-900", "bg-sky-100 text-sky-900"];
 
-export function Avatar({ stylist, index = 0, size = "md" }: { stylist?: Stylist; index?: number; size?: "sm" | "md" | "lg" }) {
-  const dims = { sm: "h-8 w-8 text-xs", md: "h-12 w-12 text-sm", lg: "h-16 w-16 text-lg" }[size];
+export function Avatar({ stylist, index = 0, size = "md" }: { stylist?: Stylist; index?: number; size?: "sm" | "md" | "lg" | "xl" }) {
+  const dims = { sm: "h-8 w-8 text-xs", md: "h-12 w-12 text-sm", lg: "h-16 w-16 text-lg", xl: "h-32 w-32 text-4xl font-serif" }[size];
   if (!stylist) {
     return (
       <span className={`${dims} inline-flex shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent-dark`} aria-hidden>

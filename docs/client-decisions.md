@@ -2,6 +2,82 @@
 
 Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
 
+## 2026-12-03: adults-only hot towel, highlights, men's colour, toner, massage, photos
+
+Her message of 3 Dec, with Toner added after it. Defaults we've taken are marked "to confirm".
+
+- **Hot towel and head massage.** Adults' haircuts only. Boys' and girls' cuts include the wash/rinse, and the
+  toddler haircut includes neither. The home price list says so.
+- **Highlights.** A Highlights section (women's menu, colourists, 50% deposit, patch test): T-section from £140,
+  Half head £160, Full head £180. Durations of 1½, 2 and 2½ hours are ours, to confirm.
+- **Toner.** £40, in Colouring, on its own or added to highlights. Booked as 30 minutes (to confirm).
+  Balayage still includes toner.
+- **Men's colour** on the men's menu, not Colouring, with the same patch-test rule:
+  - Semi-permanent: £40, 30 minutes in the chair (15 to apply, up to 15 to develop) plus 15 minutes kept free
+    after it to rinse and dry. The stylist is blocked for 45 minutes.
+  - Permanent: from £45 by length, 45 minutes (15 + 30 developing) plus the same 15 minutes. The stylist is
+    blocked for an hour.
+  - The 15 minutes after is a buffer: the stylist's diary is blocked for it, but it isn't part of the client's
+    appointment time. With a cut after the colour, the cut starts after the buffer.
+  - Svetlana, Anca, Ines and Viktoria (to confirm whether Alex does it too).
+- **Colouring** (renamed from "Colour & highlights") is on the women's menu; men see their own colour services.
+- **Massage.** A new section: Head massage £25 (15 min), and Back, shoulder & head massage £40 (30 min), on their
+  own or added to any adult appointment. Every stylist (to confirm).
+- **Stylists' photos.** The home page has a "Meet the team" section showing each stylist's photo from the booking
+  system, with their initial until there is one. Each stylist can add their own from the admin (My profile, from
+  their phone too), she can add them on each stylist's page, or she sends them to us (WhatsApp is fine) and we
+  upload them. Replaces "she emails them" (30 Nov).
+
+### Reply (draft, 3 Dec)
+
+> **Subject:** Re: Highlights, men's colour, massage and photos
+>
+> Hi Svetlana,
+>
+> Thank you, these are all now on the booking site and in your admin:
+>
+> 1. **Hot towel and head massage.** These are now for adult haircuts only. Boys' and girls' cuts include the wash/rinse,
+>    and the toddler haircut includes neither.
+> 2. **Highlights.** A new Highlights section: T-section from £140, Half head £160, Full head £180. They have the same
+>    patch-test rule and 50% deposit as colour.
+> 3. **Toner.** £40 in the Colouring section, booked on its own or added to highlights.
+> 4. **Men's colour.** Semi-permanent colour (£40) and permanent colour (from £45) are now listed with the men's
+>    services. A men's cut can be added after them. Colouring and Highlights are on the women's menu.
+> 5. **Massage.** A new Massage section: the 15-minute head massage (£25) and the 30-minute back, shoulder and head
+>    massage (£40), booked on their own or added to any adult appointment.
+>
+> **The 45-minute block for colour.** Each men's colour has 15 minutes kept free after it for rinsing and drying.
+> Your stylist's diary is blocked for that time, so nobody can book into it, but the client's appointment doesn't
+> show it.
+> - **Semi-permanent:** 30 minutes (15 to apply, up to 15 to develop) plus the 15 minutes after, so 45 minutes in
+>   all.
+> - **Permanent:** 45 minutes (15 to apply, 30 to develop) plus the same 15, so an hour in all. 45 minutes alone
+>   wouldn't leave time to rinse and dry.
+>
+> If a client adds a cut, it starts after the rinse. If you'd rather the permanent colour blocked exactly 45 minutes,
+> or the buffer were longer or shorter, it's one number to change. You can change it yourself in your admin
+> (Services → the colour → "Clearing after").
+>
+> **Photos.** The home page now has a "Meet the team" section. Each stylist's photo shows there and when clients
+> choose a stylist, with their initial until a photo is added. There are three ways to add them:
+> - each stylist adds their own when they log in (My profile → Photo; it works from a phone);
+> - you add them on each stylist's page in your admin;
+> - you send them to me on WhatsApp and I'll upload them.
+>
+> A head-and-shoulders photo in good light works best.
+>
+> A few things I've set that you may want to change:
+> - **Highlights:** I've booked them as 1½ hours (T-section), 2 hours (half head) and 2½ hours (full head).
+> - **Toner:** I've booked it as 30 minutes.
+> - **Men's colour:** you, Anca, Ines and Viktoria can be booked for it. Should Alex be too?
+> - **Massages:** every stylist can be booked for them. Is that right?
+> - **Highlights for men:** they're on the women's menu only. Should men be able to book them as well?
+>
+> You can see the changes at https://d3pgslnze1o1uf.cloudfront.net and in your admin at https://www.bookableagent.com.
+>
+> Best wishes,
+> Stuart
+
 ## 2026-12-03: marketing permission (our decision, to tell her)
 
 Not her decision yet; ours, to explain and confirm with her.

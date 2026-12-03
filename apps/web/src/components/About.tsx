@@ -12,7 +12,7 @@ const highlights = [
   },
   {
     title: "Technical colour",
-    text: "Colour, highlights, balayage and Nanoplasty smoothing, starting with a consultation and a patch test at least 24 hours before.",
+    text: "Colour, highlights, toner, balayage and Nanoplasty smoothing, and natural-looking men's colour for grey hair, starting with a consultation and a patch test at least 24 hours before.",
   },
   {
     title: "Personalised Hair Design & Cut",

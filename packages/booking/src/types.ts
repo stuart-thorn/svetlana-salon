@@ -23,6 +23,11 @@ export interface Service {
   name: string;
   description?: string;
   durationMin: number;
+  /**
+   * Minutes the stylist stays busy after it, not part of the customer's appointment time (e.g. rinsing and drying after
+   * a standalone colour). Absent = none.
+   */
+  bufferAfterMin?: number;
   /** Price in whole pounds (GBP). With `priceFrom`, the starting price. */
   price: number;
   /** Shown as "from £X": the final price depends on hair length, stylist or consultation. */

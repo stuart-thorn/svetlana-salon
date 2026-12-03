@@ -114,10 +114,19 @@ export function withMembershipVisits(services: readonly Service[], memberships: 
 export const servicesById = (catalog: Catalog, ids: string[]): Service[] =>
   ids.map((id) => catalog.services.find((s) => s.id === id)).filter((s): s is Service => !!s);
 
-export const totals = (services: Service[]) => ({
-  durationMin: services.reduce((n, s) => n + s.durationMin, 0),
-  price: services.reduce((n, s) => n + s.price, 0),
-});
+/**
+ * A visit's totals, its services in the order performed. `durationMin` runs from the first service's start to the last
+ * one's end (a buffer between services included, as the booking system does); `blockedMin` adds the last service's
+ * buffer, for which the stylist stays busy (e.g. rinsing and drying after a colour).
+ */
+export const totals = (services: Service[]) => {
+  const durationMin = services.reduce((n, s, i) => n + s.durationMin + (i < services.length - 1 ? (s.bufferAfterMin ?? 0) : 0), 0);
+  return {
+    durationMin,
+    blockedMin: durationMin + (services.at(-1)?.bufferAfterMin ?? 0),
+    price: services.reduce((n, s) => n + s.price, 0),
+  };
+};
 
 /** Stylists who offer every one of the given services (optionally restricted to one stylist). */
 export const eligibleStylists = (catalog: Catalog, serviceIds: string[], stylistId: string | null = null): Stylist[] =>

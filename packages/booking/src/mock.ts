@@ -152,7 +152,7 @@ export function createMockProvider(options: MockProviderOptions = {}): BookingPr
     const { today, last } = bookableWindow();
     if (!hours || serviceIds.length === 0 || date < today || date > last) return [];
 
-    const { durationMin } = totals(servicesById(catalog, serviceIds));
+    const { blockedMin } = totals(servicesById(catalog, resolveVisit(catalog, serviceIds) ?? serviceIds));
     const weekday = dayOfWeek(date);
     const stylists = eligibleStylists(catalog, serviceIds, stylistId).filter((s) => s.workingDays.includes(weekday));
     if (stylists.length === 0) return [];
@@ -165,8 +165,8 @@ export function createMockProvider(options: MockProviderOptions = {}): BookingPr
     }
 
     const slots: TimeSlot[] = [];
-    for (let start = earliest; start + durationMin <= hours.close; start += slotStepMin) {
-      const appt = { start, end: start + durationMin };
+    for (let start = earliest; start + blockedMin <= hours.close; start += slotStepMin) {
+      const appt = { start, end: start + blockedMin };
       const free = stylists.filter((s) => !busyIntervals(s.id, date).some((b) => overlaps(b, appt))).map((s) => s.id);
       if (free.length) slots.push({ time: minutesToTime(start), stylistIds: free });
     }
@@ -179,7 +179,8 @@ export function createMockProvider(options: MockProviderOptions = {}): BookingPr
     return party.map((m) => {
       const serviceIds = visitOf(m.serviceIds);
       if (servicesById(catalog, serviceIds).some((s) => !fitsPerson(s, m))) throw new IncompatibleServicesError();
-      return { ...m, serviceIds, durationMin: totals(servicesById(catalog, serviceIds)).durationMin };
+      const { durationMin, blockedMin } = totals(servicesById(catalog, serviceIds));
+      return { ...m, serviceIds, durationMin, blockedMin };
     });
   };
 
@@ -213,12 +214,12 @@ export function createMockProvider(options: MockProviderOptions = {}): BookingPr
       let ok = true;
       for (const p of pinned) {
         const start = cursor.get(p.stylistId!) ?? s;
-        if (!free(p.stylistId!, start, start + p.durationMin)) {
+        if (!free(p.stylistId!, start, start + p.blockedMin)) {
           ok = false;
           break;
         }
         placed.set(p.ref, { stylistId: p.stylistId!, start, end: start + p.durationMin });
-        cursor.set(p.stylistId!, start + p.durationMin);
+        cursor.set(p.stylistId!, start + p.blockedMin);
       }
       if (!ok) continue;
       const used = new Set(pinned.map((p) => p.stylistId!));
@@ -226,7 +227,7 @@ export function createMockProvider(options: MockProviderOptions = {}): BookingPr
         if (i === open.length) return true;
         const p = open[i]!;
         for (const st of p.eligible) {
-          if (used.has(st.id) || !free(st.id, s, s + p.durationMin)) continue;
+          if (used.has(st.id) || !free(st.id, s, s + p.blockedMin)) continue;
           used.add(st.id);
           placed.set(p.ref, { stylistId: st.id, start: s, end: s + p.durationMin });
           if (assign(i + 1)) return true;
@@ -283,7 +284,7 @@ export function createMockProvider(options: MockProviderOptions = {}): BookingPr
         const heldUntil = depositNow > 0 ? now().getTime() + holdMin * 60_000 : undefined;
         for (const a of slot.assignments) {
           const k = key(a.stylistId, request.date);
-          booked.set(k, [...(booked.get(k) ?? []), { start: timeToMinutes(a.time), end: timeToMinutes(a.endTime), bookingId, ...(heldUntil && { heldUntil }) }]);
+          booked.set(k, [...(booked.get(k) ?? []), { start: timeToMinutes(a.time), end: timeToMinutes(a.time) + people.find((m) => m.ref === a.ref)!.blockedMin, bookingId, ...(heldUntil && { heldUntil }) }]);
         }
         const end = slot.assignments.reduce((m, a) => (a.endTime > m ? a.endTime : m), slot.time);
         return {
@@ -343,13 +344,13 @@ export function createMockProvider(options: MockProviderOptions = {}): BookingPr
         if (!slot.stylistIds.includes(stylistId)) throw new SlotUnavailableError();
 
         const services = servicesById(catalog, serviceIds);
-        const { durationMin, price } = totals(services);
+        const { durationMin, blockedMin, price } = totals(services);
         const depositNow = depositFor(services);
         const start = timeToMinutes(request.time);
         const bookingId = `bk_mock_${Math.random().toString(36).slice(2, 10)}`;
         const heldUntil = depositNow > 0 ? now().getTime() + holdMin * 60_000 : undefined;
         const k = key(stylistId, request.date);
-        booked.set(k, [...(booked.get(k) ?? []), { start, end: start + durationMin, bookingId, ...(heldUntil && { heldUntil }) }]);
+        booked.set(k, [...(booked.get(k) ?? []), { start, end: start + blockedMin, bookingId, ...(heldUntil && { heldUntil }) }]);
 
         return {
           reference: `NGC-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,

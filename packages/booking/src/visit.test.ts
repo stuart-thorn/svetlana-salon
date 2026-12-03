@@ -25,7 +25,14 @@ describe("resolveVisit (N&G menu)", () => {
   it("puts the main first and add-ons after, in menu order", () => {
     expect(resolveVisit(catalog, ["womens-cut", "full-colour"])).toEqual(["full-colour", "womens-cut"]);
     expect(resolveVisit(catalog, ["blow-dry", "balayage"])).toEqual(["balayage", "blow-dry"]);
-    expect(resolveVisit(catalog, ["deep-treatment", "root-colour", "skin-fade"])).toEqual(["root-colour", "skin-fade", "deep-treatment"]);
+    expect(resolveVisit(catalog, ["deep-treatment", "mens-semi-colour", "skin-fade"])).toEqual(["mens-semi-colour", "skin-fade", "deep-treatment"]);
+    // Men's colour, then a cut (client, 3 Dec 2026); toner after highlights; a massage with anything for adults.
+    expect(resolveVisit(catalog, ["mens-cut", "mens-permanent-colour"])).toEqual(["mens-permanent-colour", "mens-cut"]);
+    expect(resolveVisit(catalog, ["toner", "half-highlights"])).toEqual(["half-highlights", "toner"]);
+    expect(resolveVisit(catalog, ["back-massage", "womens-cut", "highlights", "toner"])).toEqual(["highlights", "womens-cut", "back-massage", "toner"]);
+    expect(resolveVisit(catalog, ["head-massage", "mens-cut"])).toEqual(["mens-cut", "head-massage"]);
+    expect(resolveVisit(catalog, ["head-massage", "back-massage"])).toBeNull();
+    expect(resolveVisit(catalog, ["mens-semi-colour", "root-colour"])).toBeNull();
     expect(resolveVisit(catalog, ["deep-treatment", "mens-cut"])).toEqual(["mens-cut", "deep-treatment"]);
   });
 });
@@ -34,10 +41,12 @@ describe("canAdd / prune", () => {
   it("offers add-ons that fit the current visit", () => {
     const fits = (ids: string[]) => catalog.services.filter((s) => canAdd(catalog, ids, s.id)).map((s) => s.id);
     // The beard trim joins a men's service (client, 1 Dec 2026).
-    expect(fits(["mens-cut"])).toEqual(["beard-trim", "deep-treatment", "root-colour", "full-colour", "balayage"]);
+    expect(fits(["mens-cut"])).toEqual(["beard-trim", "mens-semi-colour", "mens-permanent-colour", "deep-treatment", "head-massage", "back-massage"]);
     expect(fits(["beard-trim"])).toContain("mens-two-number");
-    expect(fits(["womens-cut"])).toEqual(["deep-treatment", "root-colour", "full-colour", "balayage"]);
-    expect(fits(["blow-dry"])).toEqual(["deep-treatment", "root-colour", "full-colour", "balayage"]);
+    expect(fits(["womens-cut"])).toEqual(["deep-treatment", "root-colour", "full-colour", "balayage", "t-section", "half-highlights", "highlights", "head-massage", "back-massage"]);
+    expect(fits(["t-section"])).toContain("toner");
+    expect(fits(["root-colour"])).not.toContain("toner");
+    expect(fits(["blow-dry"])).toEqual(["deep-treatment", "root-colour", "full-colour", "balayage", "t-section", "half-highlights", "highlights", "head-massage", "back-massage"]);
     expect(fits(["full-colour"])).toContain("blow-dry");
     expect(fits(["full-colour"])).not.toContain("root-colour");
     expect(fits(["boys-cut"])).toEqual([]);
