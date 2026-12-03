@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
 import { createMockProvider } from "./mock";
 import { BookingExpiredError, IncompatibleServicesError, SlotUnavailableError } from "./types";
-import { addDays, dayOfWeek, timeToMinutes } from "./utils";
+import { addDays, dayOfWeek, eligibleStylists, timeToMinutes } from "./utils";
 
 // Tuesday 24 Nov 2026, 08:00 local.
 const NOW = new Date(2026, 10, 24, 8, 0);
@@ -151,6 +151,23 @@ describe("mock booking provider", () => {
     });
     expect(both.serviceIds).toEqual(["mens-permanent-colour", "mens-cut"]);
     expect(both.durationMin).toBe(90);
+  });
+
+  it("books massages with Svetlana only and men's colour with Alex too (client, 3 Dec 2026)", () => {
+    const ids = (serviceIds: string[]) => eligibleStylists(catalog, serviceIds).map((s) => s.id);
+    expect(ids(["head-massage"])).toEqual(["svetlana"]);
+    expect(ids(["back-massage"])).toEqual(["svetlana"]);
+    expect(ids(["mens-semi-colour"])).toContain("alex");
+    expect(ids(["mens-permanent-colour"])).toContain("alex");
+  });
+
+  it("books T-section highlights with toner as an hour", async () => {
+    const p = make();
+    const query = { date: addDays(TODAY, 3), stylistId: "anca", serviceIds: ["t-section", "toner"] };
+    const [slot] = await p.getTimeSlots(query);
+    const conf = await p.createBooking({ ...query, time: slot!.time, customer: { name: "T", email: "t@t.co", phone: "07000000000" } });
+    expect(conf.serviceIds).toEqual(["t-section", "toner"]);
+    expect(conf.durationMin).toBe(60);
   });
 
   it("assigns a free stylist when booking with 'any professional'", async () => {

@@ -36,12 +36,12 @@ const children = { audienceIds: ["children"], exclusiveGroup: "haircut" };
 const UP_TO_12 = "Up to age 12; from 13, adult prices apply.";
 const SIT_ALONE = "From about 4–5, once they can sit comfortably on their own; younger children: book the toddler haircut.";
 /**
- * Every cut includes a wash/rinse (client, 1 Dec 2026); adults' cuts also a hot towel and a head massage (client,
- * 2–3 Dec 2026).
+ * Adults' cuts include a wash/rinse and a 5-minute head massage, with a hot towel on request; children's hair isn't
+ * washed at the basin, only sprayed with water when needed (client, 1–3 Dec 2026).
  */
-const WASH = "Includes a complimentary wash/rinse, a hot towel on the face and a 5-minute head massage.";
-const KIDS_WASH = "Includes a complimentary wash/rinse.";
-/** A massage on its own or added to any adult service (client, 3 Dec 2026). */
+const WASH = "Includes a complimentary wash/rinse and a 5-minute head massage, with a hot towel on request.";
+const KIDS_WASH = "We don't wash children's hair at the basin; we use a water spray when needed.";
+/** A massage on its own or added to any adult service, with Svetlana only for now (client, 3 Dec 2026). */
 const massage = { exclusiveGroup: "massage", addOnTo: { categoryIds: ["men", "women", "colour", "highlights"] } };
 const designDescription =
   "A tailored consultation and a bespoke cut designed around your face shape, head shape, hair texture, density, natural growth and lifestyle. The final price is agreed in advance.";
@@ -51,12 +51,14 @@ const designDescription =
  * Mirrored in bookable-agent's salon template (packages/templates/src/salon.ts): keep them in step.
  * Durations are the client's chair times; ranges are booked at their upper end. The buzz cut is off the menu.
  * Clipper cuts and the beard trim: client, 1–2 Dec 2026. Highlights, toner, men's colour and massages: client,
- * 3 Dec 2026 (highlight and toner durations, and who does men's colour and massages, are ours to confirm).
+ * 3 Dec 2026. Every service blocks its stylist for its whole duration: no other client is booked into colour
+ * processing (her rule: gaps, if ever, only for tint she or Anca lead; never bleach, highlights or full colour).
  */
 const MENS_CUTS = ["mens-two-number", "mens-graded", "mens-cut", "mens-long", "mens-hair-design"];
 const UNISEX = [...MENS_CUTS, "womens-cut", "blow-dry", "womens-hair-design", "deep-treatment"];
-const MASSAGE = ["head-massage", "back-massage"];
 const ROOTS = ["colour-consultation", "root-colour", ...MENS_COLOUR];
+/** Massages: Svetlana only, while she finishes her training (client, 3 Dec 2026). */
+const MASSAGE = ["head-massage", "back-massage"];
 const COLOURIST = [...ROOTS, "full-colour", "balayage", ...HIGHLIGHTS, "toner", "nanoplasty"];
 const KIDS = ["boys-cut", "girls-cut"];
 
@@ -152,7 +154,7 @@ export const catalog: Catalog = {
     { id: "boys-cut", categoryId: "children", name: "Boys' haircut (up to 12)", durationMin: 30, price: 30, description: `${UP_TO_12} ${SIT_ALONE} ${KIDS_WASH}`, ...children, ages: { min: 4, max: 12 } },
     { id: "girls-cut", categoryId: "children", name: "Girls' haircut (up to 12)", durationMin: 30, price: 40, priceFrom: true, description: `${UP_TO_12} ${SIT_ALONE} ${KIDS_WASH}`, ...children, ages: { min: 4, max: 12 } },
     { id: "toddler-cut", categoryId: "children", name: "Toddler haircut (18 months to 4)", durationMin: 20, price: 10, priceAgreed: true, deposit: { amount: 10 }, description: "For little ones from 18 months who can't yet sit on their own, with Svetlana. £10 to book; the price is agreed in the salon once she has seen your child and the cut they need, and your £10 counts towards it.", ...children, ages: { min: 1.5, max: 4 } },
-    { id: "colour-consultation", categoryId: "colour", name: "Colour consultation & patch test", durationMin: 15, price: 0, description: "Free. Needed before your first colour with us: your colour appointment starts at least 24 hours (ideally 48) after it.", ...adults },
+    { id: "colour-consultation", categoryId: "colour", name: "Colour consultation & patch test", durationMin: 15, price: 0, description: "Free. Needed before your first colour with us: your colour appointment starts at least 24 hours (ideally 48) after it. Men's highlights are by consultation.", ...adults },
     { id: "root-colour", categoryId: "colour", name: "Roots colour", durationMin: 75, price: 70, priceFrom: true, ...colour, description: "About 30 minutes applying, then 40–45 minutes developing." },
     { id: "full-colour", categoryId: "colour", name: "Full head colour", durationMin: 75, price: 95, priceFrom: true, ...colour },
     { id: "balayage", categoryId: "colour", name: "Balayage", durationMin: 150, price: 180, priceFrom: true, ...colour, description: "Hand-painted, natural-looking lightening. Includes toner. About 2.5 hours or more." },
@@ -160,33 +162,33 @@ export const catalog: Catalog = {
       id: "toner",
       categoryId: "colour",
       name: "Toner",
-      durationMin: 30,
+      durationMin: 15,
       price: 40,
       description: "Used after lightening or highlights to deposit a soft, customised shade and refine the final colour result.",
       ...womens,
       needsFirst: PATCH_TEST,
       addOnTo: { offeringIds: HIGHLIGHTS },
     },
-    { id: "t-section", categoryId: "highlights", name: "T-section highlights", durationMin: 90, price: 140, priceFrom: true, ...colour, description: "Highlights along the parting and hairline." },
-    { id: "half-highlights", categoryId: "highlights", name: "Half head highlights", durationMin: 120, price: 160, ...colour, description: "Foil highlights on the top and sides." },
-    { id: "highlights", categoryId: "highlights", name: "Full head highlights", durationMin: 150, price: 180, ...colour, description: "Foil highlights through the whole head." },
+    { id: "t-section", categoryId: "highlights", name: "T-section highlights", durationMin: 45, price: 140, priceFrom: true, ...colour, description: "Highlights along the parting and hairline." },
+    { id: "half-highlights", categoryId: "highlights", name: "Half head highlights", durationMin: 60, price: 160, ...colour, description: "Foil highlights on the top and sides." },
+    { id: "highlights", categoryId: "highlights", name: "Full head highlights", durationMin: 75, price: 180, ...colour, description: "Foil highlights through the whole head." },
     {
       id: "head-massage",
       categoryId: "massage",
       name: "Head massage",
       durationMin: 15,
       price: 25,
-      description: "On its own or added to your appointment.",
+      description: "A dedicated head massage with Svetlana, on its own or added to your appointment.",
       ...adults,
       ...massage,
     },
     {
       id: "back-massage",
       categoryId: "massage",
-      name: "Back, shoulder & head massage",
+      name: "Neck, shoulders & head massage",
       durationMin: 30,
       price: 40,
-      description: "Back, upper back, shoulders and head. On its own or added to your appointment.",
+      description: "Neck, shoulders and head, with Svetlana, on its own or added to your appointment.",
       ...adults,
       ...massage,
     },
@@ -202,10 +204,10 @@ export const catalog: Catalog = {
       serviceIds: [...UNISEX, ...COLOURIST, ...KIDS, "toddler-cut", "beard-trim", ...MASSAGE],
       workingDays: [1, 2, 3, 4, 5],
     },
-    { id: "ines", name: "Ines", role: "Unisex Stylist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS, "beard-trim", ...MASSAGE], workingDays: [0, 1, 2, 5, 6] },
-    { id: "viktoria", name: "Viktoria", role: "Unisex Stylist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS, "beard-trim", ...MASSAGE], workingDays: [1, 2, 3, 4, 6] },
-    { id: "alex", name: "Alex", role: "Barber", serviceIds: [...MENS_CUTS, "skin-fade", "beard-trim", "deep-treatment", "boys-cut", ...MASSAGE], workingDays: [1, 2, 3, 4, 6] },
-    { id: "anca", name: "Anca", role: "Unisex Stylist & Colourist", serviceIds: [...UNISEX, ...COLOURIST, ...KIDS, ...MASSAGE], workingDays: [0, 3, 4, 5, 6] },
+    { id: "ines", name: "Ines", role: "Unisex Stylist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS, "beard-trim"], workingDays: [0, 1, 2, 5, 6] },
+    { id: "viktoria", name: "Viktoria", role: "Unisex Stylist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS, "beard-trim"], workingDays: [1, 2, 3, 4, 6] },
+    { id: "alex", name: "Alex", role: "Barber", serviceIds: [...MENS_CUTS, "skin-fade", "beard-trim", ...MENS_COLOUR, "deep-treatment", "boys-cut"], workingDays: [1, 2, 3, 4, 6] },
+    { id: "anca", name: "Anca", role: "Unisex Stylist & Colourist", serviceIds: [...UNISEX, ...COLOURIST, ...KIDS], workingDays: [0, 3, 4, 5, 6] },
   ],
   // As the booking system has them: Family Visit applies by itself to 3 or more people booked together.
   offers: [

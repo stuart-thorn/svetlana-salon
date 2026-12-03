@@ -2,6 +2,54 @@
 
 Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
 
+## 2026-12-03 (her reply): children's wash, hot towel on request, timings, massages, men's colour
+
+Her reply to the draft below. The prices for Highlights and men's colour stay as set.
+
+- **Children's cuts.** Boys' and girls' cuts have no basin wash: the stylist uses a water spray when needed. Their
+  descriptions say so. The toddler haircut is unchanged.
+- **Hot towel.** Complimentary on request for adult haircuts. The wash/rinse and 5-minute head massage stay
+  included. The home price list says so.
+- **Timings.** T-section highlights 45 minutes, half head 1 hour, full head 1 hour 15. Toner 15 minutes.
+- **No booking into processing time.** Highlights, bleach and full colour block the stylist for the whole
+  appointment, because reaction times vary too much. The system already works this way: it has no processing gaps.
+  The team adds styling time for a full head or a finish themselves when booking in. If processing gaps are built
+  (bookable-agent `docs/clients/ng-canary-wharf.md`, 5a), they apply only to tint/colour that she or Anca lead.
+- **Massages.** The complimentary 5-minute head massage is part of every adult cut, and everyone gives it. The
+  bookable 15-minute head massage (£25) and 30-minute massage are with Svetlana only for now, while she finishes
+  her training. The 30-minute massage is renamed "Neck, shoulders & head massage" (£40).
+  - A visit has one stylist. So a cut with a massage added can only be booked with Svetlana.
+  - A client of another stylist books the massage as a separate appointment.
+- **Men's colour.** Alex joins Svetlana, Anca, Ines and Viktoria; she will train him.
+- **Men's highlights.** By consultation, not a menu item. The Colour consultation & patch test description says so.
+
+### Reply (draft, 3 Dec, second)
+
+> **Subject:** Re: Highlights, men's colour, massage and photos
+>
+> Hi Svetlana,
+>
+> Thank you, all done:
+>
+> 1. **Children's cuts.** Boys' and girls' cuts now say that we don't wash children's hair at the basin and use a
+>    water spray when needed. The toddler haircut is unchanged. Adult cuts now say the hot towel is complimentary on
+>    request.
+> 2. **Timings.** Highlights are now 45 minutes (T-section), 1 hour (half head) and 1 hour 15 (full head), and toner
+>    is 15 minutes. The system never books another client into colour or highlights: the stylist's whole appointment
+>    stays blocked, so you can add any styling time yourselves when you book in. If we later let short services fit
+>    into processing time, it will only be for tint/colour that you or Anca lead.
+> 3. **Massages.** The 15-minute head massage and the 30-minute neck, shoulders and head massage (renamed from
+>    "back, shoulder & head") can now be booked with you only. One thing to know: a client books one stylist for
+>    their visit, so a client who adds a massage to a haircut will be booked with you for both. A client who wants a
+>    cut with Ines, for example, can book the massage with you as a separate appointment.
+> 4. **Men's colour and highlights.** Alex can now be booked for men's colour. Men's highlights aren't on the
+>    menu; the colour consultation says they're by consultation.
+>
+> You can see the changes at https://d3pgslnze1o1uf.cloudfront.net and in your admin at https://www.bookableagent.com.
+>
+> Best wishes,
+> Stuart
+
 ## 2026-12-03: adults-only hot towel, highlights, men's colour, toner, massage, photos
 
 Her message of 3 Dec, with Toner added after it. Defaults we've taken are marked "to confirm".
