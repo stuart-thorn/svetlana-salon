@@ -16,6 +16,7 @@ import { salon } from "../../data/content";
 import type { CartAction } from "../Cart";
 import Confirmation from "../Confirmation";
 import { useCustomer } from "../customer";
+import { useMarketingBoxes } from "../marketing";
 import Payment from "../Payment";
 import { provider } from "../provider";
 import DateStep from "../steps/DateStep";
@@ -59,6 +60,8 @@ export default function GroupBookingPage() {
     setCustomer((c) => ({ ...c, email: signedInEmail, name: profile?.customer?.name || c.name, phone: c.phone || profile?.customer?.phone || "" }));
   }, [signedInEmail, profile]);
 
+  // "Keep in touch" (the person paying): their own choices ticked when signed in.
+  const marketing = useMarketingBoxes(catalog?.marketing, profile?.marketing?.channels);
   const [customerErrors, setCustomerErrors] = useState<CustomerErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [slotError, setSlotError] = useState<string | null>(null);
@@ -120,7 +123,13 @@ export default function GroupBookingPage() {
     if (Object.keys(errors).length || !draft.date || !draft.slot) return;
     setSubmitting(true);
     try {
-      const result = await provider.createPartyBooking!({ party: draft.people, date: draft.date, slot: draft.slot, customer });
+      const result = await provider.createPartyBooking!({
+        party: draft.people,
+        date: draft.date,
+        slot: draft.slot,
+        customer,
+        ...(marketing.prompt && { marketing: marketing.choices() }),
+      });
       setBookedOffers(savings);
       if (result.status === "pending_payment") setPending(result);
       else {
@@ -314,6 +323,7 @@ export default function GroupBookingPage() {
                 {...(catalog.cancellation && { cancellationHours: catalog.cancellation.windowHours })}
                 {...(profile?.customer?.name && { accountName: profile.customer.name })}
                 {...(customerState.status === "signed_out" && { onSignedIn: signedIn })}
+                {...(marketing.prompt && { marketing: marketing.prompt, marketingChecked: marketing.checked, onMarketing: marketing.set })}
               />
             )}
           </main>

@@ -2,6 +2,24 @@
 
 Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
 
+## 2026-12-03: marketing permission (our decision, to tell her)
+
+Not her decision yet; ours, to explain and confirm with her.
+
+- **Keep in touch.** From opening, the booking details step asks "Keep in touch with N&G Canary Wharf: receive news
+  and offers, invitations to review us and suggestions for when to book again", with an **Email** and a **Text
+  message** box, both **unticked**. Booking never needs a tick. Customers change it on My account, and every
+  marketing message will carry an unsubscribe link. Messages about bookings (confirmations, reminders) are separate
+  and carry on whatever they choose.
+- **Why unticked.** Her privacy page says "We don't send marketing unless you've said yes", and explicit consent
+  needs no legal check. UK law also allows the email box to start ticked for customers who are booking (the "soft
+  opt-in"), and the system supports it, but its wording needs checking before it's used, and review invitations
+  wouldn't be covered by it. It can be switched on later in Marketing → Settings.
+- **Nothing is sent yet.** Collecting permission from day one means she'll have a list to email when sending is
+  ready. Staff record what customers say at the desk or on the phone (with a note), on the customer's page or when
+  booking.
+- **Privacy page** now names the marketing purposes and how to unsubscribe.
+
 ## 2026-12-02: clubs, beard trim team, hot towel and head massage, phone, start date
 
 Her answers to the 1 December points.

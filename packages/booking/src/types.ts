@@ -105,6 +105,29 @@ export interface Catalog {
   offers?: Offer[];
   /** Free choices when booking, e.g. "Silent appointment": no time, no price. */
   bookingPreferences?: BookingPreference[];
+  /** The "keep in touch" question for the details step; absent when the salon doesn't ask. */
+  marketing?: MarketingPrompt;
+}
+
+export type MarketingChannel = "email" | "sms";
+
+/**
+ * Asking whether the customer would like to hear from the salon (news, offers, suggestions): one box per channel.
+ * The wording comes from the booking system and is shown as it is. Never needed to book.
+ */
+export interface MarketingPrompt {
+  heading: string;
+  body: string;
+  footnote: string;
+  channels: { channel: MarketingChannel; label: string; noticeVersionId: string; initiallyChecked: boolean }[];
+}
+
+/** One box as the customer left it, with how it started (a pre-ticked box left alone isn't the same as a tick). */
+export interface MarketingChoice {
+  channel: MarketingChannel;
+  checked: boolean;
+  initiallyChecked: boolean;
+  noticeVersionId: string;
 }
 
 /** A free choice when booking, e.g. "Silent appointment". */
@@ -213,6 +236,8 @@ export interface BookingRequest extends AvailabilityQuery {
   preferenceIds?: string[];
   /** Keep them as the signed-in customer's own, ticked for them next time. */
   rememberPreferences?: boolean;
+  /** The "keep in touch" boxes as the customer left them (`Catalog.marketing`). */
+  marketing?: MarketingChoice[];
 }
 
 /** One person in a booking for several people. */
@@ -244,6 +269,8 @@ export interface PartyBookingRequest {
   /** The slot chosen: everyone is booked with the professionals it shows. */
   slot: PartySlot;
   customer: Customer;
+  /** The "keep in touch" boxes (`Catalog.marketing`). */
+  marketing?: MarketingChoice[];
 }
 
 export interface BookingConfirmation {
@@ -338,6 +365,8 @@ export interface CustomerProfile {
     /** Booking preferences they keep, ticked for them when they book. */
     preferenceIds?: string[];
   };
+  /** Their marketing choices and the question to show on their account; absent when the salon doesn't ask. */
+  marketing?: { prompt: MarketingPrompt; channels: { channel: MarketingChannel; checked: boolean }[] };
   /** Their memberships in force or still to come. */
   memberships?: MembershipSummary[];
   /** Bookings to come, soonest first, and recent visits, newest first (their account page). */
@@ -395,7 +424,7 @@ export interface BookingProvider {
   /** The signed-in customer (needs a customer token); absent where customer sign-in isn't offered. */
   getCustomerProfile?(): Promise<CustomerProfile>;
   /** The signed-in customer changes their own name or phone, or the booking preferences they keep. */
-  updateCustomerProfile?(change: { firstName?: string; lastName?: string; phone?: string; preferenceIds?: string[] }): Promise<CustomerProfile>;
+  updateCustomerProfile?(change: { firstName?: string; lastName?: string; phone?: string; preferenceIds?: string[]; marketing?: MarketingChoice[] }): Promise<CustomerProfile>;
   /** The signed-in customer buys products (pending until paid). Absent where buying online isn't offered. */
   buyProducts?(request: { lines: { productId: string; quantity: number }[]; customer: { name: string; email: string; phone?: string } }): Promise<Purchase>;
   /** A purchase as it stands now (after paying, until the payment has gone through). */

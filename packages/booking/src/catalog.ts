@@ -151,6 +151,16 @@ export const catalog: Catalog = {
   ],
   // Free choices when booking, as the booking system has them (client, 1 Dec 2026).
   bookingPreferences: [{ id: "silent", label: "Silent appointment", description: "Relax, recharge or work quietly, without small talk." }],
+  // "Keep in touch", as the booking system asks it: unticked boxes for email and texts (decision, 3 Dec 2026).
+  marketing: {
+    heading: "Keep in touch with N&G Canary Wharf",
+    body: "Receive news and offers, invitations to review us and suggestions for when to book again.",
+    footnote: "You can unsubscribe at any time.",
+    channels: [
+      { channel: "email", label: "Email", noticeVersionId: "explicit-v1", initiallyChecked: false },
+      { channel: "sms", label: "Text message", noticeVersionId: "explicit-v1", initiallyChecked: false },
+    ],
+  },
   openingHours: [
     { open: h(10), close: h(18) }, // Sun
     { open: h(8), close: h(19) }, // Mon–Fri

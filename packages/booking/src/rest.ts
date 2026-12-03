@@ -15,6 +15,8 @@ import {
   type NeedsFirst,
   type Offer,
   type ManagedBooking,
+  type MarketingChannel,
+  type MarketingPrompt,
   type OnlinePayment,
   type MembershipSummary,
   type OpeningHours,
@@ -57,6 +59,8 @@ interface ApiCatalog {
   requirements?: { id: string; name: string; metByOfferingIds?: string[] }[];
   /** Free choices when booking, e.g. "Silent appointment". */
   bookingPreferences?: { id: string; label: string; description?: string }[];
+  /** The marketing permission question (the booking system's own wording). */
+  marketing?: MarketingPrompt;
   locations: { id: string; kind: string; openingHours?: ({ open: string; close: string } | null)[] }[];
   categories: ({ id: string; name: string } & ApiPolicyOverrides & ApiPrerequisites)[];
   /** Absent from catalogues published before audiences existed. */
@@ -155,6 +159,7 @@ interface ApiCustomerProfile {
     preferenceIds?: string[];
   };
   records?: { requirementId: string; at: string; validUntil?: string }[];
+  marketing?: { prompt: MarketingPrompt; channels: { channel: MarketingChannel; checked: boolean }[] };
 }
 interface ApiProblem {
   code?: string;
@@ -270,6 +275,7 @@ function toProfile(p: ApiCustomerProfile): CustomerProfile {
     ...(p.upcoming?.length && { upcoming: p.upcoming.map(toVisit) }),
     ...(p.recent?.length && { recent: p.recent.map(toVisit) }),
     ...(p.records?.length && { records: p.records.map(({ requirementId, at, validUntil }) => ({ requirementId, at, ...(validUntil && { validUntil }) })) }),
+    ...(p.marketing?.prompt.channels.length && { marketing: p.marketing }),
   };
 }
 
@@ -371,6 +377,7 @@ export function toCatalog(api: ApiCatalog, locationId: string): Catalog {
           }),
         ),
     }),
+    ...(api.marketing?.channels.length && { marketing: api.marketing }),
     ...(api.bookingPreferences?.length && {
       bookingPreferences: api.bookingPreferences.map((p) => ({ id: p.id, label: p.label, ...(p.description && { description: p.description }) })),
     }),
@@ -537,6 +544,7 @@ export function createRestProvider(options: RestProviderOptions): BookingProvide
         ...(request.offerIds?.length && { promotionIds: request.offerIds }),
         ...(request.preferenceIds?.length && { preferenceIds: request.preferenceIds }),
         ...(request.rememberPreferences && { rememberPreferences: true }),
+        ...(request.marketing?.length && { marketing: request.marketing }),
       });
       return toConfirmation(
         await call<ApiBooking>("/bookings", { method: "POST", headers: { "Idempotency-Key": idempotencyKeyFor(body), ...signedIn() }, body }),
@@ -572,6 +580,7 @@ export function createRestProvider(options: RestProviderOptions): BookingProvide
         date: request.date,
         time: request.slot.time,
         customer: request.customer,
+        ...(request.marketing?.length && { marketing: request.marketing }),
       });
       return toPartyConfirmation(
         await call<ApiBooking>("/bookings", { method: "POST", headers: { "Idempotency-Key": idempotencyKeyFor(body), ...signedIn() }, body }),

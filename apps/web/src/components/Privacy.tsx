@@ -40,8 +40,17 @@ export default function Privacy() {
           up to date (our legitimate interest in giving you good service).
         </li>
         <li>To keep financial records, as the law requires.</li>
+        <li>
+          If you tick the boxes to keep in touch, to send you news and offers, invitations to review us and suggestions
+          for when to book again, by email or text as you chose (your consent). We keep a record of what you agreed to
+          and when.
+        </li>
       </ul>
-      <p className="mt-3">We don't send marketing unless you've said yes, and we never sell your information.</p>
+      <p className="mt-3">
+        We don't send marketing unless you've said yes, and we never sell your information. You can change your mind at
+        any time: use the unsubscribe link in any of our marketing messages, untick the boxes on your account page, or
+        ask us. Messages about your bookings, such as confirmations and reminders, aren't marketing and carry on.
+      </p>
 
       <h2 className={h2}>Signing in</h2>
       <p>

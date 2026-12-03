@@ -8,6 +8,7 @@ import { visitsText } from "./memberships";
 import { provider } from "./provider";
 import { Notice, Spinner, formatLongDate } from "./ui";
 import { useAsync } from "./useAsync";
+import { MarketingBoxes, useMarketingBoxes } from "./marketing";
 
 const input = "mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none transition-colors focus:border-accent sm:text-sm";
 const button = "inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white cta-hover disabled:opacity-60";
@@ -59,6 +60,9 @@ export default function AccountPage() {
             <Details profile={profile} onSaved={setProfile} onSignOut={signOut} />
             {(catalog?.bookingPreferences?.length ?? 0) > 0 && provider.updateCustomerProfile && (
               <Preferences key={(profile.customer?.preferenceIds ?? []).join()} profile={profile} offered={catalog!.bookingPreferences!} onSaved={setProfile} />
+            )}
+            {profile.marketing && provider.updateCustomerProfile && (
+              <MarketingPreferences key={profile.marketing.channels.map((c) => `${c.channel}:${c.checked}`).join()} profile={profile} onSaved={setProfile} />
             )}
             <Memberships profile={profile} />
             <Visits title="Coming up" visits={profile.upcoming} empty="Nothing booked." manage />
@@ -188,6 +192,57 @@ function Preferences({ profile, offered, onSaved }: { profile: CustomerProfile; 
             {busy && <Spinner />} Save
           </button>
           {done && !changed && <span className="text-sm text-muted">Saved.</span>}
+        </div>
+      </form>
+    </section>
+  );
+}
+
+/**
+ * Whether they'd like to hear from the salon, per channel: the same question as when booking, with their own answer.
+ * Messages about their bookings aren't affected, and the page says so.
+ */
+function MarketingPreferences({ profile, onSaved }: { profile: CustomerProfile; onSaved: (p: CustomerProfile) => void }) {
+  const boxes = useMarketingBoxes(profile.marketing!.prompt, profile.marketing!.channels);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!provider.updateCustomerProfile) return;
+    setBusy(true);
+    setError(null);
+    try {
+      onSaved(await provider.updateCustomerProfile({ marketing: boxes.choices() }));
+      setDone(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Your choices weren't saved. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section>
+      <h2 className={heading}>Marketing preferences</h2>
+      <form onSubmit={save} className="mt-3 space-y-3">
+        <MarketingBoxes
+          prompt={boxes.prompt!}
+          checked={boxes.checked}
+          onChange={(c, on) => {
+            setDone(false);
+            boxes.set(c, on);
+          }}
+          heading={false}
+        />
+        <p className="text-xs text-muted">This doesn't affect messages about your bookings, such as confirmations and reminders.</p>
+        {error && <Notice tone="error">{error}</Notice>}
+        <div className="flex items-center gap-3">
+          <button type="submit" className={button} disabled={busy || !boxes.changed}>
+            {busy && <Spinner />} Save
+          </button>
+          {done && !boxes.changed && <span className="text-sm text-muted">Saved.</span>}
         </div>
       </form>
     </section>

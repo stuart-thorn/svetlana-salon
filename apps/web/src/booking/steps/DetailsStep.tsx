@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from "react";
-import { CodeError, formatPrice, type BookingPreference, type Customer, type CustomerSession, type Offer } from "@salon/booking";
+import { CodeError, formatPrice, type BookingPreference, type Customer, type CustomerSession, type MarketingChannel, type MarketingPrompt, type Offer } from "@salon/booking";
 import { customerAuth } from "../provider";
 import { Link } from "../../router";
 import { Spinner } from "../ui";
 import { cancellationRule } from "../policy";
+import { MarketingBoxes } from "../marketing";
 
 export type CustomerErrors = Partial<Record<keyof Customer, string>>;
 
@@ -46,6 +47,10 @@ interface Props {
   /** Signed in: keep the ticked ones for next time. */
   rememberPreferences?: boolean;
   onRememberPreferences?: (on: boolean) => void;
+  /** "Keep in touch": the salon's marketing question, and the boxes as they are now. */
+  marketing?: MarketingPrompt;
+  marketingChecked?: Partial<Record<MarketingChannel, boolean>>;
+  onMarketing?: (channel: MarketingChannel, on: boolean) => void;
 }
 
 const inputClass =
@@ -77,6 +82,9 @@ export default function DetailsStep({
   onPreference,
   rememberPreferences,
   onRememberPreferences,
+  marketing,
+  marketingChecked = {},
+  onMarketing,
 }: Props) {
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -188,6 +196,7 @@ export default function DetailsStep({
             </button>
           </p>
         ))}
+      {marketing && onMarketing && <MarketingBoxes prompt={marketing} checked={marketingChecked} onChange={onMarketing} />}
       <p className="text-xs text-muted">
         {deposit?.agreed
           ? `A ${formatPrice(deposit.now)} deposit is paid online on the next step to secure your appointment. It counts towards the price we agree with you in the salon${deposit.atSalon > 0 ? `, and the remaining ${formatPrice(deposit.atSalon)} for your other services is paid in the salon too` : ""}. We'll email your confirmation.`

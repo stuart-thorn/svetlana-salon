@@ -314,4 +314,42 @@ describe("memberships and purchases", () => {
       ],
     });
   });
+
+  it("passes the marketing question through, sends the boxes with a booking, and reads and saves them on the account", async () => {
+    const prompt = {
+      heading: "Keep in touch with N&G",
+      body: "Receive news and offers, invitations to review us and suggestions for when to book again.",
+      footnote: "You can unsubscribe at any time.",
+      channels: [
+        { channel: "email", label: "Email", mode: "explicit_opt_in", noticeVersionId: "explicit-v1", initiallyChecked: false },
+        { channel: "sms", label: "Text message", mode: "explicit_opt_in", noticeVersionId: "explicit-v1", initiallyChecked: false },
+      ],
+    };
+    const profile = { email: "a@b.c", marketing: { prompt, channels: [{ channel: "email", checked: true }, { channel: "sms", checked: false }] } };
+    const { provider, calls } = fakeApi(
+      {
+        "GET /v1/catalog": { body: { tenant: { name: "N&G", policies: { payment: { kind: "none" } } }, locations: [], categories: [], offerings: [], providers: [], skills: [], marketing: prompt } },
+        "POST /v1/bookings": { status: 201, body: booking() },
+        "GET /v1/me": { body: profile },
+        "PATCH /v1/me": { body: profile },
+      },
+      () => "token",
+    );
+    expect((await provider.getCatalog()).marketing).toEqual(prompt);
+    const marketing = [{ channel: "email" as const, checked: true, initiallyChecked: false, noticeVersionId: "explicit-v1" }];
+    await provider.createBooking({ stylistId: "elena", serviceIds: ["womens-cut"], date: "2026-11-25", time: "10:00", customer: { name: "A", email: "a@b.c", phone: "" }, marketing });
+    expect(JSON.parse(String(calls.find((c) => c.init?.method === "POST")!.init!.body)).marketing).toEqual(marketing);
+    expect((await provider.getCustomerProfile!()).marketing?.channels).toEqual([
+      { channel: "email", checked: true },
+      { channel: "sms", checked: false },
+    ]);
+    await provider.updateCustomerProfile!({ marketing });
+    expect(JSON.parse(String(calls.find((c) => c.init?.method === "PATCH")!.init!.body))).toEqual({ marketing });
+  });
+
+  it("sends no marketing field when the salon doesn't ask", async () => {
+    const { provider, calls } = fakeApi({ "POST /v1/bookings": { status: 201, body: booking() } });
+    await provider.createBooking({ stylistId: "elena", serviceIds: ["womens-cut"], date: "2026-11-25", time: "10:00", customer: { name: "A", email: "a@b.c", phone: "" } });
+    expect(JSON.parse(String(calls[0]!.init!.body))).not.toHaveProperty("marketing");
+  });
 });

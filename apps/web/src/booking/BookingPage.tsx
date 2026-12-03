@@ -22,6 +22,7 @@ import Confirmation from "./Confirmation";
 import { useCustomer } from "./customer";
 import { CustomerSignIn } from "./CustomerSignIn";
 import Payment from "./Payment";
+import { useMarketingBoxes } from "./marketing";
 import { salon } from "../data/content";
 import { isDemo, isTestMode, provider } from "./provider";
 import { FAMILY, STEPS, STEP_LABELS, STEP_TITLES, furthestStep, isStep, stepIndex, stylistIdOrNull, useDraft, type Step } from "./state";
@@ -72,6 +73,8 @@ export default function BookingPage() {
   useEffect(() => {
     if (savedPreferences?.length) setPreferenceIds(savedPreferences);
   }, [savedPreferences]);
+  // "Keep in touch": the salon's marketing question, a signed-in customer's own choices ticked for them.
+  const marketing = useMarketingBoxes(catalog?.marketing, profile?.marketing?.channels);
   const offered = catalog?.bookingPreferences ?? [];
   const preferencesNow = preferenceIds.filter((id) => offered.some((p) => p.id === id));
   // A confirmed booking may have used membership visits: show the visits left when they book another.
@@ -120,11 +123,12 @@ export default function BookingPage() {
         ...(claimedNow.length && { offerIds: claimedNow }),
         ...(preferencesNow.length && { preferenceIds: preferencesNow }),
         ...(rememberPreferences && signedInEmail && { rememberPreferences: true }),
+        ...(marketing.prompt && { marketing: marketing.choices() }),
       });
       setBookedOffers(savings.map((s) => s.offer));
       setBookedPreferences(offered.filter((p) => preferencesNow.includes(p.id)).map((p) => p.label));
       setClaimed([]);
-      if (rememberPreferences) refreshCustomer();
+      if (rememberPreferences || (signedInEmail && marketing.changed)) refreshCustomer();
       if (result.status === "pending_payment") {
         setPending(result);
       } else {
@@ -420,6 +424,7 @@ export default function BookingPage() {
                 chosenPreferences={preferencesNow}
                 onPreference={(id, on) => setPreferenceIds((ids) => (on ? [...ids, id] : ids.filter((x) => x !== id)))}
                 {...(signedInEmail && { rememberPreferences, onRememberPreferences: setRememberPreferences })}
+                {...(marketing.prompt && { marketing: marketing.prompt, marketingChecked: marketing.checked, onMarketing: marketing.set })}
                 {...(profile?.customer?.name && { accountName: profile.customer.name })}
                 {...(customerState.status === "signed_out" && { onSignedIn: signedIn })}
               />
