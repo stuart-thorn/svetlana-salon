@@ -66,6 +66,11 @@ Her message of 3 Dec, with Toner added after it. Defaults we've taken are marked
 >
 > A head-and-shoulders photo in good light works best.
 >
+> **Keep in touch.** When clients book, they're now asked whether they'd like news and offers from N&G by email and
+> by text, with both boxes unticked. They never have to tick one to book, and they can change their minds in My account.
+> Booking confirmations and reminders still go to everyone. Nothing is sent yet, but from opening you'll be building a
+> list of people who've said yes. The privacy page explains this.
+>
 > A few things I've set that you may want to change:
 > - **Highlights:** I've booked them as 1½ hours (T-section), 2 hours (half head) and 2½ hours (full head).
 > - **Toner:** I've booked it as 30 minutes.
