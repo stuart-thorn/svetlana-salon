@@ -30,6 +30,10 @@ export default function Privacy() {
         <li>Your name, email address and phone number, and your birthday (day and month) if you choose to tell us.</li>
         <li>Your appointments: the date and time, the services, who looked after you, and what you paid.</li>
         <li>Anything you tell us in the notes, and notes our team adds to help look after you, such as allergies or patch-test dates.</li>
+        <li>
+          How you found our booking page, if you book online: the link you followed (such as the one on our Instagram)
+          or the website that sent you. It's kept with your booking so we can see which places bring us customers.
+        </li>
       </ul>
 
       <h2 className={h2}>Why</h2>
@@ -38,6 +42,10 @@ export default function Privacy() {
         <li>
           To remember your past visits, so we can suggest the person who looked after you last and keep your details
           up to date (our legitimate interest in giving you good service).
+        </li>
+        <li>
+          To see which of the places we share our booking page, such as Instagram, bring us bookings (our legitimate
+          interest in running our business).
         </li>
         <li>To keep financial records, as the law requires.</li>
         <li>
