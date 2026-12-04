@@ -1,3 +1,4 @@
+import { currentArrival } from "./arrival";
 import { createCustomerAuth, createMockProvider, createRestProvider, type BookingProvider, type CustomerAuth } from "@salon/booking";
 
 /**
@@ -21,7 +22,7 @@ export const customerAuth: CustomerAuth | undefined =
   apiUrl && customerPoolClientId ? createCustomerAuth({ clientId: customerPoolClientId, ...(tenantId && { tenantId }) }) : undefined;
 
 export const provider: BookingProvider = apiUrl
-  ? createRestProvider({ baseUrl: apiUrl, apiKey, locationId, customerToken: () => customerAuth?.session()?.idToken })
+  ? createRestProvider({ baseUrl: apiUrl, apiKey, locationId, customerToken: () => customerAuth?.session()?.idToken, arrival: currentArrival })
   : createMockProvider();
 
 /** Shows a "demo mode" banner while availability is simulated. */

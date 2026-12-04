@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { createRestProvider } from "./rest";
 import { depositFor } from "./utils";
+import type { Arrival } from "./arrival";
 import { BookingExpiredError, IncompatibleServicesError, PaymentsUnavailableError, PrerequisiteMissingError, SlotUnavailableError } from "./types";
 
 const gbp = (amount: number) => ({ amount, currency: "GBP" });
 
-function fakeApi(routes: Record<string, { status?: number; body: unknown }>, customerToken?: () => string | undefined) {
+function fakeApi(routes: Record<string, { status?: number; body: unknown }>, customerToken?: () => string | undefined, arrival?: () => Arrival | undefined) {
   const calls: { url: string; init?: RequestInit }[] = [];
   const fetch = (async (url: string, init?: RequestInit) => {
     calls.push({ url, init });
@@ -14,7 +15,7 @@ function fakeApi(routes: Record<string, { status?: number; body: unknown }>, cus
     if (!route) throw new Error(`Unexpected ${key}`);
     return new Response(JSON.stringify(route.body), { status: route.status ?? 200 });
   }) as typeof globalThis.fetch;
-  const provider = createRestProvider({ baseUrl: "http://api.test/v1/", apiKey: "pk_test_x", locationId: "cw", fetch, ...(customerToken && { customerToken }) });
+  const provider = createRestProvider({ baseUrl: "http://api.test/v1/", apiKey: "pk_test_x", locationId: "cw", fetch, ...(customerToken && { customerToken }), ...(arrival && { arrival }) });
   return { provider, calls };
 }
 
@@ -128,6 +129,19 @@ describe("REST provider", () => {
     const sent = JSON.parse(calls[0]!.init!.body as string);
     expect(sent).toMatchObject({ locationId: "cw", providerId: null, offeringIds: ["balayage"] });
     expect((calls[0]!.init?.headers as Record<string, string>)["Idempotency-Key"]).toMatch(/^[0-9a-f-]{36}$/);
+  });
+
+  it("sends where the visit came from with the booking, and nothing when there's nothing", async () => {
+    let arrival: Arrival | undefined = { utm: { source: "instagram", medium: "bio" } };
+    const { provider, calls } = fakeApi({ "POST /v1/bookings": { status: 201, body: booking() } }, undefined, () => arrival);
+    const request = { stylistId: "elena", serviceIds: ["womens-cut"], date: "2026-11-25", time: "10:00", customer: { name: "A", email: "a@b.c", phone: "" } };
+    await provider.createBooking(request);
+    expect(JSON.parse(calls[0]!.init!.body as string)).toMatchObject({ utm: { source: "instagram", medium: "bio" } });
+    arrival = undefined;
+    await provider.createBooking(request);
+    const sent = JSON.parse(calls[1]!.init!.body as string);
+    expect(sent).not.toHaveProperty("utm");
+    expect(sent).not.toHaveProperty("referrer");
   });
 
   it("hands over Stripe's payment details for the deposit, and polls the booking's status", async () => {

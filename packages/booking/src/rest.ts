@@ -1,3 +1,4 @@
+import { arrivalFields, type Arrival } from "./arrival";
 import {
   BookingExpiredError,
   IncompatibleServicesError,
@@ -40,6 +41,8 @@ export interface RestProviderOptions {
   fetch?: typeof fetch;
   /** The signed-in customer's ID token, sent with bookings and profile reads (customer sign-in, §4.4). */
   customerToken?: () => string | undefined;
+  /** Where this visit came from (a tagged link or another site), sent with bookings for the salon's reports. */
+  arrival?: () => Arrival | undefined;
 }
 
 // ── API shapes (subset of bookable-agent's @bookable/types) ────────────────────────
@@ -549,6 +552,7 @@ export function createRestProvider(options: RestProviderOptions): BookingProvide
         ...(request.preferenceIds?.length && { preferenceIds: request.preferenceIds }),
         ...(request.rememberPreferences && { rememberPreferences: true }),
         ...(request.marketing?.length && { marketing: request.marketing }),
+        ...arrivalFields(options.arrival?.()),
       });
       return toConfirmation(
         await call<ApiBooking>("/bookings", { method: "POST", headers: { "Idempotency-Key": idempotencyKeyFor(body), ...signedIn() }, body }),
@@ -585,6 +589,7 @@ export function createRestProvider(options: RestProviderOptions): BookingProvide
         time: request.slot.time,
         customer: request.customer,
         ...(request.marketing?.length && { marketing: request.marketing }),
+        ...arrivalFields(options.arrival?.()),
       });
       return toPartyConfirmation(
         await call<ApiBooking>("/bookings", { method: "POST", headers: { "Idempotency-Key": idempotencyKeyFor(body), ...signedIn() }, body }),
