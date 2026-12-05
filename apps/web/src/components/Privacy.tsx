@@ -4,7 +4,7 @@ import { salon } from "../data/content";
 
 /**
  * Privacy notice: what the salon keeps about customers and why. Draft wording for the salon to confirm;
- * the salon is the controller, Bookable Agent the processor that hosts the booking system.
+ * the salon is the controller, Ajenzia the processor that hosts the booking system.
  */
 export default function Privacy() {
   useEffect(() => {
@@ -69,7 +69,7 @@ export default function Privacy() {
 
       <h2 className={h2}>Who else sees it</h2>
       <p>
-        Our booking system is run for us by Bookable Agent, which stores your information on Amazon Web Services in the
+        Our booking system is run for us by Ajenzia, which stores your information on Amazon Web Services in the
         UK (London) and handles it only on our instructions. Card payments are handled by our payment provider; we
         never see your full card number.
       </p>

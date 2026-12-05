@@ -1,5 +1,5 @@
 /**
- * Where the customer came from, for the booking system's reports (Bookable Agent design §14.19): the UTM values of
+ * Where the customer came from, for the booking system's reports (Ajenzia design §14.19): the UTM values of
  * the link they arrived by, or the page that sent them. Kept for the visit and sent with the booking; the booking
  * system tidies the values and works out the source from the referrer itself.
  */
