@@ -65,7 +65,7 @@ export default function BookingPage() {
   const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
   const [claimed, setClaimed] = useState<string[]>([]);
   const [bookedOffers, setBookedOffers] = useState<Offer[]>([]);
-  // Booking preferences ("Silent appointment"): a signed-in customer's own are ticked for them.
+  // Booking preferences ("No Chat Cut"): a signed-in customer's own are ticked for them.
   const [preferenceIds, setPreferenceIds] = useState<string[]>([]);
   const [rememberPreferences, setRememberPreferences] = useState(false);
   const [bookedPreferences, setBookedPreferences] = useState<string[]>([]);

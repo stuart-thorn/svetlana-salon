@@ -108,7 +108,7 @@ export interface Catalog {
   cancellation?: { windowHours: number };
   /** Offers shown online: reductions on some services, days and times, some claimed by the customer. */
   offers?: Offer[];
-  /** Free choices when booking, e.g. "Silent appointment": no time, no price. */
+  /** Free choices when booking, e.g. "No Chat Cut": no time, no price. */
   bookingPreferences?: BookingPreference[];
   /** The "keep in touch" question for the details step; absent when the salon doesn't ask. */
   marketing?: MarketingPrompt;
@@ -135,7 +135,7 @@ export interface MarketingChoice {
   noticeVersionId: string;
 }
 
-/** A free choice when booking, e.g. "Silent appointment". */
+/** A free choice when booking, e.g. "No Chat Cut". */
 export interface BookingPreference {
   id: string;
   label: string;

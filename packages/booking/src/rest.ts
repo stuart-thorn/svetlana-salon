@@ -60,7 +60,7 @@ interface ApiCatalog {
   tenant: { name: string; policies: { payment: ApiPayment; cancellationWindowHours?: number }; audiencesPrompt?: string; sellsMemberships?: boolean };
   /** What some offerings need first (a patch test, a waiver). */
   requirements?: { id: string; name: string; metByOfferingIds?: string[] }[];
-  /** Free choices when booking, e.g. "Silent appointment". */
+  /** Free choices when booking, e.g. "No Chat Cut". */
   bookingPreferences?: { id: string; label: string; description?: string }[];
   /** The marketing permission question (the booking system's own wording). */
   marketing?: MarketingPrompt;

@@ -16,7 +16,7 @@ const heading = "text-xs font-medium tracking-[0.2em] text-muted uppercase";
 
 /**
  * /account: the signed-in customer's own page. Their details (name and phone; the email is how they sign in),
- * the booking preferences they keep ("Silent appointment", ticked for them when they book), memberships with
+ * the booking preferences they keep ("No Chat Cut", ticked for them when they book), memberships with
  * visits left, bookings to come and recent visits.
  */
 export default function AccountPage() {

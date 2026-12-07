@@ -13,7 +13,7 @@ const DEPOSIT: Service["deposit"] = { percent: 50 };
 const MENS_COLOUR = ["mens-semi-colour", "mens-permanent-colour"];
 const HIGHLIGHTS = ["t-section", "half-highlights", "highlights"];
 const COLOUR_SERVICES = ["root-colour", "full-colour", "balayage", ...HIGHLIGHTS, ...MENS_COLOUR];
-const CUTS = ["mens-two-number", "mens-graded", "mens-cut", "skin-fade", "mens-long", "mens-hair-design", "womens-cut", "womens-hair-design"];
+const CUTS = ["mens-two-number", "mens-graded", "mens-cut", "skin-fade", "mens-long", "mens-hair-design", "womens-cut", "womens-cut-medium", "womens-cut-long", "womens-hair-design"];
 const mens = { audienceIds: ["men"] };
 const womens = { audienceIds: ["women"] };
 const adults = { audienceIds: ["men", "women"] };
@@ -44,10 +44,12 @@ const KIDS_WASH = "We don't wash children's hair at the basin; we use a water sp
 /** A massage on its own or added to any adult service, with Svetlana only for now (client, 3 Dec 2026). */
 const massage = { exclusiveGroup: "massage", addOnTo: { categoryIds: ["men", "women", "colour", "highlights"] } };
 const designDescription =
-  "A tailored consultation and a bespoke cut designed around your face shape, head shape, hair texture, density, natural growth and lifestyle. The final price is agreed in advance.";
+  "A tailored consultation and a bespoke cut designed around your face shape, head shape, hair texture, density, natural growth and lifestyle.";
+/** Women's cuts are priced by hair length (client, 7 Dec 2026). */
+const womensCut = (length: string) => `Consultation, precision cut and finish, for ${length} hair. ${WASH}`;
 
 /**
- * N&G Canary Wharf's launch menu (prices updated 24 Nov 2026), subject to final confirmation.
+ * N&G Canary Wharf's launch menu (prices updated 24 Nov and 7 Dec 2026).
  * Mirrored in bookable-agent's salon template (packages/templates/src/salon.ts): keep them in step.
  * Durations are the client's chair times; ranges are booked at their upper end. The buzz cut is off the menu.
  * Clipper cuts and the beard trim: client, 1–2 Dec 2026. Highlights, toner, men's colour and massages: client,
@@ -55,7 +57,7 @@ const designDescription =
  * processing (her rule: gaps, if ever, only for tint she or Anca lead; never bleach, highlights or full colour).
  */
 const MENS_CUTS = ["mens-two-number", "mens-graded", "mens-cut", "mens-long", "mens-hair-design"];
-const UNISEX = [...MENS_CUTS, "womens-cut", "blow-dry", "womens-hair-design", "deep-treatment"];
+const UNISEX = [...MENS_CUTS, "womens-cut", "womens-cut-medium", "womens-cut-long", "blow-dry", "womens-hair-design", "deep-treatment"];
 const ROOTS = ["colour-consultation", "root-colour", ...MENS_COLOUR];
 /** Massages: Svetlana only, while she finishes her training (client, 3 Dec 2026). */
 const MASSAGE = ["head-massage", "back-massage"];
@@ -82,7 +84,7 @@ export const catalog: Catalog = {
     { id: "mens-graded", categoryId: "men", name: "Clipper cut (grades 2+, blended)", durationMin: 15, price: 30, description: `Two or more clipper grades from number 2 upwards (e.g. 2–7), blended. ${WASH}`, ...mens, ...cut },
     { id: "mens-cut", categoryId: "men", name: "Men's standard cut", durationMin: 30, price: 40, description: `Scissor or clipper cut and style. ${WASH}`, ...mens, ...cut },
     { id: "skin-fade", categoryId: "men", name: "Skin fade", durationMin: 45, price: 45, description: WASH, ...mens, ...cut },
-    { id: "mens-long", categoryId: "men", name: "Men's longer hair cut", durationMin: 60, price: 50, description: WASH, ...mens, ...cut },
+    { id: "mens-long", categoryId: "men", name: "Men's longer hair cut", durationMin: 45, price: 50, description: WASH, ...mens, ...cut },
     {
       id: "beard-trim",
       categoryId: "men",
@@ -120,23 +122,25 @@ export const catalog: Catalog = {
       id: "mens-hair-design",
       categoryId: "men",
       name: "Personalised Hair Design & Cut",
-      durationMin: 60,
+      durationMin: 45,
       price: 45,
-      priceFrom: true,
       description: `${designDescription} ${WASH}`,
       ...mens,
       ...cut,
     },
-    { id: "womens-cut", categoryId: "women", name: "Women's cut & finish", durationMin: 60, price: 70, priceFrom: true, description: `Consultation, precision cut and finish. From £70, depending on hair length and thickness. ${WASH}`, ...womens, ...cut },
+    // Three lengths, so the price online is exact (client, 7 Dec 2026); `womens-cut` stays the short one.
+    { id: "womens-cut", categoryId: "women", name: "Women's cut & finish: short hair", durationMin: 60, price: 70, description: womensCut("short"), ...womens, ...cut },
+    { id: "womens-cut-medium", categoryId: "women", name: "Women's cut & finish: medium hair", durationMin: 60, price: 80, description: womensCut("medium-length"), ...womens, ...cut },
+    { id: "womens-cut-long", categoryId: "women", name: "Women's cut & finish: long hair", durationMin: 60, price: 90, description: womensCut("long"), ...womens, ...cut },
     { id: "blow-dry", categoryId: "women", name: "Blow-dry", durationMin: 45, price: 50, description: "Wash and blow-dry, any length or style, with premium salon products.", ...womens, exclusiveGroup: "haircut", addOnTo: { offeringIds: COLOUR_SERVICES } },
     {
       id: "womens-hair-design",
       categoryId: "women",
       name: "Personalised Hair Design & Cut",
-      durationMin: 90,
+      durationMin: 60,
       price: 75,
       priceFrom: true,
-      description: `${designDescription} ${WASH}`,
+      description: `${designDescription} From £75, +£5 per length (short £75, medium £80, long £85), agreed in advance. ${WASH}`,
       ...womens,
       ...cut,
     },
@@ -200,14 +204,14 @@ export const catalog: Catalog = {
       // The owner; the only stylist for toddlers (from 18 months; client, 24 Nov 2026).
       id: "svetlana",
       name: "Svetlana",
-      role: "Owner · Unisex Stylist & Colourist",
+      role: "Senior Stylist",
       serviceIds: [...UNISEX, ...COLOURIST, ...KIDS, "toddler-cut", "beard-trim", ...MASSAGE],
       workingDays: [1, 2, 3, 4, 5],
     },
-    { id: "ines", name: "Ines", role: "Unisex Stylist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS, "beard-trim"], workingDays: [0, 1, 2, 5, 6] },
-    { id: "viktoria", name: "Viktoria", role: "Unisex Stylist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS, "beard-trim"], workingDays: [1, 2, 3, 4, 6] },
-    { id: "alex", name: "Alex", role: "Barber", serviceIds: [...MENS_CUTS, "skin-fade", "beard-trim", ...MENS_COLOUR, "deep-treatment", "boys-cut"], workingDays: [1, 2, 3, 4, 6] },
-    { id: "anca", name: "Anca", role: "Unisex Stylist & Colourist", serviceIds: [...UNISEX, ...COLOURIST, ...KIDS], workingDays: [0, 3, 4, 5, 6] },
+    { id: "ines", name: "Ines", role: "Senior Stylist & Colourist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS, "beard-trim"], workingDays: [0, 1, 2, 5, 6] },
+    { id: "viktoria", name: "Viktoria", role: "Senior Stylist & Colourist", serviceIds: [...UNISEX, ...ROOTS, ...KIDS, "beard-trim"], workingDays: [1, 2, 3, 4, 6] },
+    { id: "alex", name: "Alex", role: "Precision Barber", serviceIds: [...MENS_CUTS, "skin-fade", "beard-trim", ...MENS_COLOUR, "deep-treatment", "boys-cut"], workingDays: [1, 2, 3, 4, 6] },
+    { id: "anca", name: "Anca", role: "Senior Stylist & Colourist", serviceIds: [...UNISEX, ...COLOURIST, ...KIDS], workingDays: [0, 3, 4, 5, 6] },
   ],
   // As the booking system has them: Family Visit applies by itself to 3 or more people booked together.
   offers: [
@@ -221,7 +225,7 @@ export const catalog: Catalog = {
     },
   ],
   // Free choices when booking, as the booking system has them (client, 1 Dec 2026).
-  bookingPreferences: [{ id: "silent", label: "Silent appointment", description: "Relax, recharge or work quietly, without small talk." }],
+  bookingPreferences: [{ id: "silent", label: "No Chat Cut", description: "A calm, zero-chatter appointment: relax, recharge or keep your focus." }],
   // "Keep in touch", as the booking system asks it: unticked boxes for email and texts (decision, 3 Dec 2026).
   marketing: {
     heading: "Keep in touch with N&G Canary Wharf",

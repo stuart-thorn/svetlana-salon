@@ -40,7 +40,7 @@ interface Props {
   onChangeTime?: () => void;
   claimed?: string[];
   onClaim?: (offerId: string, on: boolean) => void;
-  /** Free choices ("Silent appointment") and which are ticked. */
+  /** Free choices ("No Chat Cut") and which are ticked. */
   preferences?: BookingPreference[];
   chosenPreferences?: string[];
   onPreference?: (id: string, on: boolean) => void;
