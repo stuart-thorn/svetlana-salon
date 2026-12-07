@@ -2,6 +2,77 @@
 
 Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
 
+## 2026-12-07: Hair Studio, You Unlimited, the consultant's refresh
+
+Two emails and her marketing consultant's copy (sections 1–5 with mock-ups, "Unstoppable"), plus the new logo.
+
+- **Positioning.** "Hair Studio", not "family hair salon" or "hair & grooming": a business hub for everyone. The logo
+  reads HAIR STUDIO at the top and N&G CANARY WHARF LTD. at the bottom (round blue badge). Until she sends the
+  original file, the site uses a cut-out of the mock-up photo.
+- **Upper page.** The consultant's sections are the structure: Hero, You Unlimited, The Salon, The Floor, Menu &
+  Bookings. Her adjustments:
+  - No "Unit 38C" anywhere. Wayfinding: "Centre of Main Mall, Jubilee Place: head one floor up to the Mezzanine
+    level by the escalator, right behind Café Brera", keeping "not in the passage by Wagamama".
+  - Titles: Svetlana Senior Stylist; Viktoria, Ines and Anca Senior Stylist & Colourist; Alex Precision Barber.
+    Ownership isn't highlighted (so not "Founder Svetlana").
+  - No children's or water-spray copy in the intros. Children's cuts stay in the price list only.
+  - "Subject to final confirmation" only once, in the footer.
+- **8am morning reset.** The 8am weekday opening and a 30-minute cut with hot towel are in the spotlight. The
+  complimentary wash, 5-minute head massage and hot towel on request are highlights, not fine print.
+- **No Chat Cut.** Her name for the "Silent appointment" booking preference. Free, on any service.
+- **Call or ask.** Next to every Book button (and on the mobile sticky bar): call 020 7512 9890 or ask a quick
+  question by email.
+- **Student offer.** Monday to Friday only, never at weekends (2pm – 5pm, as before). The booking system already
+  applies it on weekdays only; the wording now says so.
+- **Menu.**
+  - Men's longer hair cut 45 min, £50. Skin fade 45 min, £45. Men's Personalised Hair Design & Cut 45 min, £45.
+  - Women's cuts 1 hour at £70 / £80 / £90, booked as short, medium or long hair (three services, so the price
+    online is exact).
+  - Women's Personalised Hair Design & Cut 1 hour, from £75, +£5 per length (taken as £75 / £80 / £85).
+  - "Before booking, you have to come in for a free pre-patch test" under roots and full-head colour only.
+- **You Unlimited** replaces the memberships. Clients top up credit upfront and get bonus credit, spent on any
+  service and retail:
+  - Junior: pay £150, get £165 (+10%).
+  - Executive: pay £300, get £345 (+15%), with priority peak-hour booking.
+  - Founder: pay £500, get £625 (+25%), with priority booking and a complimentary deep treatment.
+  - Angel: pay £1,000, get £1,300 (+30%), with short-notice chair access and complimentary treatments every visit.
+  - The perks are applied by the team; the booking system keeps the credit balance (a prepaid-credit feature in
+    Ajenzia, built for this).
+  - The four men's clubs and the blow-dry package are retired (decision, 7 Dec). Memberships already sold keep
+    counting.
+- **UX notes (consultant).** Menu as category tabs on mobile; booking perks instead of 1–2–3–4 steps; a sticky
+  "Book your chair" on mobile; step-free lift access to the Mezzanine in the footer.
+- **Stylist photos** come one by one on WhatsApp; each is added to the stylist's page in the Ajenzia admin.
+
+### Reply (draft, 7 Dec)
+
+> **Subject:** Re: Hair Studio and You Unlimited
+>
+> Hi Svetlana,
+>
+> Thank you, and thanks to your consultant: the new copy reads really well. I'm building it now, with your changes
+> (no Unit 38C, the new titles, no children's copy in the intros, the new menu timings and prices, the patch-test
+> line under roots and full head, the Hair Studio logo, No Chat Cut and the student offer on weekdays only). The
+> men's clubs and the blow-dry package come off the site in favour of You Unlimited.
+>
+> A few things to check with you:
+>
+> 1. **Logo.** Could you send the original logo file (a PDF, SVG or PNG with a transparent background)? For now
+>    I've cut it out of the photo you sent.
+> 2. **Women's cuts.** What counts as short, medium and long hair for the £70 / £80 / £90 prices? And for the
+>    Personalised Hair Design & Cut, is "+£5 per length" £75, £80 and £85?
+> 3. **You Unlimited.** Does the credit expire (for example after 12 or 24 months)? Can it be refunded or passed to
+>    someone else? What do "complimentary deep treatment" (Founder) and "complimentary treatments every visit"
+>    (Angel) include?
+> 4. **Access.** Can you confirm there's step-free lift access to the Mezzanine and parking at Jubilee Place?
+> 5. **Quick questions.** "Ask a question" goes to info@ngcanarywharf.co.uk. If you'd like it to open WhatsApp
+>    instead, send me the number.
+>
+> Send the stylist photos whenever they're ready and I'll add each one to the team page.
+>
+> Best wishes,
+> Stuart
+
 ## 2026-12-03 (her reply): children's wash, hot towel on request, timings, massages, men's colour
 
 Her reply to the draft below. The prices for Highlights and men's colour stay as set.
