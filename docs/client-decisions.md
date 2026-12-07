@@ -45,7 +45,7 @@ Her reply to the draft below. The prices for Highlights and men's colour stay as
 > 4. **Men's colour and highlights.** Alex can now be booked for men's colour. Men's highlights aren't on the
 >    menu; the colour consultation says they're by consultation.
 >
-> You can see the changes at https://d3pgslnze1o1uf.cloudfront.net and in your admin at https://www.bookableagent.com.
+> You can see the changes at https://d3pgslnze1o1uf.cloudfront.net and in your admin at https://www.ajenzia.com.
 >
 > Best wishes,
 > Stuart

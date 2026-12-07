@@ -1,5 +1,5 @@
 /**
- * Customer sign-in with a code sent by email: the Bookable customer pool (Amazon Cognito, passwordless
+ * Customer sign-in with a code sent by email: the Ajenzia customer pool (Amazon Cognito, passwordless
  * EMAIL_OTP), called directly over its JSON API so the site ships no AWS SDK.
  *
  * Someone new gets an account as they sign in: SignUp sends the code that confirms their email, and the

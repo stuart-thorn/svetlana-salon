@@ -1,6 +1,6 @@
 # N&G Canary Wharf
 
-Single-page website for N&G Canary Wharf (N&G Canary Wharf Ltd, Unit 38C, Jubilee Place, London E14 5NY), first tenant of the Bookable platform. It's a pnpm + Turborepo monorepo, and the site is built with Vite, React, TypeScript and Tailwind CSS v4.
+Single-page website for N&G Canary Wharf (N&G Canary Wharf Ltd, Unit 38C, Jubilee Place, London E14 5NY), first tenant of the Ajenzia booking platform. It's a pnpm + Turborepo monorepo, and the site is built with Vite, React, TypeScript and Tailwind CSS v4.
 
 ## Structure
 

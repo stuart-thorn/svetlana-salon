@@ -31,7 +31,7 @@ import {
 import { personLabel } from "./party";
 import { minutesToTime, timeToMinutes } from "./utils";
 
-/** Talks to the Bookable public API (bookable-agent, /v1). */
+/** Talks to the Ajenzia public API (the bookable-agent repo, /v1). */
 export interface RestProviderOptions {
   /** e.g. "http://localhost:7100/v1" */
   baseUrl: string;
