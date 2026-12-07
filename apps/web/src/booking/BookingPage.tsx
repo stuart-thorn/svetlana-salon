@@ -41,6 +41,12 @@ export default function BookingPage() {
   const { search } = useLocation();
   const { data: catalog, error: catalogError } = useAsync(() => provider.getCatalog(), []);
   const { draft, chooseStylist, chooseAudience, selectService, setDate, setTime, reset } = useDraft(catalog);
+  // "Book chair" on the team section (/book?professional=<id>): that stylist is chosen for them. Read once, since the
+  // step redirect rewrites the URL before the catalogue has loaded.
+  const [wantedStylist] = useState(() => search.get("professional"));
+  useEffect(() => {
+    if (wantedStylist && catalog?.stylists.some((s) => s.id === wantedStylist)) chooseStylist(wantedStylist);
+  }, [wantedStylist, catalog, chooseStylist]);
 
   const [customer, setCustomer] = useState<Customer>(emptyCustomer);
   const { state: customerState, signedIn, signOut, refresh: refreshCustomer } = useCustomer();

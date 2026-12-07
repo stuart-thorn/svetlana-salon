@@ -3,6 +3,7 @@ import { isPrelaunch } from "./data/content";
 import { navigate, useLocation } from "./router";
 import Header from "./components/Header";
 import Home from "./components/Home";
+import YouUnlimited from "./components/YouUnlimited";
 import About from "./components/About";
 import Team from "./components/Team";
 import Bookings from "./components/Bookings";
@@ -92,6 +93,7 @@ export default function App() {
       <Header />
       <main>
         <Home />
+        <YouUnlimited />
         <About />
         <Team />
         <Bookings />

@@ -1,11 +1,11 @@
-import { hoursNote, openingHours, salon } from "../data/content";
+import { hoursNote, openingHours, phoneHref, salon } from "../data/content";
 
 export default function Contact() {
   return (
-    <section id="contact" className="bg-stone-50/60 py-20 md:py-28">
+    <section id="contact" className="py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.25em] text-accent">Contact</p>
+          <p className="eyebrow">Contact</p>
           <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">Visit us in Canary Wharf</h2>
         </div>
 
@@ -22,12 +22,12 @@ export default function Contact() {
                 ))}
               </address>
               <p className="mt-3 text-sm leading-relaxed text-muted">{salon.directions}</p>
-              <p className="mt-2 text-xs text-muted">Opening soon. {salon.launchNote}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{salon.access}</p>
             </div>
             <div>
               <h3 className="text-sm font-medium uppercase tracking-widest text-muted">Get in touch</h3>
               <p className="mt-3 leading-relaxed">
-                <a href={`tel:${salon.phone.replace(/\s/g, "")}`} className="block hover:text-accent">
+                <a href={phoneHref} className="block hover:text-accent">
                   {salon.phone}
                 </a>
                 <a href={`mailto:${salon.email}`} className="block break-all hover:text-accent">

@@ -50,3 +50,8 @@
     }
   }
 }
+
+/* Section eyebrows: written in sentence case, shown in capitals by CSS so screen readers read words, not letters. */
+@utility eyebrow {
+  @apply text-xs font-medium uppercase tracking-[0.25em] text-accent;
+}

@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
+import { phoneHref, salon } from "../data/content";
 import { Link } from "../router";
 
-/** Put on every in-page "Book an appointment" link; the bar shows only while none of them is on screen. */
+/** Put on every in-page "Book your chair" link; the bar shows only while none of them is on screen. */
 export const BOOK_CTA_ATTR = "data-book-cta";
 
 /**
- * Phones only (below `md`, where the header's Book now sits in the menu): a "Book an appointment" bar fixed to
- * the bottom of the screen, so there is always a way to book in view.
+ * Phones only (below `md`, where the header's Book now sits in the menu): a "Book your chair" bar fixed to the
+ * bottom of the screen, with a call button, so there is always a way to book or ask in view.
  */
 export default function StickyBookBar() {
   const [show, setShow] = useState(false);
@@ -35,9 +36,20 @@ export default function StickyBookBar() {
           show ? "translate-y-0" : "translate-y-full"
         }`}
       >
-        <Link to="/book" className="block rounded-full bg-accent px-7 py-3.5 text-center text-sm font-medium text-white cta-hover">
-          Book an appointment
-        </Link>
+        <div className="flex gap-3">
+          <Link to="/book" className="flex-1 rounded-full bg-accent px-7 py-3.5 text-center text-sm font-medium text-white cta-hover">
+            Book your chair
+          </Link>
+          <a
+            href={phoneHref}
+            aria-label={`Call ${salon.phone}`}
+            className="flex w-12 shrink-0 items-center justify-center rounded-full border border-ink/20 text-ink"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden>
+              <path d="M5 3h3.5l2 5-2.5 1.5a11 11 0 0 0 6.5 6.5L16 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" />
+            </svg>
+          </a>
+        </div>
       </div>
     </>
   );

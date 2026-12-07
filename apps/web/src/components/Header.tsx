@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import logo from "../assets/logo.webp";
 import { isPrelaunch, navLinks, salon } from "../data/content";
 import { Link } from "../router";
 import { customerAuth } from "../booking/provider";
@@ -39,11 +40,12 @@ export default function Header() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#home" className="font-serif text-xl tracking-wide" onClick={() => setOpen(false)}>
+        <a href="#home" className="flex items-center gap-2.5 font-serif text-xl tracking-wide" onClick={() => setOpen(false)}>
+          <img src={logo} alt="" width={40} height={40} className="h-10 w-10" />
           {salon.name}
         </a>
 
-        <ul className="hidden items-center gap-6 md:flex lg:gap-8">
+        <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
           {navLinks.map(({ id, label }) => (
             <li key={id}>
               <a
@@ -70,7 +72,7 @@ export default function Header() {
                 to="/book"
                 className="rounded-full bg-accent px-5 py-2 text-sm text-white cta-hover"
               >
-                Book now
+                Book your chair
               </Link>
             </li>
           )}
@@ -78,7 +80,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="-mr-2 p-2 md:hidden"
+          className="-mr-2 p-2 lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -91,7 +93,7 @@ export default function Header() {
       </nav>
 
       {open && (
-        <ul id="mobile-menu" className="border-t border-line bg-white px-4 pb-4 md:hidden">
+        <ul id="mobile-menu" className="border-t border-line bg-white px-4 pb-4 lg:hidden">
           {navLinks.map(({ id, label }) => (
             <li key={id}>
               <a
@@ -113,7 +115,7 @@ export default function Header() {
           {!isPrelaunch && (
             <li className="pt-2">
               <Link to="/book" className="block rounded-full bg-accent px-5 py-3 text-center text-sm text-white cta-hover">
-                Book now
+                Book your chair
               </Link>
             </li>
           )}

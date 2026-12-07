@@ -29,6 +29,7 @@ export default function Privacy() {
       <ul className="list-disc space-y-1 pl-5">
         <li>Your name, email address and phone number, and your birthday (day and month) if you choose to tell us.</li>
         <li>Your appointments: the date and time, the services, who looked after you, and what you paid.</li>
+        <li>Any You Unlimited salon credit you buy: your balance, and each top-up and spend.</li>
         <li>Anything you tell us in the notes, and notes our team adds to help look after you, such as allergies or patch-test dates.</li>
         <li>
           How you found our booking page, if you book online: the link you followed (such as the one on our Instagram)
@@ -38,7 +39,7 @@ export default function Privacy() {
 
       <h2 className={h2}>Why</h2>
       <ul className="list-disc space-y-1 pl-5">
-        <li>To take and manage your bookings, and to contact you about them (to perform our contract with you).</li>
+        <li>To take and manage your bookings and your salon credit, and to contact you about them (to perform our contract with you).</li>
         <li>
           To remember your past visits, so we can suggest the person who looked after you last and keep your details
           up to date (our legitimate interest in giving you good service).

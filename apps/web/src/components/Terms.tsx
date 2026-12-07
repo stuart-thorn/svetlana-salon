@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { Link } from "../router";
-import { salon } from "../data/content";
+import { salon, youUnlimited } from "../data/content";
 
 /**
- * Booking terms: appointments, deposits, cancelling, memberships and packages. DRAFT for the salon to review
+ * Booking terms: appointments, deposits, cancelling, salon credit and memberships. DRAFT for the salon to review
  * (from the "N&G Canary Wharf: Booking terms (draft)" doc). Every point is agreed with the salon (26 Nov 2026);
  * shown with a draft banner until a solicitor has reviewed them.
  */
@@ -31,11 +31,11 @@ export default function Terms() {
 
       <h2 className={h2}>1. About us</h2>
       <p>
-        These terms apply when you book an appointment or buy a membership, package or product from {salon.company.name} ("we", "us"), a
+        These terms apply when you book an appointment or buy salon credit or a product from {salon.company.name} ("we", "us"), a
         company registered in England and Wales, company number {salon.company.number}, registered office {salon.company.registeredOffice}.
       </p>
       <p className="mt-3">
-        Our salon is on the Mezzanine Floor, Unit 38C, Jubilee Place, Canary Wharf, London E14 5NY. You can reach us on{" "}
+        Our salon is on the Mezzanine Floor, Jubilee Place, Canary Wharf, London E14 5NY. You can reach us on{" "}
         <a href={`tel:${salon.phone.replace(/\s/g, "")}`} className="underline underline-offset-2 hover:text-accent">
           {salon.phone}
         </a>{" "}
@@ -170,72 +170,60 @@ export default function Terms() {
         <li>Please tell us about any allergies, skin or scalp conditions, or reactions you have had before.</li>
       </ul>
 
-      <h2 className={h2} id="memberships">
-        7. Memberships and packages
+      <h2 className={h2} id="you-unlimited">
+        7. You Unlimited salon credit
       </h2>
-      <p>Memberships and packages are paid in full when you buy them. Nothing renews automatically and there is no Direct Debit.</p>
+      <p>You Unlimited credit is paid in full when you top up, and we add the bonus credit straight away.</p>
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr>
               <th className={th}></th>
-              <th className={th}>Includes</th>
-              <th className={th}>Valid for</th>
-              <th className={th}>Price</th>
+              <th className={th}>You pay</th>
+              <th className={th}>Credit</th>
+              <th className={th}>Also includes</th>
             </tr>
           </thead>
           <tbody>
-            {[
-              ["Skin Fade Club", "2 skin fades + 2 back & sides, then a 5th back & sides free", "3 months", "£150"],
-              ["Classic Club", "5 men's haircuts", "3 months", "£170"],
-              ["Exclusive Club", "6 men's haircuts", "6 months", "£190"],
-              ["Premium Club", "13 men's haircuts", "12 months", "£420"],
-              ["Blow-dry package", "4 blow-dries (save £20 on 4 at £50)", "1 month", "£180"],
-            ].map(([name, includes, term, price]) => (
-              <tr key={name}>
-                <td className={`${td} font-medium`}>{name}</td>
-                <td className={td}>{includes}</td>
-                <td className={td}>{term}</td>
-                <td className={td}>{price}</td>
+            {youUnlimited.tiers.map((t) => (
+              <tr key={t.name}>
+                <td className={`${td} font-medium`}>{t.name}</td>
+                <td className={td}>£{t.pay.toLocaleString("en-GB")}</td>
+                <td className={td}>£{t.credit.toLocaleString("en-GB")}</td>
+                <td className={td}>{t.perks}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <ul className={`${list} mt-4`}>
+        <li>Credit can be spent on any service or retail product at N&G Canary Wharf, in part or in full, until it runs out.</li>
         <li>
-          The men's haircut clubs cover the haircuts listed (a standard men's haircut; for the Skin Fade Club, skin fades and back &amp; sides
-          clean-ups) only, not other services. They are a single payment and don't renew automatically.
+          Priority booking, short-notice chair access and complimentary treatments are arranged by the salon team, subject to availability.
+        </li>
+        <li>Credit is for the person who bought it. It can't be transferred or exchanged for cash.</li>
+        <li>Tips can't be paid with credit.</li>
+        <li>
+          <span className="font-medium">Your right to cancel:</span> if you top up online, you can cancel within 14 days. We refund what you
+          paid, less any credit you spent in that time (counted against the amount you paid, before the bonus).
         </li>
         <li>
-          Visits must be used within the membership's term. Visits not used by the end of it expire. For the blow-dry package we may allow a
-          few extra days, at our discretion.
+          After 14 days, credit isn't refundable, unless we can't provide the services, or as the law requires. If you have a genuine
+          emergency, such as an accident or a serious illness, tell us and we'll look at it case by case.
         </li>
-        <li>Membership and package visits must be booked like any other appointment (no deposit is taken for them).</li>
-        <li>
-          A membership or package is for the person who bought it and can't be transferred or exchanged for cash.
-        </li>
-        <li>A visit is used when you book a covered service while signed in, or when we apply it in the salon.</li>
-        <li>
-          <span className="font-medium">Your right to cancel:</span> if you buy online, you can cancel within 14 days of buying. We refund
-          you in full, less the value at our usual prices of any visits you used in that time.
-        </li>
-        <li>
-          After 14 days, we don't refund unused visits just because they weren't used, unless we can't provide the service. If you have a
-          genuine emergency, such as an accident or a serious illness, tell us and we'll look at it case by case.
-        </li>
+        <li>Memberships and packages bought before You Unlimited keep their visits until the end of their term.</li>
       </ul>
 
       <h2 className={h2}>8. Offers</h2>
       <ul className={list}>
         <li>
-          <span className="font-medium">Student offer:</span> 10% off haircuts Monday to Friday, 2pm to 5pm, with a valid student ID shown
-          in the salon.
+          <span className="font-medium">Student offer:</span> 10% off haircuts Monday to Friday only, 2pm to 5pm, with a valid student ID
+          shown in the salon. It isn't available at weekends.
         </li>
         <li>
           <span className="font-medium">Family Visit:</span> 15% off haircuts and blow-dries when 3 or more family members visit on the same
           day. It applies automatically when you book 3 or more people together online ("Family or group"); if you booked separately, tell
-          us at the desk. Not colour or technical services. A group booking isn't combined with memberships, prepaid visits or other offers.
+          us at the desk. Not colour or technical services. A group booking isn't combined with other offers.
         </li>
         <li>
           Offers can't be combined with each other or with memberships, and can't be applied to past bookings. Only one reduction applies to

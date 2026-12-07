@@ -1,12 +1,15 @@
 export const salon = {
   name: "N&G Canary Wharf",
   legalName: "N&G Canary Wharf Ltd",
-  tagline:
-    "Accessible premium hair for everyone: precision men's grooming, women's cutting and colour, and children's cuts in the heart of E14.",
-  /** Visitors find us by floor and landmarks, so the Mezzanine Floor comes first (client, 23 Nov 2026). */
-  address: ["Mezzanine Floor, Jubilee Place", "Unit 38C, Canary Wharf", "London E14 5NY"],
+  /** "Hair Studio", for everyone (client, 7 Dec 2026). */
+  tagline: "Eyes forward. Expectations high. Hair unmatched.",
+  /** Visitors find us by floor and landmarks; no unit number (client, 23 Nov and 7 Dec 2026). */
+  address: ["Mezzanine Floor, Jubilee Place", "Canary Wharf, London E14 5NY"],
   directions:
-    "In the main central hall of Jubilee Place, behind Café Brera and near Starbucks and Pret: take the escalator up from the main walkway. We're not in the passage by Wagamama.",
+    "Centre of the main mall, Jubilee Place: head one floor up to the Mezzanine level by the escalator, right behind Café Brera. We're not in the passage by Wagamama.",
+  /** Getting here (the consultant's note, 7 Dec 2026). */
+  access:
+    "Step-free lift access to the Mezzanine. Minutes from Canary Wharf's Jubilee line, Elizabeth line and DLR stations, with parking at Jubilee Place.",
   phone: "020 7512 9890",
   email: "info@ngcanarywharf.co.uk",
   /** Instagram profile URL (@ng_canarywharf, client, 24 Nov 2026). */
@@ -16,15 +19,20 @@ export const salon = {
     number: "17349131",
     registeredOffice: "124–128 City Road, London, EC1V 2NX",
   },
-  /** Shown wherever launch or commercial details appear. */
+  /** Once, in the footer only (client, 7 Dec 2026). */
   launchNote: "Opening details, prices and offers are subject to final confirmation.",
 };
 
+/** `tel:` and `mailto:` links, for the call and quick-question buttons next to booking. */
+export const phoneHref = `tel:${salon.phone.replace(/\s/g, "")}`;
+export const askHref = (subject: string) => `mailto:${salon.email}?subject=${encodeURIComponent(subject)}`;
+
 export const navLinks = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About" },
+  { id: "you-unlimited", label: "You Unlimited" },
+  { id: "about", label: "Salon" },
   { id: "team", label: "Team" },
-  { id: "bookings", label: "Prices" },
+  { id: "bookings", label: "Menu" },
   { id: "offers", label: "Offers" },
   { id: "contact", label: "Contact" },
 ] as const;
@@ -50,20 +58,13 @@ export interface Offer {
 export const offers: Offer[] = [
   {
     title: "Student offer",
-    summary: "10% off haircuts, Monday to Friday, 2pm – 5pm.",
+    summary: "10% off haircuts, Monday to Friday only, 2pm – 5pm.",
     details: [
+      "Weekdays only: not available on Saturdays or Sundays.",
       "Show a valid student ID in the salon.",
-      "Not combined with other offers or memberships.",
+      "Not combined with other offers.",
     ],
     featured: true,
-  },
-  {
-    title: "Blow-dry package",
-    summary: "4 blow-dries for £180, paid upfront: save £20 on 4 at £50.",
-    details: [
-      "Valid for 1 month, ideal for a weekly blow-dry (a few days' flexibility at the salon's discretion).",
-      "For one person. Book each blow-dry as usual: no deposit for package visits.",
-    ],
   },
   {
     title: "Family Visit",
@@ -72,41 +73,33 @@ export const offers: Offer[] = [
     details: [
       "For example, a parent with two children, or both parents and a child.",
       "Book everyone together online (\"Family or group\") and it's applied automatically, or tell us at the desk: no proof needed.",
-      "Not colour. Not combined with memberships, prepaid visits or other offers.",
+      "Not colour. Not combined with other offers.",
     ],
   },
 ];
 
-export interface MembershipTier {
+export interface CreditTier {
   name: string;
-  term: string;
-  visits: string;
-  /** What the visits cost at standard prices, and the club price (pounds). */
-  standard: number;
-  price: number;
+  /** What the customer pays and the credit they get (pounds). */
+  pay: number;
+  credit: number;
+  perks: string;
+  /** Picked out, as in the consultant's mock-up. */
+  featured?: boolean;
 }
 
 /**
- * Men's haircut clubs (client, 24 Nov 2026). Standard men's haircut £40, skin fade £45, back & sides (graded
- * cut) £30. Only the Skin Fade Club has a free visit (its 5th); the others are a saving for paying upfront.
- * Sold in the salon first.
+ * You Unlimited (client and her consultant, 7 Dec 2026): salon credit topped up in advance, with instant bonus
+ * credit, spent on any service or retail. Replaces the men's clubs and the blow-dry package. The tier name is
+ * matched to the booking system's product of the same name when it's sold online.
  */
-export const memberships = {
-  /** Shown with the terms only while no club can be bought online. */
-  notOnlineNote: "Join in the salon. Buying online is coming soon.",
-  title: "Men's haircut clubs",
-  summary: "Keep your cut sharp with regular visits, paid once upfront, for less than paying each time.",
+export const youUnlimited = {
   tiers: [
-    { name: "Skin Fade Club", term: "3 months", visits: "2 skin fades + 2 back & sides, then a 5th back & sides free", standard: 180, price: 150 },
-    { name: "Classic Club", term: "3 months", visits: "5 men's haircuts", standard: 200, price: 170 },
-    { name: "Exclusive Club", term: "6 months", visits: "6 men's haircuts", standard: 240, price: 190 },
-    { name: "Premium Club", term: "12 months", visits: "13 men's haircuts", standard: 520, price: 420 },
-  ] satisfies MembershipTier[],
-  terms: [
-    "Men's haircuts only (the Skin Fade Club: skin fades and back & sides clean-ups).",
-    "One payment upfront: no Direct Debit, nothing renews automatically.",
-    "Use your visits within the term; unused visits expire at the end.",
-  ],
+    { name: "Junior", pay: 150, credit: 165, perks: "10% bonus across all services and retail. Spend it on your terms." },
+    { name: "Executive", pay: 300, credit: 345, perks: "15% bonus plus priority peak-hour booking. Use it as and when you need it." },
+    { name: "Founder", pay: 500, credit: 625, perks: "25% bonus, priority booking and a complimentary deep treatment. Your call.", featured: true },
+    { name: "Angel", pay: 1000, credit: 1300, perks: "30% bonus, short-notice chair access and complimentary treatments every visit.", featured: true },
+  ] satisfies CreditTier[],
 };
 
 /** Pre-launch build (`--mode prelaunch`): no booking buttons, and a note that online booking is coming. */
