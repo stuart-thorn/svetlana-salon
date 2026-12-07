@@ -34,9 +34,7 @@ export default function YouUnlimited() {
             return (
               <li
                 key={t.name}
-                className={`flex flex-col rounded-2xl border bg-white p-6 ${
-                  t.featured ? "border-accent shadow-[0_0_0_3px_rgb(30_70_135/0.12)]" : "border-line"
-                }`}
+                className="flex flex-col rounded-2xl border border-line bg-white p-6"
               >
                 <h3 className="font-serif text-2xl">{t.name}</h3>
                 <p className="mt-3 font-medium">

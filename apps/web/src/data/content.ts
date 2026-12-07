@@ -82,8 +82,6 @@ export interface CreditTier {
   pay: number;
   credit: number;
   perks: string;
-  /** Picked out, as in the consultant's mock-up. */
-  featured?: boolean;
 }
 
 /**
@@ -95,8 +93,8 @@ export const youUnlimited = {
   tiers: [
     { name: "Junior", pay: 150, credit: 165, perks: "10% bonus across all services and retail. Spend it on your terms." },
     { name: "Executive", pay: 300, credit: 345, perks: "15% bonus plus priority peak-hour booking. Use it as and when you need it." },
-    { name: "Founder", pay: 500, credit: 625, perks: "25% bonus, priority booking and a complimentary deep treatment. Your call.", featured: true },
-    { name: "Angel", pay: 1000, credit: 1300, perks: "30% bonus, short-notice chair access and complimentary treatments every visit.", featured: true },
+    { name: "Founder", pay: 500, credit: 625, perks: "25% bonus, priority booking and a complimentary deep treatment. Your call." },
+    { name: "Angel", pay: 1000, credit: 1300, perks: "30% bonus, short-notice chair access and complimentary treatments every visit." },
   ] satisfies CreditTier[],
 };
 
