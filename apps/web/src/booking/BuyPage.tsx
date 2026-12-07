@@ -18,7 +18,7 @@ const CONFIRM_TIMEOUT_MS = 30_000;
 const POLL_MS = 1_500;
 
 /**
- * /buy?product=<id>: a signed-in customer buys a membership or package. Sign in (so it goes on their own
+ * /buy?product=<id>: a signed-in customer buys a membership, package or You Unlimited top-up. Sign in (so it goes on their own
  * record), check the details, pay with the card form, then wait for the payment to go through.
  */
 export default function BuyPage() {
@@ -30,7 +30,9 @@ export default function BuyPage() {
       ? { to: "/book?step=audience", label: "Back to booking" }
       : from === "account"
         ? { to: "/account", label: "Back to My account" }
-        : { to: "/#offers", label: "Back to offers" };
+        : from === "unlimited"
+          ? { to: "/#you-unlimited", label: "Back to You Unlimited" }
+          : { to: "/#offers", label: "Back to offers" };
   const productId = search.get("product") ?? "";
   const { data: catalog, error: catalogError } = useAsync(() => provider.getCatalog(), []);
   const product = catalog?.products?.find((p) => p.id === productId);
@@ -87,8 +89,17 @@ export default function BuyPage() {
         {catalog && !product && productId && <Notice>This isn't available to buy online. Please ask in the salon.</Notice>}
         {catalog && !productId && (
           <>
-            <h1 className="font-serif text-3xl">Memberships and packages</h1>
-            <p className="mt-3 text-muted">Pay once, then your included visits are used automatically when you book signed in.</p>
+            {(catalog.products ?? []).some((p) => p.kind === "membership") ? (
+              <>
+                <h1 className="font-serif text-3xl">Memberships and packages</h1>
+                <p className="mt-3 text-muted">Pay once, then your included visits are used automatically when you book signed in.</p>
+              </>
+            ) : (
+              <>
+                <h1 className="font-serif text-3xl">You Unlimited</h1>
+                <p className="mt-3 text-muted">Top up once and spend your credit, with its bonus, on any service or product in the salon.</p>
+              </>
+            )}
             {(catalog.products ?? []).length === 0 ? (
               <div className="mt-6">
                 <Notice>Nothing is available to buy online at the moment. Please ask in the salon.</Notice>
@@ -101,7 +112,7 @@ export default function BuyPage() {
                       <span>{p.name}</span>
                       <span>{formatPrice(p.price)}</span>
                     </p>
-                    {p.membership && <p className="mt-1 text-sm text-muted">{productDetail(p)}</p>}
+                    {(p.membership || p.credit) && <p className="mt-1 text-sm text-muted">{productDetail(p)}</p>}
                     {p.description && <p className="mt-2 text-sm text-muted">{p.description}</p>}
                     <Link
                       to={`/buy?product=${encodeURIComponent(p.id)}${from ? `&from=${from}` : ""}`}
@@ -123,9 +134,21 @@ export default function BuyPage() {
                 <span>{product.name}</span>
                 <span>{formatPrice(product.price)}</span>
               </p>
-              {product.membership && <p className="mt-1 text-sm text-muted">{productDetail(product)}</p>}
+              {(product.membership || product.credit) && <p className="mt-1 text-sm text-muted">{productDetail(product)}</p>}
               {product.description && <p className="mt-3 text-sm text-muted">{product.description}</p>}
-              <p className="mt-3 text-xs text-muted">One payment now, no Direct Debit. Visits are used automatically when you book while signed in.</p>
+              <p className="mt-3 text-xs text-muted">
+                {product.credit ? (
+                  <>
+                    One payment now. Your credit shows on your account and is spent at the desk on services and products.
+                    You can cancel within 14 days for what's unspent of what you paid.{" "}
+                    <Link to="/terms" className="underline underline-offset-2 hover:text-ink">
+                      Terms
+                    </Link>
+                  </>
+                ) : (
+                  "One payment now, no Direct Debit. Visits are used automatically when you book while signed in."
+                )}
+              </p>
             </div>
 
             {customerState.status === "off" ? (
@@ -134,7 +157,9 @@ export default function BuyPage() {
               </div>
             ) : customerState.status !== "signed_in" ? (
               <div className="mt-8">
-                <p className="mb-3 text-sm text-muted">Sign in with your email so it's linked to you and used when you book.</p>
+                <p className="mb-3 text-sm text-muted">
+                  {product.credit ? "Sign in with your email so the credit is linked to you." : "Sign in with your email so it's linked to you and used when you book."}
+                </p>
                 <CustomerSignIn state={customerState} onSignedIn={signedIn} onSignOut={signOut} startOpen />
               </div>
             ) : (
@@ -178,7 +203,17 @@ function PayForPurchase({ purchase, onPaid }: { purchase: Purchase; onPaid: (p: 
         <h1 className="font-serif text-3xl">Thank you</h1>
         <p className="mt-3 text-muted">
           Your payment has gone through ({purchase.reference}). {purchase.memberships.length > 0 && "Your membership is ready to use:"}
+          {(purchase.credit?.length ?? 0) > 0 && "Your credit is ready to spend in the salon:"}
         </p>
+        {purchase.credit?.map((c, i) => (
+          <div key={i} className="mt-6 rounded-2xl border border-line p-6">
+            <p className="flex justify-between gap-4 font-medium">
+              <span>{c.name}</span>
+              <span>{formatPrice(c.left)}</span>
+            </p>
+            <p className="mt-1 text-sm text-muted">{c.validTo ? `To spend by ${formatLongDate(c.validTo)}` : "No expiry"}</p>
+          </div>
+        ))}
         {purchase.memberships.map((m) => (
           <div key={m.id} className="mt-6 rounded-2xl border border-line p-6">
             <p className="font-medium">{m.name}</p>
@@ -189,7 +224,11 @@ function PayForPurchase({ purchase, onPaid }: { purchase: Purchase; onPaid: (p: 
             <p className="mt-2 text-sm">{visitsText(m)}</p>
           </div>
         ))}
-        <p className="mt-6 text-sm text-muted">Book while signed in with this email and your visits are used automatically.</p>
+        <p className="mt-6 text-sm text-muted">
+          {purchase.memberships.length > 0
+            ? "Book while signed in with this email and your visits are used automatically."
+            : "Tell us at the desk when you pay and we'll take it from your credit. Your balance is on your account page."}
+        </p>
         <Link to="/book" className={`${button} mt-8`}>
           Book an appointment
         </Link>
@@ -335,7 +374,7 @@ function StripePay({
       <div className="mt-8 text-center">
         {state === "confirming" ? (
           <p className="flex items-center justify-center gap-2 text-muted">
-            <Spinner /> Payment received. Setting up your membership…
+            <Spinner /> Payment received. Setting it up…
           </p>
         ) : (
           <Notice>Your payment has gone through and we're still setting it up. It will be ready in a few minutes; there's no need to pay again.</Notice>

@@ -26,6 +26,7 @@ import {
   type PartySlot,
   type Product,
   type Purchase,
+  type CreditAmount,
   type Service,
 } from "./types";
 import { personLabel } from "./party";
@@ -87,9 +88,10 @@ interface ApiCatalog {
     id: string;
     name: string;
     description?: string;
-    kind: "membership" | "retail";
+    kind: "membership" | "credit" | "retail";
     price: ApiMoney;
     membership?: { termMonths?: number; tier?: string; allowances?: { id: string; label: string; count: number }[] };
+    credit?: { value: ApiMoney; validMonths?: number };
   }[];
   promotions?: {
     id: string;
@@ -139,8 +141,15 @@ interface ApiOrder {
   lines: { name: string; quantity: number }[];
   total: ApiMoney;
   memberships: ApiMembership[];
+  credit?: ApiCreditAmount[];
   payment: { clientAction: NonNullable<ApiBooking["payment"]> } | null;
 }
+interface ApiCreditAmount {
+  name: string;
+  left: ApiMoney;
+  validTo?: string;
+}
+const toCreditAmount = (a: ApiCreditAmount): CreditAmount => ({ name: a.name, left: pounds(a.left), ...(a.validTo && { validTo: a.validTo }) });
 interface ApiAccountVisit {
   date: string;
   time?: string;
@@ -153,6 +162,7 @@ interface ApiCustomerProfile {
   upcoming?: ApiAccountVisit[];
   recent?: ApiAccountVisit[];
   memberships?: ApiMembership[];
+  credit?: { available: ApiMoney; lots: ApiCreditAmount[] };
   email: string;
   customer?: {
     name: string;
@@ -278,6 +288,7 @@ function toProfile(p: ApiCustomerProfile): CustomerProfile {
       },
     }),
     ...(p.memberships?.length && { memberships: p.memberships.map(toMembership) }),
+    ...(p.credit && { credit: { available: pounds(p.credit.available), amounts: p.credit.lots.map(toCreditAmount) } }),
     ...(p.upcoming?.length && { upcoming: p.upcoming.map(toVisit) }),
     ...(p.recent?.length && { recent: p.recent.map(toVisit) }),
     ...(p.records?.length && { records: p.records.map(({ requirementId, at, validUntil }) => ({ requirementId, at, ...(validUntil && { validUntil }) })) }),
@@ -293,6 +304,7 @@ export function toPurchase(o: ApiOrder): Purchase {
     total: pounds(o.total),
     lines: o.lines.map((l) => ({ name: l.name, quantity: l.quantity })),
     memberships: o.memberships.map(toMembership),
+    ...(o.credit?.length && { credit: o.credit.map(toCreditAmount) }),
     ...(o.status === "pending_payment" && o.payment && { payment: toOnlinePayment(o.payment.clientAction) }),
   };
 }
@@ -403,6 +415,7 @@ export function toCatalog(api: ApiCatalog, locationId: string): Catalog {
               allowances: (p.membership.allowances ?? []).map(({ id, label, count }) => ({ id, label, count })),
             },
           }),
+          ...(p.credit && { credit: { value: pounds(p.credit.value), ...(p.credit.validMonths && { validMonths: p.credit.validMonths }) } }),
         }),
       ),
     }),

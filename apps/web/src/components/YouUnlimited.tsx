@@ -46,7 +46,7 @@ export default function YouUnlimited() {
                 {p && (
                   <div className="mt-auto pt-6">
                     <Link
-                      to={`/buy?product=${encodeURIComponent(p.id)}`}
+                      to={`/buy?product=${encodeURIComponent(p.id)}&from=unlimited`}
                       className="block rounded-full bg-accent px-5 py-3 text-center text-sm font-medium text-white cta-hover"
                     >
                       Top up {gbp(t.pay)}<span className="sr-only">: {t.name}</span>

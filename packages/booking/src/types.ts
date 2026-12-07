@@ -167,11 +167,28 @@ export interface Product {
   id: string;
   name: string;
   description?: string;
-  kind: "membership" | "retail";
+  kind: "membership" | "credit" | "retail";
   /** In pounds. */
   price: number;
   /** For memberships: the term, the tier and the visits included. */
   membership?: { termMonths?: number; tier?: string; allowances: { id: string; label: string; count: number }[] };
+  /** For prepaid credit: what the customer gets to spend (pounds, at least the price) and for how long. */
+  credit?: { value: number; validMonths?: number };
+}
+
+/** Prepaid credit a customer holds, in pounds: one amount per top-up, soonest to expire first. */
+export interface CreditAmount {
+  name: string;
+  left: number;
+  /** Last day it can be spent. Absent = no expiry. */
+  validTo?: ISODate;
+}
+
+/** The signed-in customer's prepaid credit (spent in the salon). */
+export interface CreditSummary {
+  /** In pounds. */
+  available: number;
+  amounts: CreditAmount[];
 }
 
 /** One of the signed-in customer's memberships, with the visits they have left. */
@@ -200,6 +217,8 @@ export interface Purchase {
   total: number;
   lines: { name: string; quantity: number }[];
   memberships: MembershipSummary[];
+  /** The prepaid credit it gave, once paid. */
+  credit?: CreditAmount[];
   /** While pending: how to pay. */
   payment?: OnlinePayment;
 }
@@ -376,6 +395,8 @@ export interface CustomerProfile {
   marketing?: { prompt: MarketingPrompt; channels: { channel: MarketingChannel; checked: boolean }[] };
   /** Their memberships in force or still to come. */
   memberships?: MembershipSummary[];
+  /** Their prepaid credit, when they hold any. */
+  credit?: CreditSummary;
   /** Bookings to come, soonest first, and recent visits, newest first (their account page). */
   upcoming?: AccountVisit[];
   recent?: AccountVisit[];

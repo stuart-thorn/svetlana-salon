@@ -1,7 +1,19 @@
-import type { MembershipSummary, Product } from "@salon/booking";
+import { formatPrice, type MembershipSummary, type Product } from "@salon/booking";
 
-/** "3 months · 5 visits: 3 Full haircut, 2 Back & sides". */
+/** "£165 to spend in the salon (£15 bonus) · valid 12 months". */
+export function creditDetail(p: Product): string {
+  const c = p.credit;
+  if (!c) return "";
+  const bonus = Math.round((c.value - p.price) * 100) / 100;
+  return [
+    `${formatPrice(c.value)} to spend in the salon${bonus > 0 ? ` (${formatPrice(bonus)} bonus)` : ""}`,
+    c.validMonths ? `valid ${c.validMonths} month${c.validMonths === 1 ? "" : "s"}` : "no expiry",
+  ].join(" · ");
+}
+
+/** "3 months · 5 visits: 3 Full haircut, 2 Back & sides", or the credit it gives. */
 export function productDetail(p: Product): string {
+  if (p.credit) return creditDetail(p);
   const m = p.membership;
   if (!m) return "";
   const visits = m.allowances.reduce((s, a) => s + a.count, 0);

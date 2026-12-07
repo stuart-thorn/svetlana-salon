@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import type { AccountVisit, BookingPreference, CustomerProfile } from "@salon/booking";
+import { formatPrice, type AccountVisit, type BookingPreference, type CreditSummary, type CustomerProfile } from "@salon/booking";
 import { Link } from "../router";
 import { salon } from "../data/content";
 import { useCustomer } from "./customer";
@@ -16,8 +16,8 @@ const heading = "text-xs font-medium tracking-[0.2em] text-muted uppercase";
 
 /**
  * /account: the signed-in customer's own page. Their details (name and phone; the email is how they sign in),
- * the booking preferences they keep ("No Chat Cut", ticked for them when they book), memberships with
- * visits left, bookings to come and recent visits.
+ * the booking preferences they keep ("No Chat Cut", ticked for them when they book), their You Unlimited credit,
+ * memberships with visits left (only for those who hold one), bookings to come and recent visits.
  */
 export default function AccountPage() {
   const { state, signedIn, signOut } = useCustomer();
@@ -48,7 +48,7 @@ export default function AccountPage() {
           </div>
         ) : state.status !== "signed_in" ? (
           <div className="mt-6">
-            <p className="mb-4 text-muted">Sign in with your email to see your bookings and memberships and update your details.</p>
+            <p className="mb-4 text-muted">Sign in with your email to see your bookings and credit and update your details.</p>
             <CustomerSignIn state={state} onSignedIn={signedIn} onSignOut={signOut} startOpen />
           </div>
         ) : !profile ? (
@@ -64,7 +64,8 @@ export default function AccountPage() {
             {profile.marketing && provider.updateCustomerProfile && (
               <MarketingPreferences key={profile.marketing.channels.map((c) => `${c.channel}:${c.checked}`).join()} profile={profile} onSaved={setProfile} />
             )}
-            <Memberships profile={profile} />
+            <Credit credit={profile.credit} />
+            {(profile.memberships?.length ?? 0) > 0 && <Memberships profile={profile} />}
             <Visits title="Coming up" visits={profile.upcoming} empty="Nothing booked." manage />
             <Visits title="Recent visits" visits={profile.recent} />
           </div>
@@ -257,6 +258,46 @@ function MarketingPreferences({ profile, onSaved }: { profile: CustomerProfile; 
           {done && !boxes.changed && <span className="text-sm text-muted">Saved.</span>}
         </div>
       </form>
+    </section>
+  );
+}
+
+/** Their prepaid credit (You Unlimited): what they can spend and each top-up with its expiry. */
+function Credit({ credit }: { credit?: CreditSummary }) {
+  if (!credit)
+    return (
+      <section>
+        <h2 className={heading}>You Unlimited credit</h2>
+        <p className="mt-3 text-sm text-muted">
+          None yet.{" "}
+          <Link to="/#you-unlimited" className="underline underline-offset-2 hover:text-ink">
+            See You Unlimited
+          </Link>
+        </p>
+      </section>
+    );
+  return (
+    <section>
+      <h2 className={heading}>You Unlimited credit</h2>
+      <div className="mt-3 rounded-2xl border border-line p-5">
+        <p>
+          <span className="font-serif text-2xl">{formatPrice(credit.available)}</span> <span className="text-sm text-muted">to spend in the salon</span>
+        </p>
+        {credit.amounts.length > 1 || credit.amounts.some((a) => a.validTo) ? (
+          <ul className="mt-3 space-y-1 text-sm text-muted">
+            {credit.amounts.map((a, i) => (
+              <li key={i} className="flex justify-between gap-4">
+                <span>{a.name}</span>
+                <span>
+                  {formatPrice(a.left)}
+                  {a.validTo ? `, until ${formatLongDate(a.validTo)}` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <p className="mt-3 text-xs text-muted">Tell us at the desk when you pay and we'll take it from your credit.</p>
+      </div>
     </section>
   );
 }
