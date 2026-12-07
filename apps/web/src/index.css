@@ -18,8 +18,18 @@
   body {
     @apply bg-white font-sans text-ink antialiased;
   }
+  /* A section linked to lands with about 2rem under the fixed header (4rem): its top padding (py-20, md:py-28) is
+     mostly scrolled past, so more of the section fits on screen. Home, the hero, goes to the very top. */
   section[id] {
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 1rem;
+  }
+  @media (min-width: 48rem) {
+    section[id] {
+      scroll-margin-top: -1rem;
+    }
+  }
+  section#home {
+    scroll-margin-top: 0;
   }
   /* Tailwind 4 leaves buttons with the arrow cursor. */
   button:not(:disabled),
