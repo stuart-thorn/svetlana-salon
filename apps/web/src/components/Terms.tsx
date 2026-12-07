@@ -204,8 +204,9 @@ export default function Terms() {
         <li>Credit is for the person who bought it. It can't be transferred or exchanged for cash.</li>
         <li>Tips can't be paid with credit.</li>
         <li>
-          <span className="font-medium">Your right to cancel:</span> if you top up online, you can cancel within 14 days. We refund what you
-          paid, less any credit you spent in that time (counted against the amount you paid, before the bonus).
+          <span className="font-medium">Your right to cancel:</span> if you top up online, you can cancel within 14 days. We refund the part of
+          what you paid that you haven't spent: credit you use comes from what you paid and your bonus in proportion, so
+          after spending £55 of a £165 top-up (£150 paid), we refund £100.
         </li>
         <li>
           After 14 days, credit isn't refundable, unless we can't provide the services, or as the law requires. If you have a genuine
