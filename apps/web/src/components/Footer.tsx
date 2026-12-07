@@ -2,22 +2,16 @@ import logo from "../assets/logo.webp";
 import { isPrelaunch, navLinks, salon } from "../data/content";
 import { Link } from "../router";
 
-const credits = [
-  ["Tile Merchant Ireland", "https://unsplash.com/@tilemerchantireland"],
-  ["Lindsay Cash", "https://unsplash.com/@lindsaycash"],
-  ["Nate Johnston", "https://unsplash.com/@natejohnston"],
-] as const;
-
 /**
  * On every page: the logo, the access line and the sections (links back to the home page from other pages), then
- * the small print: the legal pages, one line with the company's details (the law asks for its name, number, where it's
- * registered and its registered office) and the confirmation note, and the photo credits.
+ * one line of small print: the company's details (the law asks for its name, number, where it's registered and its
+ * registered office), then Privacy and Booking terms.
  */
 export default function Footer() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-4">
             <img src={logo} alt="" width={72} height={72} className="h-18 w-18 shrink-0" loading="lazy" />
             <div>
@@ -38,31 +32,21 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-8 space-y-2 border-t border-line pt-6 text-xs text-muted">
-          <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <div className="mt-8 border-t border-line pt-6 text-xs text-muted">
+          <p>
+            © {new Date().getFullYear()} {salon.legalName}, registered in England and Wales, no. {salon.company.number}, at{" "}
+            {salon.company.registeredOffice} ·{" "}
             <Link to="/privacy" className="hover:text-accent">
               Privacy
             </Link>
             {!isPrelaunch && (
-              <Link to="/terms" className="hover:text-accent">
-                Booking terms
-              </Link>
+              <>
+                {" · "}
+                <Link to="/terms" className="hover:text-accent">
+                  Booking terms
+                </Link>
+              </>
             )}
-          </p>
-          <p className="text-muted/80">
-            © {new Date().getFullYear()} {salon.legalName}, registered in England and Wales, no. {salon.company.number}, at{" "}
-            {salon.company.registeredOffice}. {salon.launchNote}
-          </p>
-          <p className="text-muted/80">
-            Photos via Unsplash:{" "}
-            {credits.map(([name, url], i) => (
-              <span key={name}>
-                <a href={url} className="underline-offset-2 hover:underline" target="_blank" rel="noreferrer">
-                  {name}
-                </a>
-                {i < credits.length - 1 ? ", " : ""}
-              </span>
-            ))}
           </p>
         </div>
       </div>

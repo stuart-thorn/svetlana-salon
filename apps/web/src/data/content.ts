@@ -19,8 +19,6 @@ export const salon = {
     number: "17349131",
     registeredOffice: "124–128 City Road, London, EC1V 2NX",
   },
-  /** Once, in the footer only (client, 7 Dec 2026). */
-  launchNote: "Opening details, prices and offers are subject to final confirmation.",
 };
 
 /** `tel:` and `mailto:` links, for the call and quick-question buttons next to booking. */
