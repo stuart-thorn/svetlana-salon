@@ -10,7 +10,8 @@ const credits = [
 
 /**
  * On every page: the logo, the access line and the sections (links back to the home page from other pages), then
- * the small print: copyright and legal pages, the confirmation note, company details and photo credits.
+ * the small print: the legal pages, one line with the company's details (the law asks for its name, number, where it's
+ * registered and its registered office) and the confirmation note, and the photo credits.
  */
 export default function Footer() {
   return (
@@ -39,24 +40,18 @@ export default function Footer() {
 
         <div className="mt-8 space-y-2 border-t border-line pt-6 text-xs text-muted">
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            <span>
-              © {new Date().getFullYear()} {salon.legalName}
-            </span>
-            <span className="flex gap-x-4">
-              <Link to="/privacy" className="hover:text-accent">
-                Privacy
+            <Link to="/privacy" className="hover:text-accent">
+              Privacy
+            </Link>
+            {!isPrelaunch && (
+              <Link to="/terms" className="hover:text-accent">
+                Booking terms
               </Link>
-              {!isPrelaunch && (
-                <Link to="/terms" className="hover:text-accent">
-                  Booking terms
-                </Link>
-              )}
-            </span>
+            )}
           </p>
-          <p className="text-muted/80">{salon.launchNote}</p>
           <p className="text-muted/80">
-            {salon.company.name}. Registered in England and Wales, company number {salon.company.number}. Registered
-            office: {salon.company.registeredOffice}.
+            © {new Date().getFullYear()} {salon.legalName}, registered in England and Wales, no. {salon.company.number}, at{" "}
+            {salon.company.registeredOffice}. {salon.launchNote}
           </p>
           <p className="text-muted/80">
             Photos via Unsplash:{" "}
