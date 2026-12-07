@@ -270,8 +270,8 @@ function Credit({ credit }: { credit?: CreditSummary }) {
         <h2 className={heading}>You Unlimited credit</h2>
         <p className="mt-3 text-sm text-muted">
           None yet.{" "}
-          <Link to="/#you-unlimited" className="underline underline-offset-2 hover:text-ink">
-            See You Unlimited
+          <Link to="/buy?from=account" className="underline underline-offset-2 hover:text-ink">
+            Top up
           </Link>
         </p>
       </section>

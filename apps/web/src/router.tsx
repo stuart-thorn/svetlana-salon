@@ -28,6 +28,23 @@ export function scrollToTop() {
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 }
 
+/**
+ * After navigating: to the section a "#id" link names, once the new page has rendered it (giving up after about a
+ * second), else to the top.
+ */
+function scrollToTarget(to: string) {
+  const id = to.split("#")[1];
+  if (!id) return scrollToTop();
+  scrollToTop();
+  let tries = 0;
+  const find = () => {
+    const el = document.getElementById(decodeURIComponent(id));
+    if (el) el.scrollIntoView({ behavior: "instant" });
+    else if (++tries < 60) requestAnimationFrame(find);
+  };
+  requestAnimationFrame(find);
+}
+
 export function navigate(to: string, { replace = false }: { replace?: boolean } = {}) {
   if (to === snapshot()) return;
   window.history[replace ? "replaceState" : "pushState"](null, "", to);
@@ -41,7 +58,7 @@ export function Link({ to, onClick, ...props }: AnchorHTMLAttributes<HTMLAnchorE
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     navigate(to);
-    scrollToTop();
+    scrollToTarget(to);
   };
   return <a href={to} onClick={handle} {...props} />;
 }
