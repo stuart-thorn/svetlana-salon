@@ -44,27 +44,57 @@ Two emails and her marketing consultant's copy (sections 1–5 with mock-ups, "U
   "Book your chair" on mobile; step-free lift access to the Mezzanine in the footer.
 - **Stylist photos** come one by one on WhatsApp; each is added to the stylist's page in the Ajenzia admin.
 
-### Reply (draft, 7 Dec)
+### Reply (draft, 7 Dec, after the build)
 
 > **Subject:** Re: Hair Studio and You Unlimited
 >
 > Hi Svetlana,
 >
-> Thank you, and thanks to your consultant: the new copy reads really well. I'm building it now, with your changes
-> (no Unit 38C, the new titles, no children's copy in the intros, the new menu timings and prices, the patch-test
-> line under roots and full head, the Hair Studio logo, No Chat Cut and the student offer on weekdays only). The
-> men's clubs and the blow-dry package come off the site in favour of You Unlimited.
+> Thank you, and thanks to your consultant: the new copy reads really well, and it's now on the site.
 >
-> A few things to check with you:
+> **What's changed**
+>
+> - **Hair Studio.** The new round logo is in the header, the footer, the browser tab and link previews. The page
+>   follows your consultant's sections in order: Hero, You Unlimited, The Salon, The Floor, and Menu & Bookings.
+> - **8am morning reset.** The hero leads with the 8am weekday opening and the 30-minute cut with hot towel. The
+>   complimentary wash, head massage and hot towel on request are shown as highlights.
+> - **Finding us.** No Unit 38C anywhere. The directions now read "Centre of the main mall, Jubilee Place: head one
+>   floor up to the Mezzanine level by the escalator, right behind Café Brera", still saying we're not in the passage
+>   by Wagamama.
+> - **The team.** Svetlana Senior Stylist; Viktoria, Ines and Anca Senior Stylist & Colourist; Alex Precision Barber.
+>   "Book chair" on each stylist books with that person.
+> - **Menu.** Category tabs, with the new timings and prices: men's longer hair cut 45 min £50, men's Personalised
+>   Hair Design & Cut 45 min £45, women's cut & finish 1 hour at £70 / £80 / £90 (short, medium and long hair), and
+>   women's Personalised Hair Design & Cut 1 hour from £75. The free patch-test line is under roots and full-head
+>   colour only. No children's copy in the intros (children's cuts stay in the price list).
+> - **No Chat Cut** replaces "Silent appointment" when booking.
+> - **Book your chair.** On mobile, the sticky bar says Book your chair and has a call button. Next to booking there
+>   are buttons to call 020 7512 9890 or ask a quick question by email.
+> - **You Unlimited** replaces the men's clubs and the blow-dry package, on the site and in the Terms: Junior,
+>   Executive, Founder and Angel, with what each one gives you to spend. Clients' credit balances show in My account,
+>   and memberships already sold keep counting.
+> - **Student offer.** Now says Monday to Friday only, 2pm to 5pm, never at weekends.
+> - **Footer.** "Subject to final confirmation" now appears only once, and the footer shows the company details and
+>   step-free access.
+>
+> You can see it all at https://d3pgslnze1o1uf.cloudfront.net.
+>
+> **A few things to check with you**
 >
 > 1. **Logo.** Could you send the original logo file (a PDF, SVG or PNG with a transparent background)? For now
 >    I've cut it out of the photo you sent.
 > 2. **Women's cuts.** What counts as short, medium and long hair for the £70 / £80 / £90 prices? And for the
->    Personalised Hair Design & Cut, is "+£5 per length" £75, £80 and £85?
-> 3. **You Unlimited.** Does the credit expire (for example after 12 or 24 months)? Can it be refunded or passed to
->    someone else? What do "complimentary deep treatment" (Founder) and "complimentary treatments every visit"
->    (Angel) include?
-> 4. **Access.** Can you confirm there's step-free lift access to the Mezzanine and parking at Jubilee Place?
+>    Personalised Hair Design & Cut, I've taken "+£5 per length" as £75, £80 and £85. Is that right?
+> 3. **You Unlimited terms.** I've drafted these in the Terms for you to check:
+>    - Credit is for the person who bought it. It can't be passed on or exchanged for cash.
+>    - Tips can't be paid with credit.
+>    - A top-up bought online can be cancelled within 14 days. We refund the unspent part of what was paid.
+>    - After 14 days, credit isn't refundable, except in a genuine emergency, which you'd look at case by case.
+>
+>    Are you happy with these? Should credit expire, for example after 12 or 24 months? And what do the
+>    "complimentary deep treatment" (Founder) and "complimentary treatments every visit" (Angel) include?
+> 4. **Access.** The site says there's step-free lift access to the Mezzanine and parking at Jubilee Place. Can you
+>    confirm both?
 > 5. **Quick questions.** "Ask a question" goes to info@ngcanarywharf.co.uk. If you'd like it to open WhatsApp
 >    instead, send me the number.
 >
