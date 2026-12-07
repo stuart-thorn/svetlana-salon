@@ -57,6 +57,13 @@ export function Link({ to, onClick, ...props }: AnchorHTMLAttributes<HTMLAnchorE
     onClick?.(e);
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    const [path, id] = to.split("#");
+    // A section of the page already open: glide there, as a plain in-page anchor would.
+    if (id && (path || "/") === window.location.pathname) {
+      window.history.pushState(null, "", to);
+      document.getElementById(decodeURIComponent(id))?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
     navigate(to);
     scrollToTarget(to);
   };
