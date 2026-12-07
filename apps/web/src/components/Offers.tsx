@@ -33,10 +33,7 @@ export default function Offers() {
           {offers.map((o) => {
             const claim = claimable.find((c) => c.name.toLowerCase() === o.title.toLowerCase())?.claim;
             return (
-              <li
-                key={o.title}
-                className={`flex flex-col rounded-2xl border bg-white p-6 sm:p-8 ${o.featured ? "border-accent" : "border-line"}`}
-              >
+              <li key={o.title} className="flex flex-col rounded-2xl border border-line bg-white p-6 sm:p-8">
                 {o.featured && <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent-dark">Weekdays only</p>}
                 <h3 className={`font-serif text-2xl ${o.featured ? "mt-2" : ""}`}>{o.title}</h3>
                 <p className="mt-3 font-medium">{o.summary}</p>

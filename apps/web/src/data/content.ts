@@ -47,7 +47,7 @@ export interface Offer {
   title: string;
   summary: string;
   details: string[];
-  /** Shown first and picked out (the client asked for the student offer to be highlighted). */
+  /** Shown first, under a "Weekdays only" label (the client asked for the student offer to be highlighted; its border was dropped, 7 Dec 2026). */
   featured?: boolean;
   /** For several people together: links to the group booking. */
   group?: boolean;
