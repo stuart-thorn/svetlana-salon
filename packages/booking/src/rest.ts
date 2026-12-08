@@ -453,9 +453,12 @@ export function toConfirmation(b: ApiBooking): BookingConfirmation {
     total: pounds(b.total),
     bookingId: b.id,
     status: b.status === "pending_payment" ? "pending_payment" : "confirmed",
-    ...(hasDeposit && {
-      deposit: { now: pounds(b.depositDue), atSalon: pounds(b.balanceDue), paid: b.amountPaid.amount >= b.depositDue.amount },
-    }),
+    // Paid from credit: what it paid (the whole price, or part of it) and what's left for the salon.
+    ...(b.paidWithCredit && b.paidWithCredit.amount > 0
+      ? { deposit: { now: pounds(b.paidWithCredit), atSalon: pounds(b.balanceDue), paid: true } }
+      : hasDeposit && {
+          deposit: { now: pounds(b.depositDue), atSalon: pounds(b.balanceDue), paid: b.amountPaid.amount >= b.depositDue.amount },
+        }),
     ...(b.expiresAt && { expiresAt: b.expiresAt }),
     ...(b.paidWithCredit && b.paidWithCredit.amount > 0 && { paidWithCredit: pounds(b.paidWithCredit) }),
     ...(b.status === "pending_payment" && b.payment && { payment: toOnlinePayment(b.payment) }),

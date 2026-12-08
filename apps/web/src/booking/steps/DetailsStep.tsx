@@ -25,8 +25,11 @@ interface Props {
   onSubmit: () => void;
   /** Amounts in pounds when part of the price is paid online. */
   deposit?: { now: number; atSalon: number; agreed?: boolean };
-  /** Signed in with enough prepaid credit for the deposit: what they have (pounds), and whether it pays. */
-  credit?: { available: number; use: boolean; onUse: (use: boolean) => void };
+  /**
+   * Signed in with prepaid credit covering at least the deposit (pounds): what they have, what it would pay (the whole
+   * price, or all of it they have) and what would be left for the salon, and whether it pays.
+   */
+  credit?: { available: number; amount: number; atSalon: number; use: boolean; onUse: (use: boolean) => void };
   /** Paying from credit was refused (it no longer covers the deposit). */
   creditError?: string;
   /** A signed-in customer books in the email they proved, so it can't be changed here. */
@@ -203,14 +206,18 @@ export default function DetailsStep({
           </p>
         ))}
       {marketing && onMarketing && <MarketingBoxes prompt={marketing} checked={marketingChecked} onChange={onMarketing} />}
-      {deposit && credit && (
+      {credit && (
         <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">
-            Pay the {formatPrice(deposit.now)} {deposit.atSalon > 0 || deposit.agreed ? "deposit" : "payment"}
-          </legend>
+          <legend className="text-sm font-medium">How would you like to pay?</legend>
           {[
-            { use: true, label: "From my You Unlimited credit", note: `${formatPrice(credit.available)} available. Your booking is confirmed straight away.` },
-            { use: false, label: "By card", note: "On the next step." },
+            {
+              use: true,
+              label: "From my You Unlimited credit",
+              note: `${formatPrice(credit.amount)} from your ${formatPrice(credit.available)} credit. Your booking is confirmed straight away.${credit.atSalon > 0 ? ` The remaining ${formatPrice(credit.atSalon)} is paid in the salon.` : ""}`,
+            },
+            deposit
+              ? { use: false, label: "By card", note: `A ${formatPrice(deposit.now)} deposit on the next step, the rest in the salon.` }
+              : { use: false, label: "In the salon", note: "Nothing to pay now." },
           ].map((o) => (
             <label key={String(o.use)} className="flex items-start gap-3 rounded-xl border border-line px-4 py-3 text-sm has-[:checked]:border-accent">
               <input type="radio" name="pay-with" className="mt-0.5 h-4 w-4 accent-[var(--color-accent)]" checked={credit.use === o.use} onChange={() => credit.onUse(o.use)} />
@@ -224,14 +231,14 @@ export default function DetailsStep({
       )}
       {creditError && <Notice tone="error">{creditError}</Notice>}
       <p className="text-xs text-muted">
-        {deposit && credit?.use
-          ? `The ${formatPrice(deposit.now)} ${deposit.atSalon > 0 || deposit.agreed ? "deposit" : "payment"} comes from your You Unlimited credit when you confirm.${deposit.atSalon > 0 ? ` The remaining ${formatPrice(deposit.atSalon)} is paid in the salon, from your credit too if you like.` : ""} We'll email your confirmation.`
+        {credit?.use
+          ? `${formatPrice(credit.amount)} comes from your You Unlimited credit when you confirm.${credit.atSalon > 0 ? ` The remaining ${formatPrice(credit.atSalon)} is paid in the salon.` : ""} We'll email your confirmation.`
           : deposit?.agreed
           ? `A ${formatPrice(deposit.now)} deposit is paid online on the next step to secure your appointment. It counts towards the price we agree with you in the salon${deposit.atSalon > 0 ? `, and the remaining ${formatPrice(deposit.atSalon)} for your other services is paid in the salon too` : ""}. We'll email your confirmation.`
           : deposit
           ? `A ${formatPrice(deposit.now)} deposit is paid online on the next step to secure your appointment. The remaining ${formatPrice(deposit.atSalon)} is paid in the salon. We'll email your confirmation.`
           : "No payment is taken online. We'll email your confirmation."}{" "}
-        {cancellationHours ? `${cancellationRule(cancellationHours, !!deposit)} ` : ""}
+        {cancellationHours ? `${cancellationRule(cancellationHours, !!deposit || !!credit?.use)} ` : ""}
         <a href="/terms" target="_blank" rel="noreferrer" className="underline underline-offset-2">
           Booking terms
         </a>

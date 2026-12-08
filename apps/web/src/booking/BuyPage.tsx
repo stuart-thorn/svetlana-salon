@@ -139,7 +139,7 @@ export default function BuyPage() {
               <p className="mt-3 text-xs text-muted">
                 {product.credit ? (
                   <>
-                    One payment now. Your credit shows on your account. Spend it on services and products in the salon, or on your deposit when you book online.
+                    One payment now. Your credit shows on your account. Spend it on services and products in the salon, or pay for your appointment with it when you book online.
                     You can cancel within 14 days for what's unspent of what you paid.{" "}
                     <Link to="/terms" className="underline underline-offset-2 hover:text-ink">
                       Terms
@@ -227,7 +227,7 @@ function PayForPurchase({ purchase, onPaid }: { purchase: Purchase; onPaid: (p: 
         <p className="mt-6 text-sm text-muted">
           {purchase.memberships.length > 0
             ? "Book while signed in with this email and your visits are used automatically."
-            : "Book online while signed in with this email and your deposit can come from your credit. In the salon, tell us when you pay and we'll take the rest from it. Your balance is on your account page."}
+            : "Book online while signed in with this email and you can pay for your appointment from your credit. In the salon, tell us when you pay and we'll take it from your credit. Your balance is on your account page."}
         </p>
         <Link to="/book" className={`${button} mt-8`}>
           Book an appointment

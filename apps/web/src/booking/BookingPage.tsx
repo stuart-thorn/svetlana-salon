@@ -89,7 +89,8 @@ export default function BookingPage() {
   useEffect(() => {
     if (confirmation) refreshCustomer();
   }, [confirmation, refreshCustomer]);
-  // Signed in with You Unlimited credit: it pays the deposit when it covers it (their choice, credit by default).
+  // Signed in with You Unlimited credit: it pays the whole price, or as much as it covers (at least the deposit).
+  // Their choice, credit by default.
   const [payByCard, setPayByCard] = useState(false);
   /** A booking waiting for its deposit (the slot is held until it expires). */
   const [pending, setPending] = useState<BookingConfirmation | null>(null);
@@ -188,18 +189,20 @@ export default function BookingPage() {
   // The deposit is taken on the prices after offers, as the booking system does.
   const priced = catalog ? withOfferPrices(catalog, selected, draft.date, draft.time, claimedNow) : [];
   const depositNow = depositFor(priced);
+  const totalNow = totals(priced).price;
+  const agreedPrice = priced.some((s) => s.priceAgreed && !s.included);
   const creditAvailable = profile?.credit?.available ?? 0;
-  const creditCovers = depositNow > 0 && creditAvailable >= depositNow;
+  const creditCovers = totalNow > 0 && creditAvailable > 0 && creditAvailable >= depositNow;
   const creditPays = creditCovers && !payByCard;
-  const deposit: Deposit | undefined =
+  const creditAmount = Math.min(totalNow, creditAvailable);
+  // By card: the deposit online, the rest in the salon.
+  const cardDeposit: Deposit | undefined =
     depositNow > 0
-      ? {
-          now: depositNow,
-          atSalon: Math.round((totals(priced).price - depositNow) * 100) / 100,
-          ...(priced.some((s) => s.priceAgreed && !s.included) && { agreed: true }),
-          ...(creditPays && { fromCredit: true }),
-        }
+      ? { now: depositNow, atSalon: Math.round((totalNow - depositNow) * 100) / 100, ...(agreedPrice && { agreed: true }) }
       : undefined;
+  const deposit: Deposit | undefined = creditPays
+    ? { now: creditAmount, atSalon: Math.round((totalNow - creditAmount) * 100) / 100, ...(agreedPrice && { agreed: true }), fromCredit: true }
+    : cardDeposit;
 
   const action: CartAction = {
     audience: { label: "Continue", disabled: !draft.audience || draft.audience === FAMILY, onClick: next },
@@ -207,7 +210,7 @@ export default function BookingPage() {
     services: { label: "Continue", disabled: !draft.serviceIds.length, onClick: next },
     date: { label: "Continue", disabled: !draft.date, onClick: next },
     time: { label: "Continue", disabled: !draft.time, onClick: next },
-    details: { label: deposit && !creditPays ? "Continue" : "Confirm booking", disabled: false, busy: submitting, form: DETAILS_FORM_ID },
+    details: { label: cardDeposit && !creditPays ? "Continue" : "Confirm booking", disabled: false, busy: submitting, form: DETAILS_FORM_ID },
   }[step];
 
   return (
@@ -436,10 +439,12 @@ export default function BookingPage() {
                   if (Object.keys(customerErrors).length) setCustomerErrors(validateCustomer(c));
                 }}
                 onSubmit={submit}
-                deposit={deposit}
+                deposit={cardDeposit}
                 {...(creditCovers && {
                   credit: {
                     available: creditAvailable,
+                    amount: creditAmount,
+                    atSalon: Math.round((totalNow - creditAmount) * 100) / 100,
                     use: !payByCard,
                     onUse: (use: boolean) => {
                       setCreditError(null);

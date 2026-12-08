@@ -297,7 +297,7 @@ function Credit({ credit }: { credit?: CreditSummary }) {
           </ul>
         ) : null}
         <p className="mt-3 text-xs text-muted">
-          When you book online, your deposit can come from your credit. In the salon, tell us when you pay and we'll take the rest from it.
+          When you book online, you can pay for your appointment from your credit. In the salon, tell us when you pay and we'll take it from your credit.
         </p>
       </div>
     </section>

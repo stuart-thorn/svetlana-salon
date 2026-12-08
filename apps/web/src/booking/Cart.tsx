@@ -155,13 +155,7 @@ function CartBody({
         <dl className="mt-2 space-y-1 text-sm text-muted">
           <div className="flex justify-between gap-4">
             <dt>
-              {deposit.atSalon > 0 || services.some((s) => s.priceAgreed)
-                ? deposit.fromCredit
-                  ? "Deposit from your credit"
-                  : "Deposit to pay now"
-                : deposit.fromCredit
-                  ? "From your credit"
-                  : "To pay now"}
+              {deposit.fromCredit ? "From your credit" : deposit.atSalon > 0 || services.some((s) => s.priceAgreed) ? "Deposit to pay now" : "To pay now"}
             </dt>
             <dd>{formatPrice(deposit.now)}</dd>
           </div>
