@@ -319,6 +319,17 @@ function Summary({ booking }: { booking: ManagedBooking }) {
 
 function Actions({ booking, onCancel, onMove }: { booking: ManagedBooking; onCancel: () => void; onMove: () => void }) {
   const c = booking.cancellation;
+  if (booking.status === "pending_payment" || booking.status === "held" || booking.status === "expired") {
+    // A checkout that was never paid: nothing to change or cancel.
+    return (
+      <section className="space-y-4">
+        <p className="text-sm text-muted">This booking wasn't completed because its deposit wasn't paid, so the time isn't kept for you.</p>
+        <Link to="/book" className={button}>
+          Book again
+        </Link>
+      </section>
+    );
+  }
   if (booking.status !== "confirmed" || !booking.canCancel) {
     return booking.status === "confirmed" ? (
       <p className="text-sm text-muted">Your appointment has started. Need anything? Call us on {salon.phone}.</p>
