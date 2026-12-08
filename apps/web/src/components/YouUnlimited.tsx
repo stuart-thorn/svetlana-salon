@@ -45,9 +45,10 @@ export default function YouUnlimited() {
                   <div className="mt-auto pt-6">
                     <Link
                       to={`/buy?product=${encodeURIComponent(p.id)}&from=unlimited`}
+                      aria-label={`Top up ${gbp(t.pay)}: ${t.name}`}
                       className="block rounded-full bg-accent px-5 py-3 text-center text-sm font-medium text-white cta-hover"
                     >
-                      Top up {gbp(t.pay)}<span className="sr-only">: {t.name}</span>
+                      Top up {gbp(t.pay)}
                     </Link>
                   </div>
                 )}

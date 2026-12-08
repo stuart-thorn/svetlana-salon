@@ -35,9 +35,10 @@ export default function Team() {
               {!isPrelaunch && (
                 <Link
                   to={`/book?professional=${encodeURIComponent(s.id)}`}
+                  aria-label={`Book chair with ${s.name}`}
                   className="mt-4 rounded-full border border-ink/20 px-5 py-2 text-sm transition-colors hover:border-accent hover:text-accent"
                 >
-                  Book chair<span className="sr-only"> with {s.name}</span>
+                  Book chair
                 </Link>
               )}
             </li>

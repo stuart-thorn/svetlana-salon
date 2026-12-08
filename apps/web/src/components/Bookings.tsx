@@ -160,18 +160,18 @@ export default function Bookings() {
           <div className="max-w-2xl">
             <p className="eyebrow">Menu & bookings</p>
             <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">
-              Precision services for every schedule
+              Precision styling for everyday brilliance
             </h2>
             <p className="mt-4 leading-relaxed text-muted">
               {isPrelaunch
                 ? "Browse our transparent menu below; online booking is coming shortly."
                 : "Browse our transparent menu below and lock in your slot online in under a minute."}{" "}
               We open from 8:00am on weekdays, run late evenings on Thursdays
-              and Fridays, and trade 11:00am – 6:00pm on bank holidays.
+              and Fridays, and 11:00am–6:00pm on bank holidays.
             </p>
             <p className="mt-4 rounded-xl bg-accent/10 px-4 py-3 text-sm font-medium text-accent-dark">
               Every adult cut includes a complimentary wash, 5-minute head
-              massage and hot towel on request.
+              massage and hot towel.
             </p>
           </div>
 
@@ -227,9 +227,10 @@ export default function Bookings() {
           <div className="mt-3 grid grid-cols-2 gap-2">
             <a
               href={phoneHref}
+              aria-label={`Call us on ${salon.phone}`}
               className="rounded-full border border-ink/20 bg-white px-3 py-2.5 text-center text-sm transition-colors hover:border-accent hover:text-accent"
             >
-              Call us<span className="sr-only"> on {salon.phone}</span>
+              Call us
             </a>
             <a
               href={askHref("Quick question")}

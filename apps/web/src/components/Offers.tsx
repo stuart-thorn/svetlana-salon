@@ -42,9 +42,10 @@ export default function Offers() {
                   <div className="mt-auto pt-6">
                     <Link
                       to="/book/group?step=people"
+                      aria-label={`Book together: ${o.title}`}
                       className="block rounded-full bg-accent px-5 py-3 text-center text-sm font-medium text-white cta-hover"
                     >
-                      Book together<span className="sr-only">: {o.title}</span>
+                      Book together
                     </Link>
                   </div>
                 )}
@@ -53,9 +54,10 @@ export default function Offers() {
                     <p className="mb-3 text-sm text-muted">Book a haircut at an offer time, then tick “{claim.label}” on the details step.</p>
                     <Link
                       to="/book"
+                      aria-label={`Book online: ${o.title}`}
                       className="block rounded-full bg-accent px-5 py-3 text-center text-sm font-medium text-white cta-hover"
                     >
-                      Book online<span className="sr-only">: {o.title}</span>
+                      Book online
                     </Link>
                   </div>
                 )}

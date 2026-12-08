@@ -2,6 +2,27 @@
 
 Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
 
+## 2026-12-08: spacing and small copy tweaks
+
+Her list of spacing fixes and copy changes to the upper page.
+
+- **"Book chairwith…", "Call uson…" and the joined image texts.** None of these run together on the page. The
+  first two were screen-reader-only words after the visible "Book chair" / "Call us", and they lost their space
+  when the page text was copied or extracted. Those links now carry the full name as an `aria-label`, so copied
+  text is just the visible label. The two salon photos have no captions: what she saw are their image
+  descriptions (alt text) for screen readers, which stay as they are.
+- **Already live, kept:** the hero copy ("Regular or first-time visitor…feeling unstoppable"), the salon
+  opening ("Whether you're taking a 30-minute break between meetings…") and the "Register your loyalty" button.
+- **You Unlimited.** Junior, Executive and Founder lose their closing sentence ("Spend it on your terms." and
+  so on). Angel is unchanged, because she didn't list it.
+- **The salon.** "without the pretentious fuss" (was "pretentious salon fuss").
+- **Menu & bookings.** Headline "Precision styling for everyday brilliance". Intro: "…and 11:00am–6:00pm on
+  bank holidays". The callout says "…5-minute head massage and hot towel." ("on request" removed).
+- Open: **is the hot towel now standard on every adult cut?** On 3 Dec she said it's on request. The callout no
+  longer says so, but the "Your chair is waiting" perk and the adult cuts' service descriptions still say
+  "hot towel on request".
+- Open: should Angel's line be trimmed like the other three?
+
 ## 2026-12-07: Hair Studio, You Unlimited, the consultant's refresh
 
 Two emails and her marketing consultant's copy (sections 1–5 with mock-ups, "Unstoppable"), plus the new logo.
