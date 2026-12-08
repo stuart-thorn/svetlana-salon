@@ -23,6 +23,53 @@ Her list of spacing fixes and copy changes to the upper page.
   "hot towel on request".
 - Open: should Angel's line be trimmed like the other three?
 
+Reply (draft, 8 Dec):
+
+> **Subject:** Re: Spacing and copy tweaks
+>
+> Hi Svetlana,
+>
+> Thank you for going through it so carefully. Your changes are now on the site.
+>
+> **What's changed**
+>
+> - **Menu & bookings.** The headline is now "Precision styling for everyday brilliance", with your new intro
+>   ending "…and 11:00am–6:00pm on bank holidays". The line under it now reads "Every adult cut includes a
+>   complimentary wash, 5-minute head massage and hot towel", without "on request".
+> - **You Unlimited.** The Junior, Executive and Founder cards now read exactly as you wrote them.
+> - **The salon.** "…without the pretentious fuss."
+> - **Hero, salon opening and Register your loyalty.** These already matched your wording, so they're unchanged.
+>
+> **The missing spaces**
+>
+> On the page itself the buttons read "Book chair" and "Call us". After each one there was some hidden text that
+> only screen readers announce for blind and partially sighted visitors ("with Svetlana", "on 020 7512 9890"). When
+> the page text is copied or extracted, that hidden text lost its space, which is where "Book chairwith" and "Call
+> uson" came from. I've changed how it's attached, so the text now copies cleanly and screen readers still hear
+> "Book chair with Svetlana".
+>
+> The two photo descriptions work the same way. They aren't captions shown on the page. They're descriptions
+> of each photo for screen readers, which is why they ran together in the copied text. I've left them in place.
+> If you'd like visible captions under the photos, let me know.
+>
+> You can see it all at https://d3pgslnze1o1uf.cloudfront.net.
+>
+> **Two quick questions**
+>
+> 1. **Hot towel.** On 3 December you said the hot towel is on request. The line you mentioned now says every
+>    adult cut includes one. Is it now standard on every adult cut? If so, I'll update the other two places that
+>    still say "on request": the "Your chair is waiting" list next to the menu and the description on each adult
+>    haircut. If it's still on request, I'll put the words back.
+> 2. **Angel.** Should Angel's line be shortened in the same way? It currently reads "30% bonus, short-notice
+>    chair access and complimentary treatments every visit."
+>
+> And a reminder: www.ngcanarywharf.co.uk still shows the 123-reg holding page. To point it at the new site, the
+> nameservers need changing in your 123-reg account (I sent them on 22 November). I'm happy to go through it with
+> you on a call if that's easier.
+>
+> Best wishes,
+> Stuart
+
 ## 2026-12-07: Hair Studio, You Unlimited, the consultant's refresh
 
 Two emails and her marketing consultant's copy (sections 1–5 with mock-ups, "Unstoppable"), plus the new logo.
