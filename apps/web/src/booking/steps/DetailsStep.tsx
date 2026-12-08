@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { CodeError, formatPrice, type BookingPreference, type Customer, type CustomerSession, type MarketingChannel, type MarketingPrompt, type Offer } from "@salon/booking";
 import { customerAuth } from "../provider";
 import { Link } from "../../router";
-import { Spinner } from "../ui";
+import { Notice, Spinner } from "../ui";
 import { cancellationRule } from "../policy";
 import { MarketingBoxes } from "../marketing";
 
@@ -25,6 +25,10 @@ interface Props {
   onSubmit: () => void;
   /** Amounts in pounds when part of the price is paid online. */
   deposit?: { now: number; atSalon: number; agreed?: boolean };
+  /** Signed in with enough prepaid credit for the deposit: what they have (pounds), and whether it pays. */
+  credit?: { available: number; use: boolean; onUse: (use: boolean) => void };
+  /** Paying from credit was refused (it no longer covers the deposit). */
+  creditError?: string;
   /** A signed-in customer books in the email they proved, so it can't be changed here. */
   signedInEmail?: string;
   /** Signed in and known: the booking is under their own name (changed on their account page, not here). */
@@ -68,6 +72,8 @@ export default function DetailsStep({
   onChange,
   onSubmit,
   deposit,
+  credit,
+  creditError,
   signedInEmail,
   accountName,
   onSignedIn,
@@ -197,8 +203,30 @@ export default function DetailsStep({
           </p>
         ))}
       {marketing && onMarketing && <MarketingBoxes prompt={marketing} checked={marketingChecked} onChange={onMarketing} />}
+      {deposit && credit && (
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-medium">
+            Pay the {formatPrice(deposit.now)} {deposit.atSalon > 0 || deposit.agreed ? "deposit" : "payment"}
+          </legend>
+          {[
+            { use: true, label: "From my You Unlimited credit", note: `${formatPrice(credit.available)} available. Your booking is confirmed straight away.` },
+            { use: false, label: "By card", note: "On the next step." },
+          ].map((o) => (
+            <label key={String(o.use)} className="flex items-start gap-3 rounded-xl border border-line px-4 py-3 text-sm has-[:checked]:border-accent">
+              <input type="radio" name="pay-with" className="mt-0.5 h-4 w-4 accent-[var(--color-accent)]" checked={credit.use === o.use} onChange={() => credit.onUse(o.use)} />
+              <span>
+                <span className="font-medium">{o.label}</span>
+                <span className="block text-xs text-muted">{o.note}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+      {creditError && <Notice tone="error">{creditError}</Notice>}
       <p className="text-xs text-muted">
-        {deposit?.agreed
+        {deposit && credit?.use
+          ? `The ${formatPrice(deposit.now)} ${deposit.atSalon > 0 || deposit.agreed ? "deposit" : "payment"} comes from your You Unlimited credit when you confirm.${deposit.atSalon > 0 ? ` The remaining ${formatPrice(deposit.atSalon)} is paid in the salon, from your credit too if you like.` : ""} We'll email your confirmation.`
+          : deposit?.agreed
           ? `A ${formatPrice(deposit.now)} deposit is paid online on the next step to secure your appointment. It counts towards the price we agree with you in the salon${deposit.atSalon > 0 ? `, and the remaining ${formatPrice(deposit.atSalon)} for your other services is paid in the salon too` : ""}. We'll email your confirmation.`
           : deposit
           ? `A ${formatPrice(deposit.now)} deposit is paid online on the next step to secure your appointment. The remaining ${formatPrice(deposit.atSalon)} is paid in the salon. We'll email your confirmation.`

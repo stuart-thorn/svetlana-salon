@@ -54,6 +54,8 @@ export interface Deposit {
   atSalon: number;
   /** A service's price is agreed in the salon: the deposit counts towards it, and `atSalon` leaves it out. */
   agreed?: boolean;
+  /** Paid from their prepaid credit rather than by card. */
+  fromCredit?: boolean;
 }
 
 function CartBody({
@@ -152,7 +154,15 @@ function CartBody({
       {deposit && (
         <dl className="mt-2 space-y-1 text-sm text-muted">
           <div className="flex justify-between gap-4">
-            <dt>{deposit.atSalon > 0 || services.some((s) => s.priceAgreed) ? "Deposit to pay now" : "To pay now"}</dt>
+            <dt>
+              {deposit.atSalon > 0 || services.some((s) => s.priceAgreed)
+                ? deposit.fromCredit
+                  ? "Deposit from your credit"
+                  : "Deposit to pay now"
+                : deposit.fromCredit
+                  ? "From your credit"
+                  : "To pay now"}
+            </dt>
             <dd>{formatPrice(deposit.now)}</dd>
           </div>
           {(deposit.atSalon > 0 || services.some((s) => s.priceAgreed)) && (

@@ -139,7 +139,7 @@ export default function BuyPage() {
               <p className="mt-3 text-xs text-muted">
                 {product.credit ? (
                   <>
-                    One payment now. Your credit shows on your account and is spent at the desk on services and products.
+                    One payment now. Your credit shows on your account. Spend it on services and products in the salon, or on your deposit when you book online.
                     You can cancel within 14 days for what's unspent of what you paid.{" "}
                     <Link to="/terms" className="underline underline-offset-2 hover:text-ink">
                       Terms
@@ -203,7 +203,7 @@ function PayForPurchase({ purchase, onPaid }: { purchase: Purchase; onPaid: (p: 
         <h1 className="font-serif text-3xl">Thank you</h1>
         <p className="mt-3 text-muted">
           Your payment has gone through ({purchase.reference}). {purchase.memberships.length > 0 && "Your membership is ready to use:"}
-          {(purchase.credit?.length ?? 0) > 0 && "Your credit is ready to spend in the salon:"}
+          {(purchase.credit?.length ?? 0) > 0 && "Your credit is ready to spend:"}
         </p>
         {purchase.credit?.map((c, i) => (
           <div key={i} className="mt-6 rounded-2xl border border-line p-6">
@@ -227,7 +227,7 @@ function PayForPurchase({ purchase, onPaid }: { purchase: Purchase; onPaid: (p: 
         <p className="mt-6 text-sm text-muted">
           {purchase.memberships.length > 0
             ? "Book while signed in with this email and your visits are used automatically."
-            : "Tell us at the desk when you pay and we'll take it from your credit. Your balance is on your account page."}
+            : "Book online while signed in with this email and your deposit can come from your credit. In the salon, tell us when you pay and we'll take the rest from it. Your balance is on your account page."}
         </p>
         <Link to="/book" className={`${button} mt-8`}>
           Book an appointment

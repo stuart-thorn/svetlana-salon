@@ -262,6 +262,8 @@ export interface BookingRequest extends AvailabilityQuery {
   rememberPreferences?: boolean;
   /** The "keep in touch" boxes as the customer left them (`Catalog.marketing`). */
   marketing?: MarketingChoice[];
+  /** Signed in: pay what's due online from their prepaid credit, instead of a card (confirmed at once). */
+  payWithCredit?: boolean;
 }
 
 /** One person in a booking for several people. */
@@ -312,6 +314,8 @@ export interface BookingConfirmation {
   status?: "confirmed" | "pending_payment";
   /** Present when part of the price is paid online, in pounds. */
   deposit?: { now: number; atSalon: number; paid: boolean };
+  /** What was paid from prepaid credit when booking, in pounds. */
+  paidWithCredit?: number;
   /** While pending payment: when the slot is released (ISO instant). */
   expiresAt?: string;
   /** While pending payment: how to take the deposit. Absent = a simulated (test) payment. */
@@ -329,6 +333,14 @@ export type OnlinePayment =
   | { kind: "simulated" };
 
 /** The salon can't take the deposit online right now (no payment account connected). */
+/** Their prepaid credit doesn't cover what's due online (it may have been spent meanwhile). */
+export class InsufficientCreditError extends Error {
+  constructor(message = "Your credit doesn't cover the deposit any more. Please pay by card instead.") {
+    super(message);
+    this.name = "InsufficientCreditError";
+  }
+}
+
 export class PaymentsUnavailableError extends Error {
   constructor(message = "We can't take deposits online at the moment. Please call us to book.") {
     super(message);
@@ -427,11 +439,12 @@ export interface ManagedBooking {
   total: number;
   paid: number;
   /** Confirmed bookings: free cancellation until `deadline` (an instant); after it, `kept` stays with the salon. */
-  cancellation?: { deadline: string; windowHours: number; late: boolean; refund: number; kept: number; usesVisits: boolean; visitsReturned: boolean };
+  /** `refundAsCredit`: the part of `refund` that goes back to their prepaid credit, not a card. */
+  cancellation?: { deadline: string; windowHours: number; late: boolean; refund: number; refundAsCredit?: number; kept: number; usesVisits: boolean; visitsReturned: boolean };
   canCancel: boolean;
   /** Before the cancellation window, with one stylist: a new time can be picked online. */
   canReschedule: boolean;
-  cancelled?: { at: string; byCustomer: boolean; refund: number; kept: number };
+  cancelled?: { at: string; byCustomer: boolean; refund: number; refundAsCredit?: number; kept: number };
 }
 
 /** Opening someone's booking: the token from their email link, or (when absent) their sign-in. */

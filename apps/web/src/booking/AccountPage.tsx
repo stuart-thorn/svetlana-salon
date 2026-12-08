@@ -281,7 +281,7 @@ function Credit({ credit }: { credit?: CreditSummary }) {
       <h2 className={heading}>You Unlimited credit</h2>
       <div className="mt-3 rounded-2xl border border-line p-5">
         <p>
-          <span className="font-serif text-2xl">{formatPrice(credit.available)}</span> <span className="text-sm text-muted">to spend in the salon</span>
+          <span className="font-serif text-2xl">{formatPrice(credit.available)}</span> <span className="text-sm text-muted">to spend</span>
         </p>
         {credit.amounts.length > 1 || credit.amounts.some((a) => a.validTo) ? (
           <ul className="mt-3 space-y-1 text-sm text-muted">
@@ -296,7 +296,9 @@ function Credit({ credit }: { credit?: CreditSummary }) {
             ))}
           </ul>
         ) : null}
-        <p className="mt-3 text-xs text-muted">Tell us at the desk when you pay and we'll take it from your credit.</p>
+        <p className="mt-3 text-xs text-muted">
+          When you book online, your deposit can come from your credit. In the salon, tell us when you pay and we'll take the rest from it.
+        </p>
       </div>
     </section>
   );

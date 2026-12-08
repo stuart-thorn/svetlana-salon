@@ -98,6 +98,10 @@ export default function Terms() {
         <li>The rest, and anything agreed at your appointment, is paid in the salon.</li>
         <li>Your booking is held for 10 minutes while you pay the deposit, and confirmed once it has gone through.</li>
         <li>
+          If you have You Unlimited credit and book while signed in, you can pay the deposit from your credit instead of by card. Your
+          booking is confirmed straight away.
+        </li>
+        <li>
           No deposit is needed for a service paid with a membership or package visit, or for walk-ins when we have a free slot and bookings
           made in the salon or by phone. Membership and package visits still need to be booked.
         </li>
@@ -122,7 +126,7 @@ export default function Terms() {
           <tbody>
             <tr>
               <td className={td}>Cancelled 24 hours or more before</td>
-              <td className={td}>Refunded in full to your card (usually 5–10 working days)</td>
+              <td className={td}>Refunded in full to your card (usually 5–10 working days), or straight back to your credit if you paid from it</td>
               <td className={td}>Given back</td>
             </tr>
             <tr>
@@ -197,7 +201,10 @@ export default function Terms() {
         </table>
       </div>
       <ul className={`${list} mt-4`}>
-        <li>Credit can be spent on any service or retail product at N&G Canary Wharf, in part or in full, until it runs out.</li>
+        <li>
+          Credit can be spent on any service or retail product at N&G Canary Wharf, in part or in full, until it runs out, and on your
+          deposit when you book online while signed in.
+        </li>
         <li>
           Priority booking, short-notice chair access and complimentary treatments are arranged by the salon team, subject to availability.
         </li>

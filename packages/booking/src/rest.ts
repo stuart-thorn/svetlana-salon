@@ -4,6 +4,7 @@ import {
   IncompatibleServicesError,
   PrerequisiteMissingError,
   PaymentsUnavailableError,
+  InsufficientCreditError,
   SlotUnavailableError,
   type AccountVisit,
   type BookingConfirmation,
@@ -118,6 +119,7 @@ interface ApiBooking {
   balanceDue: ApiMoney;
   amountPaid: ApiMoney;
   expiresAt?: string;
+  paidWithCredit?: ApiMoney;
   payment?:
     | { kind: "client_secret"; gateway: string; clientSecret: string; publishableKey?: string; accountRef?: string }
     | { kind: "simulated" }
@@ -206,10 +208,10 @@ interface ApiManagedBooking {
   services: { offeringId: string; name: string; providerId: string; providerName?: string; attendee?: ApiAttendee; time?: string; priceToAgree?: boolean }[];
   total: ApiMoney;
   amountPaid: ApiMoney;
-  cancellation?: { deadline: string; windowHours: number; late: boolean; refund: ApiMoney; kept: ApiMoney; usesVisits: boolean; visitsReturned: boolean };
+  cancellation?: { deadline: string; windowHours: number; late: boolean; refund: ApiMoney; refundAsCredit?: ApiMoney; kept: ApiMoney; usesVisits: boolean; visitsReturned: boolean };
   canCancel: boolean;
   canReschedule: boolean;
-  cancelled?: { at: string; byCustomer: boolean; refund: ApiMoney; kept: ApiMoney };
+  cancelled?: { at: string; byCustomer: boolean; refund: ApiMoney; refundAsCredit?: ApiMoney; kept: ApiMoney };
 }
 
 function toManaged(b: ApiManagedBooking): ManagedBooking {
@@ -235,10 +237,24 @@ function toManaged(b: ApiManagedBooking): ManagedBooking {
     }),
     total: pounds(b.total),
     paid: pounds(b.amountPaid),
-    ...(b.cancellation && { cancellation: { ...b.cancellation, refund: pounds(b.cancellation.refund), kept: pounds(b.cancellation.kept) } }),
+    ...(b.cancellation && {
+      cancellation: {
+        ...omitCredit(b.cancellation),
+        refund: pounds(b.cancellation.refund),
+        ...(b.cancellation.refundAsCredit && { refundAsCredit: pounds(b.cancellation.refundAsCredit) }),
+        kept: pounds(b.cancellation.kept),
+      },
+    }),
     canCancel: b.canCancel,
     canReschedule: b.canReschedule,
-    ...(b.cancelled && { cancelled: { ...b.cancelled, refund: pounds(b.cancelled.refund), kept: pounds(b.cancelled.kept) } }),
+    ...(b.cancelled && {
+      cancelled: {
+        ...omitCredit(b.cancelled),
+        refund: pounds(b.cancelled.refund),
+        ...(b.cancelled.refundAsCredit && { refundAsCredit: pounds(b.cancelled.refundAsCredit) }),
+        kept: pounds(b.cancelled.kept),
+      },
+    }),
   };
 }
 
@@ -422,6 +438,8 @@ export function toCatalog(api: ApiCatalog, locationId: string): Catalog {
   };
 }
 
+const omitCredit = <T extends { refundAsCredit?: unknown }>({ refundAsCredit: _c, ...rest }: T): Omit<T, "refundAsCredit"> => rest;
+
 export function toConfirmation(b: ApiBooking): BookingConfirmation {
   const hasDeposit = b.depositDue.amount > 0;
   return {
@@ -439,6 +457,7 @@ export function toConfirmation(b: ApiBooking): BookingConfirmation {
       deposit: { now: pounds(b.depositDue), atSalon: pounds(b.balanceDue), paid: b.amountPaid.amount >= b.depositDue.amount },
     }),
     ...(b.expiresAt && { expiresAt: b.expiresAt }),
+    ...(b.paidWithCredit && b.paidWithCredit.amount > 0 && { paidWithCredit: pounds(b.paidWithCredit) }),
     ...(b.status === "pending_payment" && b.payment && { payment: toOnlinePayment(b.payment) }),
   };
 }
@@ -511,6 +530,7 @@ export function createRestProvider(options: RestProviderOptions): BookingProvide
     if (problem.code === "slot_unavailable") throw new SlotUnavailableError();
     if (problem.code === "booking_expired") throw new BookingExpiredError();
     if (problem.code === "payment_required") throw new PaymentsUnavailableError();
+    if (problem.code === "insufficient_credit") throw new InsufficientCreditError();
     if (problem.code === "incompatible_offerings") throw new IncompatibleServicesError(problem.detail);
     if (problem.code === "prerequisite_missing") {
       const p = problem.prerequisites;
@@ -565,6 +585,7 @@ export function createRestProvider(options: RestProviderOptions): BookingProvide
         ...(request.preferenceIds?.length && { preferenceIds: request.preferenceIds }),
         ...(request.rememberPreferences && { rememberPreferences: true }),
         ...(request.marketing?.length && { marketing: request.marketing }),
+        ...(request.payWithCredit && { payWithCredit: true }),
         ...arrivalFields(options.arrival?.()),
       });
       return toConfirmation(

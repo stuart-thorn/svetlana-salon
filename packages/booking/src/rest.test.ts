@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createRestProvider } from "./rest";
 import { depositFor } from "./utils";
 import type { Arrival } from "./arrival";
-import { BookingExpiredError, IncompatibleServicesError, PaymentsUnavailableError, PrerequisiteMissingError, SlotUnavailableError } from "./types";
+import { BookingExpiredError, IncompatibleServicesError, InsufficientCreditError, PaymentsUnavailableError, PrerequisiteMissingError, SlotUnavailableError } from "./types";
 
 const gbp = (amount: number) => ({ amount, currency: "GBP" });
 
@@ -155,6 +155,21 @@ describe("REST provider", () => {
     const now = await provider.getBookingStatus(c);
     expect(now).toMatchObject({ status: "confirmed", deposit: { paid: true } });
     expect(now.payment).toBeUndefined();
+  });
+
+  it("asks to pay from credit, maps what credit paid, and says when the credit doesn't cover it", async () => {
+    const { provider, calls } = fakeApi({
+      "POST /v1/bookings": { status: 201, body: booking({ depositDue: gbp(3250), amountPaid: gbp(3250), paidWithCredit: gbp(3250), payment: null }) },
+    });
+    const request = { stylistId: "elena", serviceIds: ["colour"], date: "2026-11-25", time: "10:00", customer: { name: "A", email: "a@b.c", phone: "" } };
+    const c = await provider.createBooking({ ...request, payWithCredit: true });
+    expect(JSON.parse(calls[0]!.init!.body as string)).toMatchObject({ payWithCredit: true });
+    expect(c).toMatchObject({ status: "confirmed", paidWithCredit: 32.5, deposit: { now: 32.5, paid: true } });
+    await provider.createBooking(request);
+    expect(JSON.parse(calls[1]!.init!.body as string)).not.toHaveProperty("payWithCredit");
+
+    const refused = fakeApi({ "POST /v1/bookings": { status: 409, body: { code: "insufficient_credit" } } });
+    await expect(refused.provider.createBooking({ ...request, payWithCredit: true })).rejects.toBeInstanceOf(InsufficientCreditError);
   });
 
   it("says when the salon can't take deposits online", async () => {

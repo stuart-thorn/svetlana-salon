@@ -305,8 +305,7 @@ function Summary({ booking }: { booking: ManagedBooking }) {
       {booking.status === "cancelled" && booking.cancelled && (
         <p className="mt-3 text-sm">
           <span className="font-medium">Cancelled.</span>{" "}
-          {booking.cancelled.refund > 0 &&
-            `${money(booking.cancelled.refund)} is being refunded to your card (it can take 5 to 10 working days). `}
+          {refundText(booking.cancelled.refund, booking.cancelled.refundAsCredit, true)}
           {booking.cancelled.kept > 0 && `The ${money(booking.cancelled.kept)} paid isn't refunded.`}
         </p>
       )}
@@ -374,9 +373,21 @@ function cancelOutcome(b: ManagedBooking): string {
   const c = b.cancellation;
   if (!c) return "";
   const parts = [
-    c.refund > 0 ? `${money(c.refund)} will be refunded to your card.` : "",
+    refundText(c.refund, c.refundAsCredit, false).trim(),
     c.kept > 0 ? `As it's less than ${c.windowHours} hours away, the ${money(c.kept)} paid isn't refunded.` : "",
     c.usesVisits ? (c.visitsReturned ? "Your membership visit is given back." : "Your membership visit isn't given back.") : "",
   ].filter(Boolean);
   return parts.length ? parts.join(" ") : "Nothing has been paid, so there's nothing to refund.";
+}
+
+/** Where a refund goes: back to their credit (straight away) and/or to their card. */
+function refundText(refund: number, asCredit = 0, done: boolean): string {
+  const toCard = Math.round((refund - asCredit) * 100) / 100;
+  return [
+    asCredit > 0 ? `${money(asCredit)} ${done ? "has gone" : "goes"} back to your credit.` : "",
+    toCard > 0 ? (done ? `${money(toCard)} is being refunded to your card (it can take 5 to 10 working days).` : `${money(toCard)} will be refunded to your card.`) : "",
+  ]
+    .filter(Boolean)
+    .map((t) => `${t} `)
+    .join("");
 }

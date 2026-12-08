@@ -90,7 +90,7 @@ export default function Confirmation({
         {c.deposit && (
           <div className="mt-2 space-y-1 text-sm">
             <div className="flex justify-between text-muted">
-              <span>{c.deposit.paid ? "Deposit paid" : "Deposit due"}</span>
+              <span>{c.paidWithCredit ? "Deposit paid from your credit" : c.deposit.paid ? "Deposit paid" : "Deposit due"}</span>
               <span>{formatPrice(c.deposit.now)}</span>
             </div>
             <div className="flex justify-between">

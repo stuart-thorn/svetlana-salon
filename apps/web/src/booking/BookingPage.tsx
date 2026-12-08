@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   BookingExpiredError,
+  InsufficientCreditError,
   PaymentsUnavailableError,
   PrerequisiteMissingError,
   SlotUnavailableError,
@@ -67,6 +68,7 @@ export default function BookingPage() {
   }, [signedInEmail, profile]);
   const [customerErrors, setCustomerErrors] = useState<CustomerErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [creditError, setCreditError] = useState<string | null>(null);
   const [slotError, setSlotError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
   const [claimed, setClaimed] = useState<string[]>([]);
@@ -87,6 +89,8 @@ export default function BookingPage() {
   useEffect(() => {
     if (confirmation) refreshCustomer();
   }, [confirmation, refreshCustomer]);
+  // Signed in with You Unlimited credit: it pays the deposit when it covers it (their choice, credit by default).
+  const [payByCard, setPayByCard] = useState(false);
   /** A booking waiting for its deposit (the slot is held until it expires). */
   const [pending, setPending] = useState<BookingConfirmation | null>(null);
 
@@ -119,6 +123,7 @@ export default function BookingPage() {
     setCustomerErrors(errors);
     if (Object.keys(errors).length || !draft.date || !draft.time) return;
     setSubmitting(true);
+    setCreditError(null);
     try {
       const result = await provider.createBooking({
         stylistId: stylistIdOrNull(draft),
@@ -130,11 +135,12 @@ export default function BookingPage() {
         ...(preferencesNow.length && { preferenceIds: preferencesNow }),
         ...(rememberPreferences && signedInEmail && { rememberPreferences: true }),
         ...(marketing.prompt && { marketing: marketing.choices() }),
+        ...(creditPays && { payWithCredit: true }),
       });
       setBookedOffers(savings.map((s) => s.offer));
       setBookedPreferences(offered.filter((p) => preferencesNow.includes(p.id)).map((p) => p.label));
       setClaimed([]);
-      if (rememberPreferences || (signedInEmail && marketing.changed)) refreshCustomer();
+      if (rememberPreferences || (signedInEmail && marketing.changed) || result.paidWithCredit) refreshCustomer();
       if (result.status === "pending_payment") {
         setPending(result);
       } else {
@@ -143,6 +149,14 @@ export default function BookingPage() {
       }
       scrollToTop();
     } catch (e) {
+      // The credit no longer covers it (spent meanwhile): same time, by card this time.
+      if (e instanceof InsufficientCreditError) {
+        refreshCustomer();
+        setPayByCard(true);
+        setSlotError(null);
+        setCreditError(e.message);
+        return;
+      }
       setTime(null);
       // Needs something first (a patch test): the services step's note says what, from what's on record now.
       if (e instanceof PrerequisiteMissingError) {
@@ -174,12 +188,16 @@ export default function BookingPage() {
   // The deposit is taken on the prices after offers, as the booking system does.
   const priced = catalog ? withOfferPrices(catalog, selected, draft.date, draft.time, claimedNow) : [];
   const depositNow = depositFor(priced);
+  const creditAvailable = profile?.credit?.available ?? 0;
+  const creditCovers = depositNow > 0 && creditAvailable >= depositNow;
+  const creditPays = creditCovers && !payByCard;
   const deposit: Deposit | undefined =
     depositNow > 0
       ? {
           now: depositNow,
           atSalon: Math.round((totals(priced).price - depositNow) * 100) / 100,
           ...(priced.some((s) => s.priceAgreed && !s.included) && { agreed: true }),
+          ...(creditPays && { fromCredit: true }),
         }
       : undefined;
 
@@ -189,7 +207,7 @@ export default function BookingPage() {
     services: { label: "Continue", disabled: !draft.serviceIds.length, onClick: next },
     date: { label: "Continue", disabled: !draft.date, onClick: next },
     time: { label: "Continue", disabled: !draft.time, onClick: next },
-    details: { label: deposit ? "Continue" : "Confirm booking", disabled: false, busy: submitting, form: DETAILS_FORM_ID },
+    details: { label: deposit && !creditPays ? "Continue" : "Confirm booking", disabled: false, busy: submitting, form: DETAILS_FORM_ID },
   }[step];
 
   return (
@@ -419,6 +437,17 @@ export default function BookingPage() {
                 }}
                 onSubmit={submit}
                 deposit={deposit}
+                {...(creditCovers && {
+                  credit: {
+                    available: creditAvailable,
+                    use: !payByCard,
+                    onUse: (use: boolean) => {
+                      setCreditError(null);
+                      setPayByCard(!use);
+                    },
+                  },
+                })}
+                {...(creditError && { creditError })}
                 signedInEmail={signedInEmail}
                 {...(catalog.cancellation && { cancellationHours: catalog.cancellation.windowHours })}
                 offers={claimable}
