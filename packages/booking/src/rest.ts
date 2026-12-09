@@ -17,8 +17,8 @@ import {
   type NeedsFirst,
   type Offer,
   type ManagedBooking,
-  type MarketingChannel,
   type MarketingPrompt,
+  type SavedMarketingChoice,
   type OnlinePayment,
   type MembershipSummary,
   type OpeningHours,
@@ -176,7 +176,7 @@ interface ApiCustomerProfile {
     birthday?: string;
   };
   records?: { requirementId: string; at: string; validUntil?: string }[];
-  marketing?: { prompt: MarketingPrompt; channels: { channel: MarketingChannel; checked: boolean }[] };
+  marketing?: { prompt: MarketingPrompt; channels: SavedMarketingChoice[] };
 }
 interface ApiProblem {
   code?: string;

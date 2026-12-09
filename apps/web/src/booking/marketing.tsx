@@ -1,16 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
-import type { MarketingChannel, MarketingChoice, MarketingPrompt } from "@salon/booking";
+import type { MarketingChannel, MarketingChoice, MarketingPrompt, SavedMarketingChoice } from "@salon/booking";
 
 /**
  * The "keep in touch" boxes (one per channel the salon asks about). They start as the booking system says: unticked,
- * pre-ticked where the salon uses soft opt-in, or as a signed-in customer last left them. Each box's starting state
+ * pre-ticked where the salon uses soft opt-in, or as a signed-in customer chose (given or refused) before. Each box's starting state
  * is sent with the answer, because a box left as it was is not the same as one the customer ticked.
  */
-export function useMarketingBoxes(prompt: MarketingPrompt | undefined, saved?: { channel: MarketingChannel; checked: boolean }[]) {
+export function useMarketingBoxes(prompt: MarketingPrompt | undefined, saved?: SavedMarketingChoice[]) {
   const initial = useMemo(
     () =>
       Object.fromEntries(
-        (prompt?.channels ?? []).map((c) => [c.channel, saved?.find((s) => s.channel === c.channel)?.checked ?? c.initiallyChecked]),
+        (prompt?.channels ?? []).map((c) => {
+          // Only a choice they've made overrides the prompt's own start (e.g. email pre-ticked when booking).
+          const own = saved?.find((s) => s.channel === c.channel && s.chosen !== false);
+          return [c.channel, own ? own.checked : c.initiallyChecked];
+        }),
       ) as Partial<Record<MarketingChannel, boolean>>,
     [prompt, saved],
   );

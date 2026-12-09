@@ -120,6 +120,16 @@ export type MarketingChannel = "email" | "sms";
  * Asking whether the customer would like to hear from the salon (news, offers, suggestions): one box per channel.
  * The wording comes from the booking system and is shown as it is. Never needed to book.
  */
+/**
+ * A signed-in customer's box as their account has it. `chosen`: they've given or refused permission; when false (never
+ * asked), a booking starts the box as the booking question does (absent from older booking systems: treated as chosen).
+ */
+export interface SavedMarketingChoice {
+  channel: MarketingChannel;
+  checked: boolean;
+  chosen?: boolean;
+}
+
 export interface MarketingPrompt {
   heading: string;
   body: string;
@@ -404,7 +414,7 @@ export interface CustomerProfile {
     birthday?: string;
   };
   /** Their marketing choices and the question to show on their account; absent when the salon doesn't ask. */
-  marketing?: { prompt: MarketingPrompt; channels: { channel: MarketingChannel; checked: boolean }[] };
+  marketing?: { prompt: MarketingPrompt; channels: SavedMarketingChoice[] };
   /** Their memberships in force or still to come. */
   memberships?: MembershipSummary[];
   /** Their prepaid credit, when they hold any. */
