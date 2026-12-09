@@ -54,9 +54,15 @@ export default function Privacy() {
           for when to book again, by email or text as you chose (your consent). We keep a record of what you agreed to
           and when.
         </li>
+        <li>
+          When you book, the email box starts ticked: unless you untick it, we may email you our offers and suggestions
+          for when to book again, about services like the ones you've had (the law allows this for customers, as long
+          as you can say no then and in every email). We don't ask you to review us on that basis.
+        </li>
       </ul>
       <p className="mt-3">
-        We don't send marketing unless you've said yes, and we never sell your information. You can change your mind at
+        We don't send marketing unless you've said yes or left the email box ticked when booking, and we never sell
+        your information. You can change your mind at
         any time: use the unsubscribe link in any of our marketing messages, untick the boxes on your account page, or
         ask us. Messages about your bookings, such as confirmations and reminders, aren't marketing and carry on.
       </p>

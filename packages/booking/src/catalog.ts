@@ -226,13 +226,14 @@ export const catalog: Catalog = {
   ],
   // Free choices when booking, as the booking system has them (client, 1 Dec 2026).
   bookingPreferences: [{ id: "silent", label: "No Chat Cut", description: "A calm, zero-chatter appointment: relax, recharge or keep your focus." }],
-  // "Keep in touch", as the booking system asks it: unticked boxes for email and texts (decision, 3 Dec 2026).
+  // "Keep in touch", as the booking system asks it: email pre-ticked (soft opt-in), texts unticked, in the salon's own
+  // words (decision, 9 Dec 2026).
   marketing: {
-    heading: "Keep in touch with N&G Canary Wharf",
-    body: "Receive news and offers, invitations to review us and suggestions for when to book again.",
-    footnote: "You can unsubscribe at any time.",
+    heading: "Keep in touch",
+    body: "Now and then we have special offers we'd love you to benefit from. We'll also send you the occasional visit reminder.",
+    footnote: "Untick a box if you'd rather not hear from us that way. You can unsubscribe at any time.",
     channels: [
-      { channel: "email", label: "Email", noticeVersionId: "explicit-v1", initiallyChecked: false },
+      { channel: "email", label: "Email", noticeVersionId: "soft-v1", initiallyChecked: true },
       { channel: "sms", label: "Text message", noticeVersionId: "explicit-v1", initiallyChecked: false },
     ],
   },

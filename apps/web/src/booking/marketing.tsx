@@ -52,7 +52,7 @@ export function MarketingBoxes({
         <legend className="sr-only">{prompt.heading}</legend>
       )}
       <p className="text-sm text-muted">{prompt.body}</p>
-      <div className="flex flex-wrap gap-x-6 gap-y-2">
+      <div className="flex flex-col gap-2">
         {prompt.channels.map((c) => (
           <label key={c.channel} className="flex items-center gap-2 text-sm">
             <input

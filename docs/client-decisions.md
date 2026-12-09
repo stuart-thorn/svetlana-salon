@@ -2,6 +2,24 @@
 
 Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
 
+## 2026-12-09: Keep in touch, email pre-ticked (our decision, to tell her)
+
+Not her decision; ours, after looking at how similar booking sites ask. It replaces the 3 Dec choice of two
+unticked boxes.
+
+- **Email starts ticked when booking** ("soft opt-in", allowed by UK law for customers who are booking, about the
+  salon's own similar services). Text message still starts unticked. On My account the boxes show what the
+  customer chose before, and an email box starts unticked unless they've already said yes.
+- **The wording is the salon's own**, set in Marketing → Settings: heading "Keep in touch" (optional), intro
+  "Now and then we have special offers we'd love you to benefit from. We'll also send you the occasional visit
+  reminder." The note under the boxes is "Untick a box if you'd rather not hear from us that way. You can
+  unsubscribe at any time." The options are now one per line.
+- **What it doesn't cover.** Invitations to review the salon aren't sent on a pre-ticked email box. The new intro
+  doesn't mention reviews, so review requests shouldn't go by text either unless the wording says so.
+- **Privacy page** updated to match: the email box starts ticked when booking, what that covers (offers and
+  rebooking suggestions about similar services, not review requests), and how to say no. Open: check the soft
+  opt-in wording with her adviser before opening.
+
 ## 2026-12-08: spacing and small copy tweaks
 
 Her list of spacing fixes and copy changes to the upper page.
