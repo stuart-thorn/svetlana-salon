@@ -10,6 +10,7 @@ import {
   offerSavings,
   offersAtOtherTimes,
   withOfferPrices,
+  preferencesFor,
   servicesById,
   totals,
   withMembershipVisits,
@@ -83,7 +84,8 @@ export default function BookingPage() {
   }, [savedPreferences]);
   // "Keep in touch": the salon's marketing question, a signed-in customer's own choices ticked for them.
   const marketing = useMarketingBoxes(catalog?.marketing, profile?.marketing?.channels);
-  const offered = catalog?.bookingPreferences ?? [];
+  // Only the ones offered with the services chosen (No Chat Cut and Hot towel: men's haircuts).
+  const offered = catalog ? preferencesFor(catalog, draft.serviceIds) : [];
   const preferencesNow = preferenceIds.filter((id) => offered.some((p) => p.id === id));
   // A confirmed booking may have used membership visits: show the visits left when they book another.
   useEffect(() => {

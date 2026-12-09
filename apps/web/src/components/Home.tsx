@@ -23,7 +23,7 @@ export default function Home() {
             between looking great and feeling unstoppable.
           </p>
           <p className="mt-5 max-w-md border-l-2 border-accent pl-4 text-sm leading-relaxed">
-            <span className="font-medium">From 8am on weekdays:</span> a 30-minute cut with a hot towel, the sharp
+            <span className="font-medium">From 8am on weekdays:</span> a 30-minute cut with a hot towel — a sharp
             morning reset before your first meeting.
           </p>
           {isPrelaunch && (

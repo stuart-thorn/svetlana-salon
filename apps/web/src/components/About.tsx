@@ -66,7 +66,7 @@ export default function About() {
             <p className="eyebrow">The salon</p>
             <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">Sharp cuts for undeniable confidence</h2>
             <p className="mt-6 leading-relaxed text-muted">
-              Whether you're taking a 30-minute break between meetings, prepping on a Monday for a Friday presentation
+              Whether you're taking a 30-minute break between meetings, prepping on a Monday for a Friday presentation,
               or fitting in a weekend refresh, N&G delivers precision results without the pretentious fuss. Just
               book yourself in and we'll take it from there: your consult, your hair, your routine, your undeniable
               finish, every visit.

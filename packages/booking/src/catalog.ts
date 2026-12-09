@@ -56,6 +56,8 @@ const womensCut = (length: string) => `Consultation, precision cut and finish, f
  * 3 Dec 2026. Every service blocks its stylist for its whole duration: no other client is booked into colour
  * processing (her rule: gaps, if ever, only for tint she or Anca lead; never bleach, highlights or full colour).
  */
+/** Men's haircuts: what the No Chat Cut and hot towel ticks are offered on (client, 9 Dec 2026). */
+const MENS_HAIRCUTS = ["mens-two-number", "mens-graded", "mens-cut", "skin-fade", "mens-long", "mens-hair-design"];
 const MENS_CUTS = ["mens-two-number", "mens-graded", "mens-cut", "mens-long", "mens-hair-design"];
 const UNISEX = [...MENS_CUTS, "womens-cut", "womens-cut-medium", "womens-cut-long", "blow-dry", "womens-hair-design", "deep-treatment"];
 const ROOTS = ["colour-consultation", "root-colour", ...MENS_COLOUR];
@@ -124,7 +126,9 @@ export const catalog: Catalog = {
       name: "Personalised Hair Design & Cut",
       durationMin: 45,
       price: 45,
-      description: `${designDescription} ${WASH}`,
+      // From £45, more for longer hair (client, 9 Dec 2026).
+      priceFrom: true,
+      description: `${designDescription} From £45, rising for longer hair (for example £55), agreed in advance. ${WASH}`,
       ...mens,
       ...cut,
     },
@@ -225,7 +229,11 @@ export const catalog: Catalog = {
     },
   ],
   // Free choices when booking, as the booking system has them (client, 1 Dec 2026).
-  bookingPreferences: [{ id: "silent", label: "No Chat Cut", description: "A calm, zero-chatter appointment: relax, recharge or keep your focus." }],
+  // On men's haircuts only (client, 9 Dec 2026).
+  bookingPreferences: [
+    { id: "silent", label: "No Chat Cut", description: "A calm, zero-chatter appointment: relax, recharge or keep your focus.", appliesTo: { serviceIds: MENS_HAIRCUTS } },
+    { id: "hot-towel", label: "Hot towel", description: "A warm towel on the face to finish your cut, complimentary.", appliesTo: { serviceIds: MENS_HAIRCUTS } },
+  ],
   // "Keep in touch", as the booking system asks it: email pre-ticked (soft opt-in), texts unticked, in the salon's own
   // words (decision, 9 Dec 2026).
   marketing: {

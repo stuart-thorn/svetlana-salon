@@ -63,7 +63,7 @@ interface ApiCatalog {
   /** What some offerings need first (a patch test, a waiver). */
   requirements?: { id: string; name: string; metByOfferingIds?: string[] }[];
   /** Free choices when booking, e.g. "No Chat Cut". */
-  bookingPreferences?: { id: string; label: string; description?: string }[];
+  bookingPreferences?: { id: string; label: string; description?: string; appliesTo?: { categoryIds?: string[]; offeringIds?: string[] } }[];
   /** The marketing permission question (the booking system's own wording). */
   marketing?: MarketingPrompt;
   locations: { id: string; kind: string; openingHours?: ({ open: string; close: string } | null)[] }[];
@@ -414,7 +414,17 @@ export function toCatalog(api: ApiCatalog, locationId: string): Catalog {
     }),
     ...(api.marketing?.channels.length && { marketing: api.marketing }),
     ...(api.bookingPreferences?.length && {
-      bookingPreferences: api.bookingPreferences.map((p) => ({ id: p.id, label: p.label, ...(p.description && { description: p.description }) })),
+      bookingPreferences: api.bookingPreferences.map((p) => ({
+        id: p.id,
+        label: p.label,
+        ...(p.description && { description: p.description }),
+        ...(p.appliesTo && {
+          appliesTo: {
+            ...(p.appliesTo.offeringIds?.length && { serviceIds: p.appliesTo.offeringIds }),
+            ...(p.appliesTo.categoryIds?.length && { categoryIds: p.appliesTo.categoryIds }),
+          },
+        }),
+      })),
     }),
     ...(api.products?.length && {
       products: api.products.map(

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { formatAtSalon, formatLinePrice, formatServicePrice, formatTotal } from "./utils";
+import { catalog } from "./catalog";
+import { formatAtSalon, formatLinePrice, formatServicePrice, formatTotal, preferencesFor } from "./utils";
 
 const cut = { price: 40 };
 const colour = { price: 70, priceFrom: true };
@@ -26,5 +27,22 @@ describe("prices agreed in the salon", () => {
     expect(formatAtSalon(0, [toddler])).toBe("Rest of agreed price");
     expect(formatAtSalon(20, [cut, toddler])).toBe("£20 + rest of agreed price");
     expect(formatAtSalon(35, [colour])).toBe("from £35");
+  });
+});
+
+describe("preferencesFor", () => {
+  const ids = (serviceIds: string[]) => preferencesFor(catalog, serviceIds).map((p) => p.id);
+
+  it("offers No Chat Cut and Hot towel only with a men's haircut", () => {
+    expect(ids(["mens-cut"])).toEqual(["silent", "hot-towel"]);
+    expect(ids(["skin-fade", "beard-trim"])).toEqual(["silent", "hot-towel"]);
+    expect(ids(["womens-cut"])).toEqual([]);
+    expect(ids(["beard-trim"])).toEqual([]);
+    expect(ids([])).toEqual([]);
+  });
+
+  it("offers a preference with no limit on every booking", () => {
+    const open = { ...catalog, bookingPreferences: [{ id: "any", label: "Any" }] };
+    expect(preferencesFor(open, ["womens-cut"]).map((p) => p.id)).toEqual(["any"]);
   });
 });

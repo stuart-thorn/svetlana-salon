@@ -150,6 +150,8 @@ export interface BookingPreference {
   id: string;
   label: string;
   description?: string;
+  /** Offered only when the booking has one of these services or categories (e.g. men's haircuts). Absent = always. */
+  appliesTo?: { serviceIds?: string[]; categoryIds?: string[] };
 }
 
 /**

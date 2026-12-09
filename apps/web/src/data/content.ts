@@ -41,7 +41,7 @@ export const openingHours = [
 ];
 
 export const hoursNote =
-  "On some evenings (often Thursday and Friday) and over Christmas we're open until 20:00; those times show in online booking. Bank holidays usually 11:00 – 18:00. Walk-ins are welcome when we have a free slot, but not guaranteed, especially at lunchtime and in the evening: booking ahead, even the same day, is the best way to get the time you want.";
+  "On some evenings (often Thursdays and Fridays) and over Christmas we're open until 20:00; those times show in online booking. Bank holidays usually 11:00 – 18:00. Walk-ins are welcome when we have a free slot, but not guaranteed, especially at lunchtime and in the evening: booking ahead, even the same day, is the best way to get the time you want.";
 
 export interface Offer {
   title: string;

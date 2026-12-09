@@ -2,6 +2,64 @@
 
 Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
 
+## 2026-12-09 (her feedback): No Chat Cut and hot towel ticks, men's design price, small copy fixes
+
+- **Hot towel is on request** (answers the 8 Dec question). The menu callout now reads "Every adult cut includes a
+  complimentary wash and 5-minute head massage, with a hot towel on request", matching the perks list and the cut
+  descriptions.
+- **No Chat Cut and Hot towel ticks, men's haircuts only.** Both are booking preferences offered only when the
+  booking has a men's haircut (back & sides, clipper cut, standard, skin fade, longer, Personalised Hair Design &
+  Cut), not beard trim or colour on their own. This needed a platform change: a preference can now be limited to
+  some services (bookable-agent, `appliesTo`). A footnote under the menu says what both mean. Her wording was
+  "Silent Cut" (or "No Chat"); we kept her 1 Dec name, No Chat Cut.
+- **Men's Personalised Hair Design & Cut** is now from £45, "rising for longer hair (for example £55), agreed in
+  advance". Women's stays from £75.
+- **Bank holiday hours** read 11:00 – 18:00 everywhere (the menu intro said 11:00am–6:00pm, the hours note
+  11:00 – 18:00). The menu intro's "8:00am" is now "8:00" to match.
+- **Punctuation:** hero "…with a hot towel — a sharp morning reset…"; salon "…for a Friday presentation, or
+  fitting in…"; hours note "(often Thursdays and Fridays)".
+- **You Unlimited:** no change; it already works as she describes (bigger top-up, bigger bonus, services and
+  retail, terms on the Terms page).
+- **My account:** to check on staging for a first-time and a returning customer (sign-in needs an email code, so
+  done by hand).
+- **Photos:** real salon photos after the cosmetic refresh.
+- Open: **is the hot towel also offered on women's cuts?** Her point 1 says men's haircuts; point 2 says every
+  adult cut. The women's cut descriptions still say "hot towel on request".
+- Still open from 8 Dec: should Angel's line be shortened like the other three?
+
+Reply (draft, 9 Dec):
+
+> **Subject:** Re: Final tweaks
+>
+> Hi Svetlana,
+>
+> Thank you, these are now done.
+>
+> - **No Chat Cut and Hot towel.** When someone books a men's haircut online, they can now tick "No Chat Cut",
+>   "Hot towel" or both. The ticks don't show for other services. A short note under the menu explains what each
+>   one means. Both appear on the booking in your diary.
+> - **Hot towel on request.** The line under the menu heading now says every adult cut includes a complimentary
+>   wash and 5-minute head massage, with a hot towel on request. That matches the rest of the page.
+> - **Men's Personalised Hair Design & Cut** now shows "from £45", rising for longer hair (for example £55).
+>   The women's one is still from £75.
+> - **Bank holidays** now read 11:00 – 18:00 everywhere on the page.
+> - **Wording:** the three sentences now read as you wrote them.
+> - **You Unlimited** stays as it is: the bigger the top-up, the bigger the bonus, for services and retail, with
+>   the terms on the Terms page.
+> - **My account:** I'm going through it as a new and as a returning customer and will let you know if anything
+>   needs fixing.
+> - **Photos:** happy to swap in the real salon photos whenever they're ready.
+>
+> **Two quick questions**
+>
+> 1. **Hot towel on women's cuts.** Is the hot towel offered on women's cuts too? The women's cut descriptions
+>    currently say "with a hot towel on request". If it's for men only, I'll take it out of those.
+> 2. **Angel.** Should Angel's line be shortened like the other three? It currently reads "30% bonus,
+>    short-notice chair access and complimentary treatments every visit."
+>
+> Best wishes,
+> Stuart
+
 ## 2026-12-09: Keep in touch, email pre-ticked (our decision, to tell her)
 
 Not her decision; ours, after looking at how similar booking sites ask. It replaces the 3 Dec choice of two

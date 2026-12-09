@@ -17,9 +17,21 @@ import { Link } from "../router";
 /** Reasons to book now, in place of how-to steps (the consultant's note, 7 Dec 2026). */
 const perks = [
   "8am weekday slots, before the working day",
-  "Complimentary wash, 5-minute head massage and hot towel on request with every adult cut",
-  "No Chat Cut: a calm, zero-chatter appointment when you want one",
+  "Complimentary wash and 5-minute head massage with every adult cut, hot towel on request",
+  "No Chat Cut and hot towel: free ticks when you book a men's haircut",
   "Walk-ins welcome on the Mezzanine when a chair is free",
+];
+
+/** The footnote under the menu: the free ticks on men's haircuts (client, 9 Dec 2026). */
+const menuExtras = [
+  {
+    name: "No Chat Cut",
+    text: "a calm, zero-chatter appointment, to relax, recharge or keep your focus.",
+  },
+  {
+    name: "Hot towel",
+    text: "a warm towel on the face to finish your cut, complimentary.",
+  },
 ];
 
 /** Shown under these services only (client, 7 Dec 2026). */
@@ -166,17 +178,31 @@ export default function Bookings() {
               {isPrelaunch
                 ? "Browse our transparent menu below; online booking is coming shortly."
                 : "Browse our transparent menu below and lock in your slot online in under a minute."}{" "}
-              We open from 8:00am on weekdays, run late evenings on Thursdays
-              and Fridays, and 11:00am–6:00pm on bank holidays.
+              We open from 8:00 on weekdays, run late evenings on Thursdays and
+              Fridays, and open 11:00 – 18:00 on bank holidays.
             </p>
             <p className="mt-4 rounded-xl bg-accent/10 px-4 py-3 text-sm font-medium text-accent-dark">
-              Every adult cut includes a complimentary wash, 5-minute head
-              massage and hot towel.
+              Every adult cut includes a complimentary wash and 5-minute head
+              massage, with a hot towel on request.
             </p>
           </div>
 
           <div className="mt-12">
             <Menu />
+            <div className="mt-8 space-y-2 border-t border-line pt-5 text-xs leading-relaxed text-muted">
+              <dl className="space-y-2">
+                {menuExtras.map((x) => (
+                  <div key={x.name}>
+                    <dt className="inline font-medium text-ink">{x.name}:</dt>{" "}
+                    <dd className="inline">{x.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p>
+                Both are free: tick them when you book a men's haircut, or just
+                ask in the salon.
+              </p>
+            </div>
           </div>
         </div>
 

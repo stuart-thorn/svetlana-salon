@@ -1,4 +1,4 @@
-import type { Catalog, ClockTime, ISODate, MembershipSummary, PricedService, Service, Stylist } from "./types";
+import type { BookingPreference, Catalog, ClockTime, ISODate, MembershipSummary, PricedService, Service, Stylist } from "./types";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -113,6 +113,14 @@ export function withMembershipVisits(services: readonly Service[], memberships: 
 
 export const servicesById = (catalog: Catalog, ids: string[]): Service[] =>
   ids.map((id) => catalog.services.find((s) => s.id === id)).filter((s): s is Service => !!s);
+
+/** The booking preferences offered with these services: all but those limited to services not among them. */
+export const preferencesFor = (catalog: Catalog, serviceIds: string[]): BookingPreference[] => {
+  const services = servicesById(catalog, serviceIds);
+  return (catalog.bookingPreferences ?? []).filter(
+    ({ appliesTo: ref }) => !ref || services.some((s) => ref.serviceIds?.includes(s.id) || ref.categoryIds?.includes(s.categoryId)),
+  );
+};
 
 /**
  * A visit's totals, its services in the order performed. `durationMin` runs from the first service's start to the last
