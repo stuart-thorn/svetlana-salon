@@ -402,7 +402,7 @@ function StripePay({
         Pay {formatPrice(amount)}
       </button>
       <p className="mt-3 text-center text-xs text-muted">
-        {payment.publishableKey.startsWith("pk_test_") ? "Test mode: use card 4242 4242 4242 4242, any future date and any CVC. " : ""}
+        {payment.publishableKey.startsWith("pk_test_") ? "Test mode: use the UK card 4000 0082 6000 0000, any future date and any CVC. " : ""}
         Payments are handled securely by Stripe. We never see your card details.
       </p>
     </>
