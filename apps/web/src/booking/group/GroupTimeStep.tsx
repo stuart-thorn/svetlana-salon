@@ -75,7 +75,7 @@ export default function GroupTimeStep(props: Props) {
                     const index = catalog.stylists.findIndex((s) => s.id === o.id);
                     const active = p.stylistId === o.id;
                     return (
-                      <li key={o.id ?? "any"}>
+                      <li key={o.id ?? "any"} className="shrink-0">
                         <button
                           type="button"
                           onClick={() => props.onStylistChange(p.ref, o.id)}

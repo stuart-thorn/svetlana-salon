@@ -69,7 +69,7 @@ export default function TimeStep(props: Props) {
               const index = catalog.stylists.findIndex((s) => s.id === o.id);
               const active = stylist === o.id;
               return (
-                <li key={o.id}>
+                <li key={o.id} className="shrink-0">
                   <button
                     type="button"
                     onClick={() => props.onStylistChange(o.id)}
