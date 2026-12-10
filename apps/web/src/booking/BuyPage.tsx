@@ -9,6 +9,7 @@ import { provider } from "./provider";
 import { stripeFor, type StripeElements, type StripeInstance } from "./stripe";
 import { useAsync } from "./useAsync";
 import { Notice, Spinner, formatLongDate } from "./ui";
+import { usePageTitle } from "../usePageTitle";
 
 const button =
   "mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white cta-hover disabled:opacity-60";
@@ -22,6 +23,7 @@ const POLL_MS = 1_500;
  * record), check the details, pay with the card form, then wait for the payment to go through.
  */
 export default function BuyPage() {
+  usePageTitle("You Unlimited");
   const { search } = useLocation();
   // Back to where they came from: the booking's first step, My account, or the offers on the home page.
   const from = search.get("from");

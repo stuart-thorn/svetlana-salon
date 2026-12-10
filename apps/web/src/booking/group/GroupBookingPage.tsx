@@ -37,6 +37,7 @@ import {
   useGroupDraft,
   type GroupStep,
 } from "./state";
+import { usePageTitle } from "../../usePageTitle";
 
 const emptyCustomer: Customer = { name: "", email: "", phone: "", notes: "" };
 
@@ -77,9 +78,7 @@ export default function GroupBookingPage() {
   useEffect(() => {
     if (!confirmation && !pending && requested !== step) navigate(`/book/group?step=${step}`, { replace: true });
   }, [step, requested, confirmation, pending]);
-  useEffect(() => {
-    document.title = `Book for a group | ${salon.name}`;
-  }, []);
+  usePageTitle("Book for a group");
 
   const goTo = (s: GroupStep) => {
     navigate(`/book/group?step=${s}`);

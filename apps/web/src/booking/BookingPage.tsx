@@ -36,6 +36,7 @@ import ServicesStep from "./steps/ServicesStep";
 import TimeStep from "./steps/TimeStep";
 import { useAsync } from "./useAsync";
 import { Chevron, Notice, Spinner } from "./ui";
+import { usePageTitle } from "../usePageTitle";
 
 const emptyCustomer: Customer = { name: "", email: "", phone: "", notes: "" };
 
@@ -110,9 +111,7 @@ export default function BookingPage() {
     if (!confirmation && !pending && requested !== step) navigate(`/book?step=${step}`, { replace: true });
   }, [step, requested, confirmation, pending]);
 
-  useEffect(() => {
-    document.title = `Book an appointment | ${salon.name}`;
-  }, []);
+  usePageTitle("Book an appointment");
 
   const goTo = (s: Step) => {
     navigate(`/book?step=${s}`);

@@ -1,6 +1,6 @@
-import { useEffect } from "react";
 import { Link } from "../router";
 import { salon, youUnlimited } from "../data/content";
+import { usePageTitle } from "../usePageTitle";
 
 /**
  * Booking terms: appointments, deposits, cancelling, salon credit and memberships. DRAFT for the salon to review
@@ -8,9 +8,7 @@ import { salon, youUnlimited } from "../data/content";
  * shown with a draft banner until a solicitor has reviewed them.
  */
 export default function Terms() {
-  useEffect(() => {
-    document.title = `Booking terms | ${salon.name}`;
-  }, []);
+  usePageTitle("Booking terms");
 
   const h2 = "mt-10 mb-3 font-serif text-2xl";
   const list = "list-disc space-y-2 pl-5";

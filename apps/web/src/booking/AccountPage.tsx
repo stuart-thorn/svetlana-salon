@@ -9,6 +9,7 @@ import { provider } from "./provider";
 import { Notice, Spinner, formatLongDate } from "./ui";
 import { useAsync } from "./useAsync";
 import { MarketingBoxes, useMarketingBoxes } from "./marketing";
+import { usePageTitle } from "../usePageTitle";
 
 const input = "mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none transition-colors focus:border-accent sm:text-sm";
 const button = "inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white cta-hover disabled:opacity-60";
@@ -20,6 +21,7 @@ const heading = "text-xs font-medium tracking-[0.2em] text-muted uppercase";
  * memberships with visits left (only for those who hold one), bookings to come and recent visits.
  */
 export default function AccountPage() {
+  usePageTitle("My account");
   const { state, signedIn, signOut } = useCustomer();
   const { data: catalog } = useAsync(() => provider.getCatalog(), []);
   const [profile, setProfile] = useState<CustomerProfile | undefined>(undefined);

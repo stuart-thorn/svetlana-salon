@@ -8,6 +8,7 @@ import { provider } from "./provider";
 import DateStep from "./steps/DateStep";
 import TimeStep from "./steps/TimeStep";
 import { Notice, Spinner, formatLongDate } from "./ui";
+import { usePageTitle } from "../usePageTitle";
 
 const button =
   "inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white cta-hover disabled:opacity-60";
@@ -44,6 +45,7 @@ type Mode =
  * with the same services and stylist.
  */
 export default function ManagePage() {
+  usePageTitle("Your booking");
   const { search } = useLocation();
   const reference = (search.get("ref") ?? "").trim();
   const token = search.get("t") ?? undefined;

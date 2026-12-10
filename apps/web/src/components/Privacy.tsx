@@ -1,15 +1,13 @@
-import { useEffect } from "react";
 import { Link } from "../router";
 import { salon } from "../data/content";
+import { usePageTitle } from "../usePageTitle";
 
 /**
  * Privacy notice: what the salon keeps about customers and why. Draft wording for the salon to confirm;
  * the salon is the controller, Ajenzia the processor that hosts the booking system.
  */
 export default function Privacy() {
-  useEffect(() => {
-    document.title = `Privacy | ${salon.name}`;
-  }, []);
+  usePageTitle("Privacy");
 
   const h2 = "mt-10 mb-3 font-serif text-2xl";
   return (
