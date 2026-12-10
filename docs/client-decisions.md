@@ -27,35 +27,47 @@ Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
   adult cut. The women's cut descriptions still say "hot towel on request".
 - Still open from 8 Dec: should Angel's line be shortened like the other three?
 
-Reply (draft, 9 Dec):
+Reply (draft, 10 Dec):
 
 > **Subject:** Re: Final tweaks
 >
 > Hi Svetlana,
 >
-> Thank you, these are now done.
+> Thank you, your changes are now on the site: https://d3pgslnze1o1uf.cloudfront.net
 >
-> - **No Chat Cut and Hot towel.** When someone books a men's haircut online, they can now tick "No Chat Cut",
->   "Hot towel" or both. The ticks don't show for other services. A short note under the menu explains what each
->   one means. Both appear on the booking in your diary.
+> **Your changes**
+>
+> - **No Chat Cut and Hot towel.** When someone books a men's haircut online, they can tick either or both. The
+>   ticks don't show for other services. A short note under the menu explains what each one means.
 > - **Hot towel on request.** The line under the menu heading now says every adult cut includes a complimentary
->   wash and 5-minute head massage, with a hot towel on request. That matches the rest of the page.
-> - **Men's Personalised Hair Design & Cut** now shows "from £45", rising for longer hair (for example £55).
->   The women's one is still from £75.
+>   wash and 5-minute head massage, with a hot towel on request.
+> - **Men's Personalised Hair Design & Cut** is now from £45, rising for longer hair (for example £55). The
+>   women's one is still from £75.
 > - **Bank holidays** now read 11:00 – 18:00 everywhere on the page.
-> - **Wording:** the three sentences now read as you wrote them.
-> - **You Unlimited** stays as it is: the bigger the top-up, the bigger the bonus, for services and retail, with
->   the terms on the Terms page.
-> - **My account:** I'm going through it as a new and as a returning customer and will let you know if anything
->   needs fixing.
-> - **Photos:** happy to swap in the real salon photos whenever they're ready.
+> - **Wording.** The three sentences are corrected as you asked.
+> - **You Unlimited** already works as you describe, so the offer is unchanged.
+> - **My account.** I'm checking it as a new and as a returning customer, and will let you know if anything needs
+>   fixing.
+> - **Photos.** Send the real salon photos whenever they're ready and I'll swap them in.
+>
+> **Two things I've added**
+>
+> - **Paying with You Unlimited credit.** Clients who are signed in can now use their credit when they book online.
+>   It covers the whole price, or as much as they have, and anything left is paid in the salon.
+> - **Keep in touch.** When someone books, the box for offers and visit reminders by email now starts ticked, and
+>   they can untick it. The text message box starts unticked. UK rules allow this for your own customers, but
+>   please ask your adviser to check the wording on the Privacy page before you open.
 >
 > **Two quick questions**
 >
-> 1. **Hot towel on women's cuts.** Is the hot towel offered on women's cuts too? The women's cut descriptions
->    currently say "with a hot towel on request". If it's for men only, I'll take it out of those.
-> 2. **Angel.** Should Angel's line be shortened like the other three? It currently reads "30% bonus,
->    short-notice chair access and complimentary treatments every visit."
+> 1. **Hot towel on women's cuts.** Do you offer it on women's cuts too? Their descriptions say "with a hot towel
+>    on request", but the tick only shows for men's haircuts. If you do, I'll add the tick for women's cuts. If
+>    not, I'll take it out of their descriptions.
+> 2. **Angel.** Should I shorten Angel's line like the other three? It currently reads "30% bonus, short-notice
+>    chair access and complimentary treatments every visit."
+>
+> Also, www.ngcanarywharf.co.uk isn't pointing at the new site yet. The nameservers still need changing in your
+> 123-reg account. I'm happy to do it with you on a quick call.
 >
 > Best wishes,
 > Stuart
