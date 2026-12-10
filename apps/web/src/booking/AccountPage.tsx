@@ -402,7 +402,7 @@ function Birthday({ value, onChange }: { value: string; onChange: (v: string) =>
           ))}
         </select>
       </div>
-      <p className="mt-1 text-xs text-muted">Just the day: we'd like to wish you a happy birthday, if you've said yes to hearing from us.</p>
+      <p className="mt-1 text-xs text-muted">We sometimes send birthday offers.</p>
     </fieldset>
   );
 }
