@@ -80,11 +80,11 @@ export default function GroupTimeStep(props: Props) {
                           type="button"
                           onClick={() => props.onStylistChange(p.ref, o.id)}
                           aria-pressed={active}
-                          className={`flex items-center gap-2 rounded-full border py-1.5 pr-4 pl-1.5 text-sm whitespace-nowrap transition ${
+                          className={`flex min-h-11.5 items-center gap-2 rounded-full border py-1.5 pr-4 text-sm whitespace-nowrap transition ${o.id ? "pl-1.5" : "pl-4"} ${
                             active ? "border-ink bg-ink text-white" : "border-line hover:border-accent"
                           }`}
                         >
-                          <Avatar stylist={catalog.stylists[index]} index={index} size="sm" />
+                          {o.id && <Avatar stylist={catalog.stylists[index]} index={index} size="sm" />}
                           {o.name}
                         </button>
                       </li>
