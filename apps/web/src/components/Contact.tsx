@@ -1,5 +1,5 @@
 import estateMap from "../assets/canary-wharf-map.webp";
-import { mapLinks, hoursNote, openingHours, phoneHref, salon } from "../data/content";
+import { googleMapsHref, mapLinks, hoursNote, openingHours, phoneHref, salon } from "../data/content";
 
 export default function Contact() {
   return (
@@ -57,7 +57,7 @@ export default function Contact() {
 
           <div>
             <figure className="relative overflow-hidden rounded-2xl border border-line">
-              <a href={estateMap} target="_blank" rel="noreferrer" aria-label="Open the estate map full size">
+              <a href={googleMapsHref} target="_blank" rel="noreferrer" aria-label="Open N&G in Google Maps">
                 <img
                   src={estateMap}
                   alt="Canary Wharf estate map, with N&G marked in Jubilee Park above Jubilee Place"

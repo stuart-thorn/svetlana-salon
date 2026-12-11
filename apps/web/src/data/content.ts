@@ -32,9 +32,11 @@ export const phoneHref = `tel:${salon.phone.replace(/\s/g, "")}`;
  */
 const coord = `${salon.location.lat},${salon.location.lng}`;
 const enc = encodeURIComponent;
+export const googleMapsHref = `https://www.google.com/maps/search/?api=1&query=${coord}`;
+
 export const mapLinks = [
   { label: "Apple Maps", href: `https://maps.apple.com/?ll=${coord}&q=${enc(salon.name)}` },
-  { label: "Google Maps", href: `https://www.google.com/maps/search/?api=1&query=${coord}` },
+  { label: "Google Maps", href: googleMapsHref },
   {
     label: "Citymapper",
     href: `https://citymapper.com/directions?endcoord=${coord}&endname=${enc(salon.name)}&endaddress=${enc(
