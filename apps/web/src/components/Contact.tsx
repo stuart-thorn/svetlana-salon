@@ -56,36 +56,40 @@ export default function Contact() {
           </div>
 
           <div>
-            <figure className="relative overflow-hidden rounded-2xl border border-line">
-              <a href={googleMapsHref} target="_blank" rel="noreferrer" aria-label="Open N&G in Google Maps">
-                <img
-                  src={estateMap}
-                  alt="Canary Wharf estate map, with N&G marked in Jubilee Park above Jubilee Place"
-                  width={1180}
-                  height={680}
-                  loading="lazy"
-                  className="block h-auto w-full"
-                />
-              </a>
-              {/* Where the park paths meet, measured on the cropped map image. */}
-              <div className="pointer-events-none absolute" style={{ left: "49.7%", top: "74.7%" }} aria-hidden>
-                <span className="absolute -left-2.5 -top-1.5 h-5 w-5 rounded-full bg-[#E11D2E]/40 motion-safe:animate-pin-pulse" />
-                <span className="absolute -left-1.5 -top-0.5 h-3 w-6 rounded-[50%] bg-black/25 blur-[2px]" />
-                <svg
-                  viewBox="0 0 24 34"
-                  className="absolute -top-9 -left-[13px] h-9 w-[26px] drop-shadow-md"
-                >
-                  <path
-                    d="M12 33C12 33 1 19.5 1 12a11 11 0 0 1 22 0c0 7.5-11 21-11 21z"
-                    fill="#E11D2E"
-                    stroke="#fff"
-                    strokeWidth="1.5"
+            <figure className="relative aspect-[1180/680] overflow-hidden rounded-2xl border border-line">
+              {/* Zoomed in 1.6x on the pin: the image is 160% of the frame, shifted so the pin is centred across and
+                  just below the middle (the image ends there, so it can't go higher). */}
+              <div className="absolute" style={{ width: "160%", height: "160%", left: "-29.52%", top: "-60%" }}>
+                <a href={googleMapsHref} target="_blank" rel="noreferrer" aria-label="Open N&G in Google Maps">
+                  <img
+                    src={estateMap}
+                    alt="Canary Wharf estate map, with N&G marked in Jubilee Park above Jubilee Place"
+                    width={1180}
+                    height={680}
+                    loading="lazy"
+                    className="block h-full w-full"
                   />
-                  <circle cx="12" cy="12" r="4.2" fill="#fff" />
-                </svg>
-                <span className="absolute -top-8 left-4 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-xs font-medium text-ink shadow-md">
-                  N&amp;G
-                </span>
+                </a>
+                {/* Where the park paths meet, measured on the cropped map image. */}
+                <div className="pointer-events-none absolute" style={{ left: "49.7%", top: "74.7%" }} aria-hidden>
+                  <span className="absolute -left-2.5 -top-1.5 h-5 w-5 rounded-full bg-[#E11D2E]/40 motion-safe:animate-pin-pulse" />
+                  <span className="absolute -left-1.5 -top-0.5 h-3 w-6 rounded-[50%] bg-black/25 blur-[2px]" />
+                  <svg
+                    viewBox="0 0 24 34"
+                    className="absolute -top-9 -left-[13px] h-9 w-[26px] drop-shadow-md"
+                  >
+                    <path
+                      d="M12 33C12 33 1 19.5 1 12a11 11 0 0 1 22 0c0 7.5-11 21-11 21z"
+                      fill="#E11D2E"
+                      stroke="#fff"
+                      strokeWidth="1.5"
+                    />
+                    <circle cx="12" cy="12" r="4.2" fill="#fff" />
+                  </svg>
+                  <span className="absolute -top-8 left-4 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-xs font-medium text-ink shadow-md">
+                    N&amp;G
+                  </span>
+                </div>
               </div>
             </figure>
 
