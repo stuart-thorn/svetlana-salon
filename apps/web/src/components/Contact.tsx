@@ -1,4 +1,5 @@
-import { hoursNote, openingHours, phoneHref, salon } from "../data/content";
+import estateMap from "../assets/canary-wharf-map.webp";
+import { directionsLinks, hoursNote, openingHours, phoneHref, salon } from "../data/content";
 
 export default function Contact() {
   return (
@@ -54,13 +55,57 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-line">
-            <iframe
-              title="Map showing Jubilee Place, Canary Wharf, London"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=-0.0281%2C51.4990%2C-0.0091%2C51.5085&layer=mapnik&marker=51.5035%2C-0.0186"
-              className="h-80 w-full lg:h-full lg:min-h-[28rem]"
-              loading="lazy"
-            />
+          <div>
+            <figure className="relative overflow-hidden rounded-2xl border border-line">
+              <a href={estateMap} target="_blank" rel="noreferrer" aria-label="Open the estate map full size">
+                <img
+                  src={estateMap}
+                  alt="Canary Wharf estate map, with N&G marked in Jubilee Park above Jubilee Place"
+                  width={1180}
+                  height={680}
+                  loading="lazy"
+                  className="block h-auto w-full"
+                />
+              </a>
+              {/* Where the park paths meet, measured on the cropped map image. */}
+              <div className="pointer-events-none absolute" style={{ left: "49.7%", top: "74.7%" }} aria-hidden>
+                <span className="absolute -left-2.5 -top-1.5 h-5 w-5 rounded-full bg-[#E11D2E]/40 motion-safe:animate-ping" />
+                <span className="absolute -left-1.5 -top-0.5 h-3 w-6 rounded-[50%] bg-black/25 blur-[2px]" />
+                <svg
+                  viewBox="0 0 24 34"
+                  className="absolute -top-9 -left-[13px] h-9 w-[26px] drop-shadow-md"
+                >
+                  <path
+                    d="M12 33C12 33 1 19.5 1 12a11 11 0 0 1 22 0c0 7.5-11 21-11 21z"
+                    fill="#E11D2E"
+                    stroke="#fff"
+                    strokeWidth="1.5"
+                  />
+                  <circle cx="12" cy="12" r="4.2" fill="#fff" />
+                </svg>
+                <span className="absolute -top-8 left-4 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-xs font-medium text-ink shadow-md">
+                  N&amp;G
+                </span>
+              </div>
+            </figure>
+
+            <h3 className="mt-6 text-sm font-medium uppercase tracking-widest text-muted">Get directions</h3>
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {directionsLinks.map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="whitespace-nowrap rounded-full border border-ink/20 bg-white px-2 py-2.5 text-center text-sm transition-colors hover:border-accent hover:text-accent"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-muted">
+              The pin marks the Jubilee Park entrance; Jubilee Place is directly below.
+            </p>
           </div>
         </div>
       </div>

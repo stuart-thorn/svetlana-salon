@@ -10,6 +10,8 @@ export const salon = {
   /** Getting here (the consultant's note, 7 Dec 2026). */
   access:
     "Step-free lift access to the Mezzanine. Minutes from Canary Wharf's Jubilee line, Elizabeth line and DLR stations, with parking at Jubilee Place.",
+  /** Jubilee Park, where the paths meet above Jubilee Place: 51°30'11.6"N 0°01'06.7"W. */
+  location: { lat: 51.503222, lng: -0.018528 },
   phone: "020 7512 9890",
   email: "info@ngcanarywharf.co.uk",
   /** Instagram profile URL (@ng_canarywharf, client, 24 Nov 2026). */
@@ -23,7 +25,24 @@ export const salon = {
 
 /** `tel:` and `mailto:` links, for the call and quick-question buttons next to booking. */
 export const phoneHref = `tel:${salon.phone.replace(/\s/g, "")}`;
-export const askHref = (subject: string) => `mailto:${salon.email}?subject=${encodeURIComponent(subject)}`;
+/**
+ * Directions to the salon. Universal links: on a phone with the app installed each opens
+ * straight into directions from where you are; otherwise the web version.
+ */
+const coord = `${salon.location.lat},${salon.location.lng}`;
+const enc = encodeURIComponent;
+export const directionsLinks = [
+  { label: "Apple Maps", href: `https://maps.apple.com/?daddr=${coord}&q=${enc(salon.name)}` },
+  { label: "Google Maps", href: `https://www.google.com/maps/dir/?api=1&destination=${coord}` },
+  {
+    label: "Citymapper",
+    href: `https://citymapper.com/directions?endcoord=${coord}&endname=${enc(salon.name)}&endaddress=${enc(
+      salon.address.join(", "),
+    )}`,
+  },
+];
+
+export const askHref =(subject: string) => `mailto:${salon.email}?subject=${encodeURIComponent(subject)}`;
 
 export const navLinks = [
   { id: "home", label: "Home" },
