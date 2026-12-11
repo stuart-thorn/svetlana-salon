@@ -1,7 +1,27 @@
+import { useEffect, useRef, useState } from "react";
 import estateMap from "../assets/canary-wharf-map.webp";
 import { googleMapsHref, mapLinks, hoursNote, openingHours, phoneHref, salon } from "../data/content";
 
 export default function Contact() {
+  // The pin pulses three times, starting once the map is on screen (the section is far down the page).
+  const mapRef = useRef<HTMLElement>(null);
+  const [mapSeen, setMapSeen] = useState(false);
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el || mapSeen) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setMapSeen(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [mapSeen]);
+
   return (
     <section id="contact" className="py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -56,7 +76,7 @@ export default function Contact() {
           </div>
 
           <div>
-            <figure className="relative overflow-hidden rounded-2xl border border-line">
+            <figure ref={mapRef} className="relative overflow-hidden rounded-2xl border border-line">
               <a href={googleMapsHref} target="_blank" rel="noreferrer" aria-label="Open N&G in Google Maps">
                 <img
                   src={estateMap}
@@ -69,7 +89,9 @@ export default function Contact() {
               </a>
               {/* Where the park paths meet, measured on the cropped map image. */}
               <div className="pointer-events-none absolute" style={{ left: "49.7%", top: "74.7%" }} aria-hidden>
-                <span className="absolute -left-2.5 -top-1.5 h-5 w-5 rounded-full bg-[#E11D2E]/40 motion-safe:animate-ping" />
+                {mapSeen && (
+                  <span className="absolute -left-2.5 -top-1.5 h-5 w-5 rounded-full bg-[#E11D2E]/40 motion-safe:animate-[ping_1s_cubic-bezier(0,0,0.2,1)_3_forwards]" />
+                )}
                 <span className="absolute -left-1.5 -top-0.5 h-3 w-6 rounded-[50%] bg-black/25 blur-[2px]" />
                 <svg
                   viewBox="0 0 24 34"
