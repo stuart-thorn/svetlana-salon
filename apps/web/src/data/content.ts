@@ -26,14 +26,15 @@ export const salon = {
 /** `tel:` and `mailto:` links, for the call and quick-question buttons next to booking. */
 export const phoneHref = `tel:${salon.phone.replace(/\s/g, "")}`;
 /**
- * Directions to the salon. Universal links: on a phone with the app installed each opens
- * straight into directions from where you are; otherwise the web version.
+ * The salon's pin in each maps app, so visitors can tap Directions from there. Universal links:
+ * on a phone with the app installed the app opens; otherwise the web version. Citymapper has no
+ * plain "show this place" link, so it gets its directions link with the salon as the destination.
  */
 const coord = `${salon.location.lat},${salon.location.lng}`;
 const enc = encodeURIComponent;
-export const directionsLinks = [
-  { label: "Apple Maps", href: `https://maps.apple.com/?daddr=${coord}&q=${enc(salon.name)}` },
-  { label: "Google Maps", href: `https://www.google.com/maps/dir/?api=1&destination=${coord}` },
+export const mapLinks = [
+  { label: "Apple Maps", href: `https://maps.apple.com/?ll=${coord}&q=${enc(salon.name)}` },
+  { label: "Google Maps", href: `https://www.google.com/maps/search/?api=1&query=${coord}` },
   {
     label: "Citymapper",
     href: `https://citymapper.com/directions?endcoord=${coord}&endname=${enc(salon.name)}&endaddress=${enc(

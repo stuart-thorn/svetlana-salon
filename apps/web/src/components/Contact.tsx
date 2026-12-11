@@ -1,5 +1,5 @@
 import estateMap from "../assets/canary-wharf-map.webp";
-import { directionsLinks, hoursNote, openingHours, phoneHref, salon } from "../data/content";
+import { mapLinks, hoursNote, openingHours, phoneHref, salon } from "../data/content";
 
 export default function Contact() {
   return (
@@ -89,9 +89,9 @@ export default function Contact() {
               </div>
             </figure>
 
-            <h3 className="mt-6 text-sm font-medium uppercase tracking-widest text-muted">Get directions</h3>
+            <h3 className="mt-6 text-sm font-medium uppercase tracking-widest text-muted">Open in</h3>
             <div className="mt-3 grid grid-cols-3 gap-2">
-              {directionsLinks.map((l) => (
+              {mapLinks.map((l) => (
                 <a
                   key={l.label}
                   href={l.href}
