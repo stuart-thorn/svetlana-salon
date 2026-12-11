@@ -9,6 +9,16 @@
   --color-accent-dark: #163463;
   --color-accent-light: #2d5ba7; /* buttons on hover: the logo blue, slightly lighter (same hue) */
   --color-line: #ebe7e2;
+
+  /* The contact map pin's pulse: a slow ping (spreads over 1.8s, then rests), once every 3s. */
+  --animate-pin-pulse: pin-pulse 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+  @keyframes pin-pulse {
+    60%,
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {
