@@ -120,6 +120,13 @@ export const youUnlimited = {
   ] satisfies CreditTier[],
 };
 
+/**
+ * Stylists' photos on the site (Team and the booking steps). Off since 13 Dec 2026: the client is holding team
+ * photos back until closer to launch, so everyone shows their initial. The photos stay in the booking system;
+ * set this to true to bring them back.
+ */
+export const showTeamPhotos = false;
+
 /** Pre-launch build (`--mode prelaunch`): no booking buttons, and a note that online booking is coming. */
 export const isPrelaunch = import.meta.env.VITE_PRELAUNCH === "true";
 export const prelaunchNote = "Our new website and online booking are coming shortly.";

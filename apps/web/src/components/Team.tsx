@@ -7,7 +7,7 @@ import { Link } from "../router";
 
 /**
  * The Floor (the consultant's section 4, 7 Dec 2026): each stylist's photo, name and title, and a button to book
- * them. Photos are added in the booking system (by the stylist on My profile, or by the salon on their page) and
+ * them (photos hidden for now: `showTeamPhotos`). Photos are added in the booking system (by the stylist on My profile, or by the salon on their page) and
  * come with its catalogue; until it has loaded, or without one, the site's own list shows their initials.
  */
 export default function Team() {

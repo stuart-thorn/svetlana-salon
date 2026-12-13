@@ -15,7 +15,10 @@ Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
   15% Family Visit offer for 3+ people." It shows all the time, not only when the card is selected, because
   choosing the card goes straight to the group booking. The heading uses a curly apostrophe. N&G's own prompt is
   stored on the tenant, so it is also corrected in the operator console (staging and prod).
-- **No change:** the /#contact link works; team photos wait until closer to launch.
+- **No change:** the /#contact link works.
+- **Team photos hidden until closer to launch.** The site no longer loads stylists' photos, on the Team section
+  or in booking; each stylist shows their initial (`showTeamPhotos` in `content.ts`). The photos stay in the
+  booking system, so bringing them back is a one-line change.
 
 Reply (draft, 13 Dec):
 
@@ -29,7 +32,8 @@ Reply (draft, 13 Dec):
 > - **Booking:** the Family or group choice now says "Select this to unlock the 15% Family Visit offer for 3+
 >   people", and "Who’s" has the curly apostrophe.
 >
-> Noted on the contact link and the team photos.
+> Noted on the contact link. I've taken the team photos down for now (each stylist shows their initial), and
+> they can go back up whenever you're ready.
 >
 > Best wishes,
 > Stuart

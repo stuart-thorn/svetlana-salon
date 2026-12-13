@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import type { ISODate, Stylist } from "@salon/booking";
 import { parseISODate } from "@salon/booking";
+import { showTeamPhotos } from "../data/content";
 
 const AVATAR_TONES = ["bg-amber-100 text-amber-900", "bg-stone-200 text-stone-800", "bg-rose-100 text-rose-900", "bg-sky-100 text-sky-900"];
 
@@ -21,10 +22,10 @@ export function Avatar({ stylist, index = 0, size = "md" }: { stylist?: Stylist;
   return <StylistAvatar stylist={stylist} index={index} dims={dims} />;
 }
 
-/** Their photo when there is one (and it loads), else their initial on a tone. Decorative: the name is beside it. */
+/** Their photo when there is one (and it loads, and `showTeamPhotos` is on), else their initial on a tone. Decorative: the name is beside it. */
 function StylistAvatar({ stylist, index, dims }: { stylist: Stylist; index: number; dims: string }) {
   const [failed, setFailed] = useState<string | null>(null);
-  if (stylist.photoUrl && failed !== stylist.photoUrl) {
+  if (showTeamPhotos && stylist.photoUrl && failed !== stylist.photoUrl) {
     return (
       <img
         src={stylist.photoUrl}
