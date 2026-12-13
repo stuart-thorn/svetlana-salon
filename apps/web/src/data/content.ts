@@ -93,7 +93,7 @@ export const offers: Offer[] = [
     details: [
       "For example, a parent with two children, or both parents and a child.",
       "Book everyone together online (\"Family or group\") and it's applied automatically, or tell us at the desk: no proof needed.",
-      "Not colour. Not combined with other offers.",
+      "Excludes colour. Cannot be combined with other offers.",
     ],
   },
 ];
@@ -116,7 +116,7 @@ export const youUnlimited = {
     { name: "Junior", pay: 150, credit: 165, perks: "10% bonus across all services and retail." },
     { name: "Executive", pay: 300, credit: 345, perks: "15% bonus plus priority peak-hour booking." },
     { name: "Founder", pay: 500, credit: 625, perks: "25% bonus, priority booking and a complimentary deep treatment." },
-    { name: "Angel", pay: 1000, credit: 1300, perks: "30% bonus, short-notice chair access and complimentary treatments every visit." },
+    { name: "Angel", pay: 1000, credit: 1300, perks: "30% bonus, same-day priority and a treatment every visit." },
   ] satisfies CreditTier[],
 };
 

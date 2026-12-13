@@ -11,12 +11,18 @@ interface Props {
 }
 
 export default function AudienceStep({ catalog, selected, onSelect }: Props) {
-  const options = [
+  const options: { id: string; name: string; hint?: string; note?: string }[] = [
     ...catalog.audiences.map((a) => {
       const n = catalog.services.filter((s) => s.standalone !== false && forAudience(a.id, s)).length;
       return { id: a.id, name: a.name, hint: a.description ?? `${n} service${n === 1 ? "" : "s"}` };
     }),
-    { id: FAMILY, name: "Family or group", hint: "Several people at the same visit" },
+    // The note shows all the time: with party bookings on, choosing this card navigates straight to /book/group.
+    {
+      id: FAMILY,
+      name: "Family or group",
+      hint: "Several people at the same visit",
+      note: "Select this to unlock the 15% Family Visit offer for 3+ people.",
+    },
   ];
 
   return (
@@ -41,6 +47,7 @@ export default function AudienceStep({ catalog, selected, onSelect }: Props) {
                 )}
                 <span className="font-medium">{o.name}</span>
                 {o.hint && <span className="text-sm text-muted">{o.hint}</span>}
+                {o.note && <span className="mt-1 text-xs text-accent">{o.note}</span>}
               </button>
             </li>
           );

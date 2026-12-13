@@ -71,17 +71,17 @@ export default function YouUnlimited() {
             </p>
           </div>
         )}
-        <p className="mt-6 text-center text-xs text-muted">
-          Credit is for services and retail at N&G Canary Wharf only.
-          {!isPrelaunch && (
-            <>
-              {" "}
-              <Link to="/terms" className="underline underline-offset-2 hover:text-accent">
-                Terms apply
-              </Link>
-              .
-            </>
+        <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted">
+          You Unlimited credit applies to all cuts, treatments, head and shoulder massages, and retail products in
+          salon. Priority and same-day chair access gives you first call on available cancellations and open slots.{" "}
+          {isPrelaunch ? (
+            "Terms apply"
+          ) : (
+            <Link to="/terms" className="underline underline-offset-2 hover:text-accent">
+              Terms apply
+            </Link>
           )}
+          .
         </p>
       </div>
     </section>

@@ -2,6 +2,38 @@
 
 Decisions and clarifications from Svetlana (N&G Canary Wharf Ltd), newest first.
 
+## 2026-12-13 (her feedback): You Unlimited note, Angel line, Family Visit wording, booking prompt
+
+- **You Unlimited note.** The small print under the four tiers is now her text: "You Unlimited credit applies to
+  all cuts, treatments, head and shoulder massages, and retail products in salon. Priority and same-day chair
+  access gives you first call on available cancellations and open slots. Terms apply." ("Terms apply" links to
+  the Terms page, except in the prelaunch build.)
+- **Angel** now reads "30% bonus, same-day priority and a treatment every visit." This closes the 8 Dec question.
+  The Terms line on perks now says "same-day chair access" (was "short-notice") to match.
+- **Family Visit card:** "Excludes colour. Cannot be combined with other offers."
+- **Booking, "Who’s the appointment for?":** the Family or group card always carries "Select this to unlock the
+  15% Family Visit offer for 3+ people." It shows all the time, not only when the card is selected, because
+  choosing the card goes straight to the group booking. The heading uses a curly apostrophe. N&G's own prompt is
+  stored on the tenant, so it is also corrected in the operator console (staging and prod).
+- **No change:** the /#contact link works; team photos wait until closer to launch.
+
+Reply (draft, 13 Dec):
+
+> Hi Svetlana,
+>
+> Thank you, all four changes are now on the site:
+>
+> - **You Unlimited:** your note now sits under the four tiers.
+> - **Angel:** now reads "30% bonus, same-day priority and a treatment every visit."
+> - **Family Visit:** "Excludes colour. Cannot be combined with other offers."
+> - **Booking:** the Family or group choice now says "Select this to unlock the 15% Family Visit offer for 3+
+>   people", and "Who’s" has the curly apostrophe.
+>
+> Noted on the contact link and the team photos.
+>
+> Best wishes,
+> Stuart
+
 ## 2026-12-09 (her feedback): No Chat Cut and hot towel ticks, men's design price, small copy fixes
 
 - **Hot towel is on request** (answers the 8 Dec question). The menu callout now reads "Every adult cut includes a

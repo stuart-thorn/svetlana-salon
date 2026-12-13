@@ -205,7 +205,7 @@ export default function Terms() {
           online while signed in.
         </li>
         <li>
-          Priority booking, short-notice chair access and complimentary treatments are arranged by the salon team, subject to availability.
+          Priority booking, same-day chair access and complimentary treatments are arranged by the salon team, subject to availability.
         </li>
         <li>Credit is for the person who bought it. It can't be transferred or exchanged for cash.</li>
         <li>Tips can't be paid with credit.</li>
