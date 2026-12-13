@@ -1,4 +1,4 @@
-import interior from "../assets/salon-interior.jpg";
+import interior from "../assets/salon-hero.webp";
 import { isPrelaunch, phoneHref, prelaunchNote, salon } from "../data/content";
 import { Link } from "../router";
 
@@ -6,7 +6,7 @@ import { Link } from "../router";
 export default function Home() {
   return (
     <section id="home" className="pt-16">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 md:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-[minmax(26rem,3fr)_2fr] md:gap-12 md:py-20">
         <div>
           <p className="eyebrow">Jubilee Place Mezzanine · Canary Wharf, E14</p>
           <h1 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">{salon.name}</h1>
@@ -17,12 +17,12 @@ export default function Home() {
             <br />
             Hair unmatched.
           </p>
-          <p className="mt-6 max-w-md leading-relaxed text-muted">
+          <p className="mt-6 max-w-xl leading-relaxed text-muted">
             Two decades of Jubilee Place craft, now sharper than ever. Regular or first-time visitor, find us on the
             Mezzanine for precision men's grooming and masterful women's cut and colour. Experience the difference
             between looking great and feeling unstoppable.
           </p>
-          <p className="mt-5 max-w-md border-l-2 border-accent pl-4 text-sm leading-relaxed">
+          <p className="mt-5 max-w-xl border-l-2 border-accent pl-4 text-sm leading-relaxed">
             <span className="font-medium">From 8am on weekdays:</span> a 30-minute cut with a hot towel — a sharp
             morning reset before your first meeting.
           </p>
@@ -56,15 +56,15 @@ export default function Home() {
             </a>
           </p>
         </div>
-        <div className="relative">
+        <div className="relative max-w-xl md:max-w-none">
           <img
             src={interior}
-            alt="Bright salon interior with oval mirrors, styling chairs and a marble floor"
-            className="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl shadow-black/5"
+            alt="The salon on the Jubilee Place Mezzanine: black-framed mirrors, styling chairs and a polished tile floor"
+            className="aspect-[4/3] w-full rounded-2xl object-cover object-[50%_62%] shadow-xl shadow-black/5 md:aspect-[4/5] md:object-[50%_70%]"
             fetchPriority="high"
           />
           <div className="absolute -bottom-5 left-5 rounded-full bg-white px-5 py-2.5 shadow-lg shadow-black/5 sm:left-auto sm:right-6">
-            <p className="text-sm">Open every day · From 8am weekdays</p>
+            <p className="text-sm whitespace-nowrap">Open every day · From 8am weekdays</p>
           </div>
         </div>
       </div>
